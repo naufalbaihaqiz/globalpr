@@ -1,4 +1,5 @@
 import type { User } from "@supabase/supabase-js";
+import { connection } from "next/server";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -8,6 +9,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
  * 2. Mengecek keberadaan user_id pada tabel `admins` (dilindungi RLS).
  */
 export async function getAuthenticatedAdmin(): Promise<User | null> {
+  await connection();
+
   if (!isSupabaseConfigured()) {
     return null;
   }
