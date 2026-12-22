@@ -3,6 +3,7 @@ import {
   calculateBillableDays,
   calculateInclusiveDays,
   calculatePriceEstimate,
+  clampQuantityToStock,
   validateBookingDates,
 } from "@/lib/pricing";
 
@@ -61,18 +62,38 @@ describe("validateBookingDates", () => {
   });
 });
 
+describe("clampQuantityToStock", () => {
+  it("mempertahankan jumlah jika masih dalam batas stok", () => {
+    expect(clampQuantityToStock(2, 5)).toBe(2);
+    expect(clampQuantityToStock(3, 3)).toBe(3);
+  });
+
+  it("menyesuaikan jumlah jika melebihi stok yang tersedia", () => {
+    expect(clampQuantityToStock(4, 2)).toBe(2);
+  });
+
+  it("mengembalikan 0 jika stok habis atau jumlah tidak valid", () => {
+    expect(clampQuantityToStock(2, 0)).toBe(0);
+    expect(clampQuantityToStock(0, 3)).toBe(0);
+    expect(clampQuantityToStock(-1, 3)).toBe(0);
+  });
+});
+
 describe("calculatePriceEstimate", () => {
-  it("menghitung estimasi total beberapa barang dengan promo 3 bayar 2", () => {
+  it("menghitung estimasi total (harga x jumlah unit) x hari bayar", () => {
     const result = calculatePriceEstimate(
-      [{ price_per_day: 250_000 }, { price_per_day: 100_000 }],
+      [
+        { price_per_day: 250_000, quantity: 2 },
+        { price_per_day: 100_000, quantity: 1 },
+      ],
       3,
     );
 
     expect(result).toEqual({
       totalDays: 3,
       billableDays: 2,
-      dailyTotal: 350_000,
-      estimatedTotal: 700_000,
+      dailyTotal: 600_000,
+      estimatedTotal: 1_200_000,
     });
   });
 });

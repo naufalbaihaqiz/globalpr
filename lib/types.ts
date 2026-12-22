@@ -10,6 +10,7 @@ export interface Item {
   name: string;
   description: string | null;
   price_per_day: number;
+  stock: number;
   image_path: string | null;
   is_active: boolean;
   is_featured: boolean;
@@ -19,6 +20,7 @@ export interface Item {
 export interface PricingItem {
   name: string;
   price_per_day: number;
+  quantity: number;
 }
 
 export interface PriceEstimate {

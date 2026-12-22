@@ -85,6 +85,21 @@ export function validateBookingDates(
 }
 
 /**
+ * Menyesuaikan jumlah unit yang dipilih agar tidak melebihi stok yang tersedia.
+ * Mengembalikan 0 jika stok habis atau jumlah <= 0.
+ */
+export function clampQuantityToStock(quantity: number, stock: number): number {
+  const safeStock = Math.max(0, Math.floor(stock));
+  const safeQuantity = Math.max(0, Math.floor(quantity));
+
+  if (safeStock === 0 || safeQuantity === 0) {
+    return 0;
+  }
+
+  return Math.min(safeQuantity, safeStock);
+}
+
+/**
  * Promo setiap 3 hari cukup bayar 2 hari:
  * hari_bayar = jumlah_hari - floor(jumlah_hari / 3)
  */
@@ -97,17 +112,19 @@ export function calculateBillableDays(totalDays: number): number {
 }
 
 /**
- * Menghitung estimasi total harga sewa dalam Rupiah.
+ * Menghitung estimasi total harga sewa dalam Rupiah:
+ * estimasi = total (harga per hari x jumlah unit) x hari_bayar
  */
 export function calculatePriceEstimate(
-  items: ReadonlyArray<{ price_per_day: number }>,
+  items: ReadonlyArray<{ price_per_day: number; quantity: number }>,
   totalDays: number,
 ): PriceEstimate {
   const billableDays = calculateBillableDays(totalDays);
-  const dailyTotal = items.reduce(
-    (sum, item) => sum + Math.max(0, Math.round(item.price_per_day)),
-    0,
-  );
+  const dailyTotal = items.reduce((sum, item) => {
+    const unitPrice = Math.max(0, Math.round(item.price_per_day));
+    const quantity = Math.max(0, Math.floor(item.quantity));
+    return sum + unitPrice * quantity;
+  }, 0);
 
   return {
     totalDays: billableDays > 0 ? totalDays : 0,

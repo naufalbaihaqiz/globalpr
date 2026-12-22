@@ -12,7 +12,8 @@ export interface WhatsAppBookingPayload {
 export function buildWhatsAppMessage(payload: WhatsAppBookingPayload): string {
   const estimate = calculatePriceEstimate(payload.items, payload.totalDays);
   const itemLines = payload.items.map(
-    (item) => `- ${item.name} (${formatRupiah(item.price_per_day)}/hari)`,
+    (item) =>
+      `- ${item.name} x${item.quantity} (${formatRupiah(item.price_per_day)}/hari per unit)`,
   );
 
   return [
