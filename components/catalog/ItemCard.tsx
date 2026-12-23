@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { Button } from "@/components/ui/Button";
 import { formatRupiah } from "@/lib/config";
@@ -19,23 +20,25 @@ export function ItemCard({ item, categoryName }: ItemCardProps) {
   const selectedQuantity = clampQuantityToStock(rawSelected, item.stock);
   const isOutOfStock = item.stock <= 0;
   const imageUrl = getItemImagePublicUrl(item.image_path);
+  const [failedImage, setFailedImage] = useState<string | null>(null);
 
   return (
-    <article className="flex flex-col border border-[#E5E5E5] bg-[#FFFFFF]">
-      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#E5E5E5] bg-[#FFFFFF]">
-        {imageUrl ? (
+    <article className="flex min-w-0 flex-col rounded-xl border border-border bg-background">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-xl border-b border-border bg-background">
+        {imageUrl && failedImage !== imageUrl ? (
           <Image
             src={imageUrl}
             alt={item.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover"
+            onError={() => setFailedImage(imageUrl)}
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-4 text-center">
             <svg
-              width="36"
-              height="36"
+              width="64"
+              height="64"
               viewBox="0 0 36 36"
               fill="none"
               aria-hidden="true"
@@ -73,19 +76,19 @@ export function ItemCard({ item, categoryName }: ItemCardProps) {
                 strokeWidth="1.5"
               />
             </svg>
-            <span className="text-xs text-[#555555]">Foto belum tersedia</span>
+            <span className="text-sm text-muted">Foto belum tersedia</span>
           </div>
         )}
 
         {isOutOfStock ? (
-          <span className="absolute left-3 top-3 border border-[#111111] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#111111]">
+          <span className="absolute left-3 top-3 rounded-full border border-foreground bg-background px-2.5 py-1 text-xs font-medium text-foreground">
             Stok habis
           </span>
         ) : null}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2 text-xs text-[#555555]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
           <span className="uppercase tracking-wider">
             {categoryName ?? "Perlengkapan"}
           </span>
@@ -94,7 +97,7 @@ export function ItemCard({ item, categoryName }: ItemCardProps) {
           </span>
         </div>
 
-        <h3 className="mt-2 font-heading text-base font-semibold leading-snug text-[#111111]">
+        <h3 className="mt-2 font-heading text-lg font-bold leading-snug text-foreground">
           {item.name}
         </h3>
 
@@ -105,39 +108,39 @@ export function ItemCard({ item, categoryName }: ItemCardProps) {
         ) : null}
 
         <div className="mt-auto pt-5">
-          <div className="flex items-baseline justify-between gap-2 border-t border-[#E5E5E5] pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
             <div>
               <p className="font-heading text-base font-semibold text-[#111111]">
                 {formatRupiah(item.price_per_day)}
-                <span className="text-xs font-normal text-[#555555]">
+                <span className="text-sm font-normal text-muted">
                   /hari
                 </span>
               </p>
-              <p className="text-[11px] text-[#555555]">Estimasi per unit</p>
+              <p className="text-sm text-muted">Estimasi per unit</p>
             </div>
 
             {isOutOfStock ? (
-              <Button variant="secondary" disabled className="px-3.5 py-2 text-xs">
+              <Button variant="secondary" disabled className="min-h-11 rounded-lg">
                 Stok habis
               </Button>
             ) : selectedQuantity === 0 ? (
               <Button
                 variant="primary"
                 onClick={() => incrementItem(item.id, item.stock)}
-                className="px-4 py-2 text-xs"
+                className="min-h-11 rounded-lg"
               >
                 Pilih
               </Button>
             ) : (
               <div
-                className="inline-flex items-center border border-[#111111]"
+                className="inline-flex items-center rounded-lg border border-foreground"
                 aria-label={`Jumlah unit ${item.name}`}
               >
                 <button
                   type="button"
                   onClick={() => decrementItem(item.id, item.stock)}
                   aria-label={`Kurangi jumlah ${item.name}`}
-                  className="flex h-9 w-9 items-center justify-center text-sm font-medium text-[#111111] transition-colors hover:bg-[#111111] hover:text-[#FFFFFF]"
+                  className="flex size-11 items-center justify-center rounded-l-md text-sm font-medium text-foreground hover:bg-foreground hover:text-background"
                 >
                   −
                 </button>
@@ -149,7 +152,7 @@ export function ItemCard({ item, categoryName }: ItemCardProps) {
                   onClick={() => incrementItem(item.id, item.stock)}
                   disabled={selectedQuantity >= item.stock}
                   aria-label={`Tambah jumlah ${item.name}`}
-                  className="flex h-9 w-9 items-center justify-center text-sm font-medium text-[#111111] transition-colors hover:bg-[#111111] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-30"
+                  className="flex size-11 items-center justify-center rounded-r-md text-sm font-medium text-foreground enabled:hover:bg-foreground enabled:hover:text-background disabled:cursor-not-allowed disabled:text-muted"
                 >
                   +
                 </button>

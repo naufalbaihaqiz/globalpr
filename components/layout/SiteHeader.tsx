@@ -19,26 +19,28 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-[#FFFFFF]">
-      <Container className="flex h-16 items-center justify-between gap-3">
+      <Container className="flex min-h-16 items-center justify-between gap-1 sm:min-h-[4.5rem] sm:gap-3">
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-2.5 text-[#111111]"
+          aria-label={`${SITE_CONFIG.name} — Beranda`}
+          className="flex min-h-11 items-center gap-2 rounded-md text-foreground"
         >
           <Image
             src="/logo-placeholder.svg"
-            alt={`Logo ${SITE_CONFIG.name}`}
+            alt=""
             width={28}
             height={28}
-            priority
+            className="shrink-0"
           />
-          <span className="truncate font-heading text-sm font-semibold tracking-tight sm:text-base">
-            {SITE_CONFIG.name}
+          <span className="font-heading text-sm font-bold tracking-tight sm:text-base">
+            <span className="sm:hidden">Fokus</span>
+            <span className="hidden sm:inline">{SITE_CONFIG.name}</span>
           </span>
         </Link>
 
         <nav
           aria-label="Navigasi utama"
-          className="flex shrink-0 items-center gap-4 sm:gap-6"
+          className="flex shrink-0 items-center gap-0.5 sm:gap-2"
         >
           {NAV_ITEMS.map((item) => {
             const isActive =
@@ -50,15 +52,18 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`inline-flex items-center gap-1.5 text-sm transition-colors ${
-                  isActive
-                    ? "font-medium text-[#111111]"
-                    : "text-[#555555] hover:text-[#111111]"
+                aria-current={isActive ? "page" : undefined}
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-md px-1.5 text-sm sm:gap-2 sm:px-3 ${
+                  item.href === "/booking"
+                    ? "bg-foreground font-semibold text-background hover:bg-muted"
+                    : isActive
+                      ? "font-semibold text-foreground underline decoration-1 underline-offset-4"
+                      : "text-muted hover:text-foreground"
                 }`}
               >
                 <span>{item.label}</span>
                 {item.href === "/booking" && totalSelectedUnits > 0 ? (
-                  <span className="inline-flex min-w-5 items-center justify-center bg-[#111111] px-1.5 py-0.5 text-[11px] font-medium leading-none text-[#FFFFFF]">
+                  <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-background px-1 py-0.5 text-xs font-semibold leading-none text-foreground">
                     {totalSelectedUnits}
                   </span>
                 ) : null}
