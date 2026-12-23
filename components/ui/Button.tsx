@@ -5,13 +5,13 @@ type ButtonVariant = "primary" | "secondary";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#111111] text-[#FFFFFF] border border-[#111111] hover:opacity-90",
+    "bg-foreground text-background border border-foreground hover:bg-muted",
   secondary:
-    "bg-[#FFFFFF] text-[#111111] border border-[#E5E5E5] hover:border-[#111111]",
+    "bg-background text-foreground border border-border hover:border-foreground",
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

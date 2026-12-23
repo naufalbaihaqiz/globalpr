@@ -59,18 +59,18 @@ export function CatalogClient({
   return (
     <div className="space-y-8">
       {isPreviewData ? (
-        <div className="border border-[#E5E5E5] p-4 text-xs leading-relaxed text-[#555555]">
-          <span className="font-medium text-[#111111]">Mode pratinjau:</span>{" "}
+        <div className="rounded-xl border border-border px-4 py-3 text-sm text-muted">
+          <span className="font-semibold text-foreground">Mode pratinjau:</span>{" "}
           Variabel Supabase belum diatur, sehingga daftar di bawah menampilkan
           data contoh sementara.
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-4 border-b border-[#E5E5E5] pb-6">
+      <div className="flex flex-col gap-4 border-b border-border pb-6">
         <div className="w-full sm:max-w-md">
           <label
             htmlFor="catalog-search"
-            className="block text-xs font-medium uppercase tracking-wider text-[#555555]"
+            className="block text-xs font-semibold uppercase tracking-widest text-muted"
           >
             Cari nama barang
           </label>
@@ -80,7 +80,7 @@ export function CatalogClient({
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Contoh: Sony A7, lensa 24-70, Godox..."
-            className="mt-2 w-full border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#555555] focus:border-[#111111] focus:outline-none"
+            className="mt-2 min-h-11 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus:border-foreground focus:outline-none"
           />
         </div>
 
@@ -92,10 +92,10 @@ export function CatalogClient({
           <button
             type="button"
             onClick={() => setSelectedSlug("")}
-            className={`border px-3.5 py-2 text-xs font-medium transition-colors ${
+            className={`min-h-11 rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
               selectedSlug === ""
-                ? "border-[#111111] bg-[#111111] text-[#FFFFFF]"
-                : "border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] hover:border-[#111111]"
+                ? "border-foreground bg-foreground text-background"
+                : "border-border bg-background text-foreground hover:border-foreground"
             }`}
           >
             Semua ({items.length})
@@ -108,10 +108,10 @@ export function CatalogClient({
                 key={category.id}
                 type="button"
                 onClick={() => setSelectedSlug(category.slug)}
-                className={`border px-3.5 py-2 text-xs font-medium transition-colors ${
+                className={`min-h-11 rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
                   isSelected
-                    ? "border-[#111111] bg-[#111111] text-[#FFFFFF]"
-                    : "border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] hover:border-[#111111]"
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border bg-background text-foreground hover:border-foreground"
                 }`}
               >
                 {category.name}
@@ -122,11 +122,11 @@ export function CatalogClient({
       </div>
 
       {filteredItems.length === 0 ? (
-        <div className="border border-[#E5E5E5] px-6 py-12 text-center">
-          <p className="font-heading text-base font-semibold text-[#111111]">
+        <div className="rounded-xl border border-border px-6 py-12 text-center">
+          <p className="font-heading text-base font-bold text-foreground">
             Barang tidak ditemukan
           </p>
-          <p className="mt-2 text-sm text-[#555555]">
+          <p className="mt-2 text-sm text-muted">
             Coba ubah kata kunci pencarian atau pilih kategori lain.
           </p>
         </div>
@@ -147,14 +147,14 @@ export function CatalogClient({
       )}
 
       {totalSelectedUnits > 0 ? (
-        <div className="sticky bottom-4 z-20 border border-[#111111] bg-[#FFFFFF] p-4 shadow-sm">
+        <div className="sticky bottom-4 z-20 rounded-xl border border-foreground bg-background p-4 shadow-sm">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="font-heading text-sm font-semibold text-[#111111]">
+              <p className="font-heading text-sm font-bold text-foreground">
                 {selectedItemCount} jenis barang dipilih ({totalSelectedUnits}{" "}
                 unit)
               </p>
-              <p className="text-xs text-[#555555]">
+              <p className="text-sm text-muted">
                 Lanjutkan ke halaman booking untuk memilih tanggal dan melihat
                 estimasi promo.
               </p>

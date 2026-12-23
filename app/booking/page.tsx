@@ -15,7 +15,7 @@ async function BookingContent() {
 
   if (error) {
     return (
-      <div className="border border-[#E5E5E5] p-6 text-sm text-[#555555]">
+      <div className="rounded-xl border border-border p-6 text-sm text-muted">
         {error}
       </div>
     );
@@ -27,24 +27,24 @@ async function BookingContent() {
 function BookingSkeleton() {
   return (
     <div className="grid gap-8 lg:grid-cols-12">
-      <div className="h-72 border border-[#E5E5E5] lg:col-span-7" />
-      <div className="h-96 border border-[#E5E5E5] lg:col-span-5" />
+      <div className="h-72 rounded-xl border border-border lg:col-span-7" />
+      <div className="h-96 rounded-2xl border border-border lg:col-span-5" />
     </div>
   );
 }
 
 export default function BookingPage() {
   return (
-    <section className="py-12 sm:py-16">
+    <section className="py-10 sm:py-16">
       <Container>
         <div className="mb-8 max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#555555]">
+          <p className="text-sm font-semibold uppercase tracking-widest text-muted">
             Ringkasan Sewa
           </p>
-          <h1 className="mt-2 text-2xl font-semibold text-[#111111] sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Booking &amp; Estimasi Harga
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#555555]">
+          <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
             Periksa kembali daftar barang, sesuaikan jumlah unit dan tanggal
             sewa, lalu kirim ke WhatsApp admin untuk konfirmasi.
           </p>

@@ -28,13 +28,13 @@ export default function AdminLoginPage() {
     <section className="py-12 sm:py-20">
       <Container className="max-w-md">
         <div className="mb-6">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#555555]">
+          <p className="text-sm font-semibold uppercase tracking-widest text-muted">
             Area Admin
           </p>
-          <h1 className="mt-2 text-2xl font-semibold text-[#111111] sm:text-3xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
             Masuk Admin
           </h1>
-          <p className="mt-2 text-sm text-[#555555]">
+          <p className="mt-2 text-sm text-muted">
             Gunakan email dan password akun admin untuk mengelola kategori,
             barang, stok, dan foto katalog.
           </p>
@@ -42,7 +42,7 @@ export default function AdminLoginPage() {
 
         <Suspense
           fallback={
-            <div className="h-72 border border-[#E5E5E5] bg-[#FFFFFF]" />
+            <div className="h-72 rounded-2xl border border-border bg-background" />
           }
         >
           <AdminLoginGate />

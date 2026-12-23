@@ -16,7 +16,7 @@ async function CatalogContent() {
 
   if (error) {
     return (
-      <div className="border border-[#E5E5E5] p-6 text-sm text-[#555555]">
+      <div className="rounded-xl border border-border p-6 text-sm text-muted">
         {error}
       </div>
     );
@@ -34,10 +34,10 @@ async function CatalogContent() {
 function CatalogSkeleton() {
   return (
     <div className="space-y-8">
-      <div className="h-24 border border-[#E5E5E5]" />
+      <div className="h-28 rounded-xl border border-border" />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {[1, 2, 3, 4, 5, 6].map((slot) => (
-          <div key={slot} className="h-80 border border-[#E5E5E5] p-5" />
+          <div key={slot} className="h-80 rounded-xl border border-border p-5" />
         ))}
       </div>
     </div>
@@ -46,16 +46,16 @@ function CatalogSkeleton() {
 
 export default function CatalogPage() {
   return (
-    <section className="py-12 sm:py-16">
+    <section className="py-10 sm:py-16">
       <Container>
         <div className="mb-8 max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#555555]">
+          <p className="text-sm font-semibold uppercase tracking-widest text-muted">
             Katalog Perlengkapan
           </p>
-          <h1 className="mt-2 text-2xl font-semibold text-[#111111] sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Pilih Kamera &amp; Perlengkapan
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#555555]">
+          <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
             Pilih beberapa barang sekaligus sesuai stok yang dimiliki toko.
             Pilihan kamu tersimpan otomatis dan bisa langsung dilanjutkan ke
             halaman booking.
