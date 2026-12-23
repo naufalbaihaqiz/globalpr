@@ -37,23 +37,50 @@ export async function getPublicCatalogData(): Promise<PublicCatalogResult> {
     };
   }
 
-  const supabase = createSupabasePublicClient();
+  try {
+    const supabase = createSupabasePublicClient();
 
-  const [categoriesResponse, itemsResponse] = await Promise.all([
-    supabase.from("categories").select("id, name, slug").order("name", {
-      ascending: true,
-    }),
-    supabase
-      .from("items")
-      .select(
-        "id, category_id, name, description, price_per_day, stock, image_path, is_active, is_featured, created_at",
-      )
-      .eq("is_active", true)
-      .order("is_featured", { ascending: false })
-      .order("created_at", { ascending: false }),
-  ]);
+    const [categoriesResponse, itemsResponse] = await Promise.all([
+      supabase.from("categories").select("id, name, slug").order("name", {
+        ascending: true,
+      }),
+      supabase
+        .from("items")
+        .select(
+          "id, category_id, name, description, price_per_day, stock, image_path, is_active, is_featured, created_at",
+        )
+        .eq("is_active", true)
+        .order("is_featured", { ascending: false })
+        .order("created_at", { ascending: false }),
+    ]);
 
-  if (categoriesResponse.error || itemsResponse.error) {
+    if (categoriesResponse.error || itemsResponse.error) {
+      console.error("Supabase catalog query error:", {
+        categoriesError: categoriesResponse.error?.message ?? null,
+        itemsError: itemsResponse.error?.message ?? null,
+      });
+
+      return {
+        categories: [],
+        items: [],
+        isPreviewData: false,
+        error:
+          "Gagal memuat data katalog dari database. Coba muat ulang halaman.",
+      };
+    }
+
+    return {
+      categories: categoriesResponse.data ?? [],
+      items: itemsResponse.data ?? [],
+      isPreviewData: false,
+      error: null,
+    };
+  } catch (err) {
+    console.error(
+      "Supabase catalog connection error:",
+      err instanceof Error ? err.message : err,
+    );
+
     return {
       categories: [],
       items: [],
@@ -61,13 +88,6 @@ export async function getPublicCatalogData(): Promise<PublicCatalogResult> {
       error: "Gagal memuat data katalog dari database. Coba muat ulang halaman.",
     };
   }
-
-  return {
-    categories: categoriesResponse.data ?? [],
-    items: itemsResponse.data ?? [],
-    isPreviewData: false,
-    error: null,
-  };
 }
 
 export async function getFeaturedCatalogData(): Promise<PublicCatalogResult> {
