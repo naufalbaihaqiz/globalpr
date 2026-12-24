@@ -141,7 +141,7 @@ export function AdminDashboardClient({
             Lihat Katalog
           </LinkButton>
           <form action={logoutAdminAction}>
-            <Button type="submit" variant="secondary">
+            <Button type="submit" variant="danger">
               Keluar
             </Button>
           </form>

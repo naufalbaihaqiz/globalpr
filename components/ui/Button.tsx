@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "secondary" | "whatsapp";
+type ButtonVariant = "primary" | "secondary" | "whatsapp" | "danger";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
@@ -10,6 +10,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-surface text-foreground border border-border hover:border-accent/50 hover:bg-accent-soft hover:text-accent",
   whatsapp:
     "bg-success text-white border border-success hover:bg-success-hover shadow-xs",
+  danger:
+    "bg-danger text-white border border-danger hover:bg-danger-hover shadow-xs",
 };
 
 const BASE_CLASSES =

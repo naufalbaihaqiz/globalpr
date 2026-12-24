@@ -16,6 +16,7 @@
   --success-soft: #f0fdf4;
   --success-border: #bbf7d0;
   --danger: #b91c1c;
+  --danger-hover: #991b1b;
   --danger-soft: #fef2f2;
   --danger-border: #fecaca;
 }
@@ -36,6 +37,7 @@
   --color-success-soft: var(--success-soft);
   --color-success-border: var(--success-border);
   --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
   --color-danger-soft: var(--danger-soft);
   --color-danger-border: var(--danger-border);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
