@@ -15,7 +15,7 @@ async function BookingContent() {
 
   if (error) {
     return (
-      <div role="status" className="border-t border-border py-6 text-sm text-muted">
+      <div className="rounded-2xl border border-danger-border bg-danger-soft p-6 text-sm text-danger">
         {error}
       </div>
     );
@@ -26,7 +26,10 @@ async function BookingContent() {
 
 function BookingSkeleton() {
   return (
-    <p role="status" className="border-t border-border py-5 text-sm text-muted">Memuat pilihan sewa…</p>
+    <div className="grid gap-8 lg:grid-cols-12">
+      <div className="h-72 rounded-2xl border border-border bg-surface lg:col-span-7" />
+      <div className="h-96 rounded-2xl border border-border bg-surface lg:col-span-5" />
+    </div>
   );
 }
 
@@ -34,12 +37,16 @@ export default function BookingPage() {
   return (
     <section className="py-10 sm:py-16">
       <Container>
-        <div className="mb-8 grid items-end gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] md:gap-10">
-          <h1 className="text-5xl font-bold leading-none tracking-[-0.06em] text-foreground sm:text-7xl">
-            Booking
+        <div className="mb-8 max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+            Ringkasan Sewa
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Booking &amp; Estimasi Harga
           </h1>
-          <p className="max-w-xs text-sm leading-relaxed text-muted sm:text-base md:justify-self-end">
-            Periksa barang, tanggal, dan estimasi sebelum menghubungi admin.
+          <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            Periksa kembali daftar barang, sesuaikan jumlah unit dan tanggal
+            sewa, lalu kirim ke WhatsApp admin untuk konfirmasi.
           </p>
         </div>
 

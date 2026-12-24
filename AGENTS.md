@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Proyek
-Website rental kamera Fokus Photo Rental. Baca `PRD.md` sebelum mengerjakan fitur apa pun.
+Website rental kamera Fokus Rental Jakarta. Baca `PRD.md` sebelum mengerjakan fitur apa pun.
 
 ## Stack
 Next.js (App Router, versi stabil terbaru), TypeScript strict, Tailwind CSS, Supabase (Postgres, Auth, Storage). Gunakan npm.
@@ -34,7 +34,7 @@ Next.js (App Router, versi stabil terbaru), TypeScript strict, Tailwind CSS, Sup
 - Jika ada revisi, perbarui PRD.md (dan README.md bila perlu) sebelum mengubah kode, lalu tunggu persetujuan.
 - Catat setiap revisi di bagian "Riwayat Perubahan" di akhir PRD.md: tanggal dan isi perubahan.
 - Teks antarmuka berbahasa Indonesia; nama variabel dan file berbahasa Inggris.
-- Ikuti desain di `PRD.md` bagian 8: monokrom modern bergaya editorial studio fotografi, tanpa warna tambahan atau gradien, dan hindari gaya template generik ("AI slop").
+- Ikuti desain di `PRD.md` bagian 8: desain modern berwarna (non-monokrom) dengan logo resmi Fokus Rental Jakarta, aksen Camera Copper (`#D95D24`) + warna semantik fungsional, foto produk berwarna penuh tanpa `grayscale`, dan hindari gaya template generik ("AI slop").
 - Logika harga hanya di satu tempat (`lib/pricing.ts`), tanpa promo/diskon durasi: `total (harga per hari x jumlah unit) x jumlah_hari` (inklusif).
 - Jangan menampilkan nomor WhatsApp tujuan secara teks di halaman web; gunakan hanya di balik tautan `wa.me`.
 - Sertakan tautan Login (`/admin/login`) di navbar, dan lengkapi form `/admin/login` dengan komponen login standar (email, password + tombol tampilkan/sembunyikan, checkbox "Ingat email saya", validasi/loading, tanpa pendaftaran akun).

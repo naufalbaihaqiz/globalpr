@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
-  name: "Fokus Photo Rental",
-  shortName: "Fokus Photo",
+  name: "Fokus Rental Jakarta",
+  shortName: "Fokus Rental",
   tagline: "Rental kamera dan perlengkapannya di Jakarta Selatan",
   locationShort: "Jakarta Selatan",
   pickupPolicy: "Pengambilan hanya di toko",

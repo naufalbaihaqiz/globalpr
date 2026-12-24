@@ -126,15 +126,19 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
   return (
     <div className="space-y-8">
       {isPreviewData ? (
-        <p className="border-t border-border pt-4 text-sm text-muted">Pratinjau dengan data contoh, bukan stok aktual.</p>
+        <div className="rounded-xl border border-accent-border bg-accent-soft px-4 py-3 text-sm text-foreground">
+          <span className="font-semibold text-accent">Mode pratinjau:</span>{" "}
+          Data barang menggunakan contoh sementara karena variabel Supabase
+          belum diatur.
+        </div>
       ) : null}
 
       {adjustmentNotices.length > 0 ? (
         <div
           role="status"
-          className="border-l border-foreground pl-4 text-sm text-foreground"
+          className="rounded-xl border border-accent-border bg-accent-soft p-4 text-sm text-foreground"
         >
-          <p className="text-sm font-semibold">
+          <p className="font-heading text-xs font-semibold uppercase tracking-widest text-accent">
             Penyesuaian Pilihan Otomatis
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
@@ -146,11 +150,11 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
       ) : null}
 
       {selectedEntries.length === 0 ? (
-        <div className="border-y border-border py-10 sm:py-16">
-          <h2 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
+        <div className="rounded-2xl border border-border bg-surface px-6 py-14 text-center shadow-xs">
+          <h2 className="font-heading text-xl font-bold text-foreground">
             Belum ada barang yang dipilih
           </h2>
-          <p className="mt-2 max-w-md text-sm text-muted">
+          <p className="mx-auto mt-2 max-w-md text-sm text-muted">
             Pilih kamera, lensa, atau perlengkapan lainnya di halaman katalog
             untuk menghitung estimasi harga sewa.
           </p>
@@ -161,33 +165,37 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
           </div>
         </div>
       ) : (
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Daftar barang terpilih */}
-          <div className="min-w-0 border-t border-foreground lg:col-span-7">
-            <div className="flex items-center justify-between gap-3 py-2">
-              <h2 className="font-heading text-xl font-bold text-foreground">
+          <div className="space-y-4 lg:col-span-7">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="font-heading text-lg font-bold text-foreground">
                 Barang Terpilih ({selectedEntries.length})
               </h2>
               <button
                 type="button"
                 onClick={clearItems}
-                className="min-h-11 px-2 text-sm text-muted underline underline-offset-4 hover:text-foreground"
+                className="min-h-10 px-2 text-sm font-medium text-danger hover:underline"
               >
                 Kosongkan semua
               </button>
             </div>
 
-            <ul className="divide-y divide-border border-y border-border">
+            <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-xs">
               {selectedEntries.map(({ item, quantity }) => {
                 const dailySubtotal = item.price_per_day * quantity;
 
                 return (
                   <li
                     key={item.id}
-                    className="flex flex-col gap-4 py-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+                    className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
                   >
                     <div className="flex items-start gap-4">
-                      <EquipmentPhoto item={item} sample={isPreviewData} compact />
+                      <EquipmentPhoto
+                        item={item}
+                        sample={isPreviewData}
+                        compact
+                      />
 
                       <div className="min-w-0">
                         <p className="font-heading text-base font-bold text-foreground">
@@ -197,7 +205,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                           {formatRupiah(item.price_per_day)}/hari per unit ·
                           Stok: {item.stock} unit
                         </p>
-                        <p className="mt-1 text-sm font-medium text-foreground">
+                        <p className="mt-1 text-sm font-semibold text-foreground tabular-nums">
                           Subtotal harian: {formatRupiah(dailySubtotal)}/hari
                         </p>
                       </div>
@@ -205,18 +213,18 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
 
                     <div className="flex items-center justify-between gap-3 sm:justify-end">
                       <div
-                        className="inline-flex items-center border border-foreground"
+                        className="inline-flex items-center rounded-xl border border-accent bg-accent-soft"
                         aria-label={`Ubah jumlah ${item.name}`}
                       >
                         <button
                           type="button"
                           onClick={() => decrementItem(item.id, item.stock)}
                           aria-label={`Kurangi jumlah ${item.name}`}
-                          className="flex size-11 items-center justify-center text-sm font-medium text-foreground hover:bg-foreground hover:text-background"
+                          className="flex size-10 items-center justify-center rounded-l-xl text-sm font-bold text-accent transition-colors hover:bg-accent hover:text-white"
                         >
                           −
                         </button>
-                        <span className="min-w-8 text-center text-sm font-medium text-foreground">
+                        <span className="min-w-8 text-center text-sm font-bold tabular-nums text-foreground">
                           {quantity}
                         </span>
                         <button
@@ -224,7 +232,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                           onClick={() => incrementItem(item.id, item.stock)}
                           disabled={quantity >= item.stock}
                           aria-label={`Tambah jumlah ${item.name}`}
-                          className="flex size-11 items-center justify-center text-sm font-medium text-foreground enabled:hover:bg-foreground enabled:hover:text-background disabled:cursor-not-allowed disabled:text-muted"
+                          className="flex size-10 items-center justify-center rounded-r-xl text-sm font-bold text-accent transition-colors enabled:hover:bg-accent enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
                         >
                           +
                         </button>
@@ -233,7 +241,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                       <button
                         type="button"
                         onClick={() => removeItem(item.id)}
-                        className="min-h-11 px-2 text-sm text-muted underline underline-offset-4 hover:text-foreground"
+                        className="min-h-10 px-2 text-sm text-muted hover:text-danger hover:underline"
                       >
                         Hapus
                       </button>
@@ -243,7 +251,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
               })}
             </ul>
 
-            <div className="pt-5">
+            <div>
               <LinkButton href="/katalog" variant="secondary">
                 + Tambah Barang Lain
               </LinkButton>
@@ -251,9 +259,9 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
           </div>
 
           {/* Tanggal & Estimasi Harga */}
-          <div className="min-w-0 space-y-6 border-t border-foreground pt-5 lg:col-span-5">
+          <div className="space-y-6 rounded-2xl border border-border bg-surface p-6 shadow-xs lg:col-span-5">
             <div>
-              <h2 className="font-heading text-xl font-bold text-foreground">
+              <h2 className="font-heading text-lg font-bold text-foreground">
                 Tanggal Sewa
               </h2>
               <p className="mt-1 text-sm text-muted">
@@ -262,10 +270,10 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
               </p>
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <div className="min-w-0">
+                <div>
                   <label
                     htmlFor="booking-start-date"
-                    className="block text-sm font-medium"
+                    className="block text-xs font-semibold uppercase tracking-widest text-muted"
                   >
                     Tanggal Mulai
                   </label>
@@ -275,14 +283,14 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                     min={todayJakarta}
                     value={effectiveStartDate}
                     onChange={(event) => setStartDate(event.target.value)}
-                    className="mt-1.5 block min-h-11 w-full min-w-0 border border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:border-foreground"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-background px-3.5 py-2 text-sm text-foreground focus:border-accent focus:bg-surface focus:outline-none"
                   />
                 </div>
 
-                <div className="min-w-0">
+                <div>
                   <label
                     htmlFor="booking-end-date"
-                    className="block text-sm font-medium"
+                    className="block text-xs font-semibold uppercase tracking-widest text-muted"
                   >
                     Tanggal Selesai
                   </label>
@@ -292,13 +300,13 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                     min={effectiveStartDate}
                     value={effectiveEndDate}
                     onChange={(event) => setEndDate(event.target.value)}
-                    className="mt-1.5 block min-h-11 w-full min-w-0 border border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:border-foreground"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-background px-3.5 py-2 text-sm text-foreground focus:border-accent focus:bg-surface focus:outline-none"
                   />
                 </div>
               </div>
 
               {dateError ? (
-                <p role="alert" className="mt-3 border-l border-foreground pl-3 text-sm text-foreground">
+                <p className="mt-3 rounded-xl border border-danger-border bg-danger-soft px-3.5 py-2.5 text-sm text-danger">
                   {dateError}
                 </p>
               ) : null}
@@ -307,25 +315,28 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
             <div className="space-y-3 border-t border-border pt-5 text-sm">
               <div className="flex items-center justify-between text-muted">
                 <span>Durasi sewa</span>
-                <span className="font-semibold text-foreground">
+                <span className="font-semibold text-foreground tabular-nums">
                   {estimate.totalDays} hari
                 </span>
               </div>
 
               <div className="flex items-center justify-between text-muted">
                 <span>Total tarif per hari</span>
-                <span className="font-semibold text-foreground">
+                <span className="font-semibold text-foreground tabular-nums">
                   {formatRupiah(estimate.dailyTotal)}/hari
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-border pt-4">
+              <div className="flex items-baseline justify-between rounded-xl border border-accent-border bg-accent-soft p-4">
                 <div>
-                  <p className="font-heading text-base font-bold text-foreground">
+                  <p className="font-heading text-sm font-bold text-foreground">
                     Estimasi Total
                   </p>
+                  <p className="text-xs text-muted">
+                    Harga estimasi dalam Rupiah
+                  </p>
                 </div>
-                <p className="break-all font-heading text-2xl font-bold tabular-nums text-foreground sm:text-3xl">
+                <p className="font-heading text-2xl font-bold tabular-nums text-accent">
                   {formatRupiah(estimate.estimatedTotal)}
                 </p>
               </div>
@@ -337,27 +348,27 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                   href={whatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 w-full items-center justify-center border border-foreground bg-foreground px-5 py-3 text-sm font-medium text-background hover:bg-muted"
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-success px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-success-hover"
                 >
                   Pesan via WhatsApp
                 </a>
 
-                <details className="border-b border-border text-sm text-muted">
-                  <summary className="min-h-11 cursor-pointer py-3 font-semibold text-foreground">
+                <details className="rounded-xl border border-border bg-background p-3.5 text-xs text-muted">
+                  <summary className="cursor-pointer font-semibold text-foreground">
                     Pratinjau pesan WhatsApp
                   </summary>
-                  <pre className="whitespace-pre-wrap break-words pb-4 font-sans text-sm leading-relaxed text-muted">
+                  <pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-relaxed text-muted">
                     {whatsAppMessage}
                   </pre>
                 </details>
               </div>
             ) : (
-              <Button variant="primary" disabled className="min-h-12 w-full">
+              <Button variant="whatsapp" disabled className="min-h-12 w-full">
                 Pesan via WhatsApp
               </Button>
             )}
 
-            <p className="text-sm leading-relaxed text-muted">
+            <p className="text-xs leading-relaxed text-muted">
               Stok adalah jumlah unit yang dimiliki toko, bukan sisa per
               tanggal. Ketersediaan tanggal, syarat sewa, jam ambil di toko, dan
               pembayaran akan dikonfirmasi admin di chat WhatsApp.

@@ -4,7 +4,7 @@ import { useActionState, useState, useSyncExternalStore } from "react";
 import { loginAdminAction, type ActionFeedback } from "@/app/admin/actions";
 import { Button } from "@/components/ui/Button";
 
-const REMEMBERED_EMAIL_KEY = "fokus_photo_rental_admin_email";
+const REMEMBERED_EMAIL_KEY = "fokus_rental_jakarta_admin_email";
 
 const INITIAL_FEEDBACK: ActionFeedback = {
   error: null,
@@ -36,7 +36,7 @@ function EyeIcon({ visible }: { visible: boolean }) {
         fill="none"
         className="size-5"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
@@ -55,7 +55,7 @@ function EyeIcon({ visible }: { visible: boolean }) {
       fill="none"
       className="size-5"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -103,9 +103,12 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
   }
 
   return (
-    <div className="min-w-0 border-t border-border pt-5">
+    <div className="rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-8">
       {!supabaseConfigured ? (
-        <div role="status" className="mb-6 border-l border-foreground pl-3 text-sm leading-relaxed text-muted">
+        <div
+          role="status"
+          className="mb-6 rounded-xl border border-accent-border bg-accent-soft p-4 text-xs leading-relaxed text-foreground"
+        >
           Layanan autentikasi belum terhubung. Lengkapi konfigurasi Supabase di
           pengaturan aplikasi sebelum masuk.
         </div>
@@ -115,7 +118,7 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
         <div>
           <label
             htmlFor="admin-email"
-            className="block text-sm font-semibold text-foreground"
+            className="block text-xs font-semibold uppercase tracking-widest text-muted"
           >
             Email
           </label>
@@ -127,15 +130,15 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
             required
             value={emailValue}
             onChange={(event) => setEmailInput(event.target.value)}
-            placeholder="admin@fokusphotorental.id"
-            className="mt-1.5 min-h-12 w-full border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus-visible:border-foreground"
+            placeholder="admin@fokusrentaljakarta.id"
+            className="mt-1.5 min-h-12 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted focus:border-accent focus:bg-surface focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="admin-password"
-            className="block text-sm font-semibold text-foreground"
+            className="block text-xs font-semibold uppercase tracking-widest text-muted"
           >
             Password
           </label>
@@ -147,7 +150,7 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
               autoComplete="current-password"
               required
               placeholder="Masukkan password"
-              className="min-h-12 w-full border border-border bg-background py-2.5 pl-3.5 pr-14 text-sm text-foreground placeholder:text-muted focus-visible:border-foreground"
+              className="min-h-12 w-full rounded-xl border border-border bg-background py-2.5 pl-4 pr-12 text-sm text-foreground placeholder:text-muted focus:border-accent focus:bg-surface focus:outline-none"
             />
             <button
               type="button"
@@ -157,7 +160,7 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
               }
               aria-pressed={showPassword}
               aria-controls="admin-password"
-              className="absolute right-1 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center text-muted hover:text-foreground"
+              className="absolute right-1.5 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-subtle hover:text-foreground"
             >
               <EyeIcon visible={showPassword} />
             </button>
@@ -165,14 +168,14 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-foreground">
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2.5 text-sm text-foreground">
             <input
               type="checkbox"
               checked={rememberEmail}
               onChange={(event) =>
                 setRememberEmailOverride(event.target.checked)
               }
-              className="h-4 w-4 accent-[#111111]"
+              className="h-4 w-4 accent-[#D95D24]"
             />
             <span>Ingat email saya</span>
           </label>
@@ -181,7 +184,7 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
         {state.error ? (
           <p
             role="alert"
-            className="border-l border-foreground pl-3 text-sm text-foreground"
+            className="rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-sm text-danger"
           >
             {state.error}
           </p>
@@ -197,7 +200,7 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
         </Button>
       </form>
 
-      <p className="mt-6 border-t border-border pt-4 text-sm leading-relaxed text-muted">
+      <p className="mt-6 border-t border-border pt-4 text-xs leading-relaxed text-muted">
         Khusus admin terdaftar. Tidak ada pendaftaran akun di situs ini.
       </p>
     </div>

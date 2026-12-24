@@ -1,17 +1,20 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "secondary";
+type ButtonVariant = "primary" | "secondary" | "dark" | "whatsapp";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-foreground text-background border border-foreground hover:bg-muted",
+    "bg-accent text-white border border-accent hover:bg-accent-hover shadow-xs",
   secondary:
-    "bg-background text-foreground border border-border hover:border-foreground",
+    "bg-surface text-foreground border border-border hover:border-foreground/40 hover:bg-surface-subtle",
+  dark: "bg-surface-dark text-white border border-surface-dark hover:bg-foreground/90",
+  whatsapp:
+    "bg-success text-white border border-success hover:bg-success-hover shadow-xs",
 };
 
 const BASE_CLASSES =
-  "inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:border-border disabled:bg-background disabled:text-muted";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

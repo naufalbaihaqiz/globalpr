@@ -36,7 +36,7 @@ async function ProtectedAdminDashboard() {
 
   if (categoriesResponse.error || itemsResponse.error) {
     return (
-      <div className="rounded-xl border border-foreground p-6 text-sm text-foreground">
+      <div className="rounded-2xl border border-danger-border bg-danger-soft p-6 text-sm text-danger">
         Gagal memuat data admin dari Supabase. Periksa koneksi atau kebijakan
         RLS database.
       </div>
@@ -59,8 +59,8 @@ export default function AdminDashboardPage() {
         <Suspense
           fallback={
             <div className="space-y-6">
-              <div className="h-16 rounded-xl border border-border" />
-              <div className="h-96 rounded-2xl border border-border" />
+              <div className="h-16 rounded-2xl border border-border bg-surface" />
+              <div className="h-96 rounded-2xl border border-border bg-surface" />
             </div>
           }
         >

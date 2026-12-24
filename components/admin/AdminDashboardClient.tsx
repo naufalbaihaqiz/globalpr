@@ -128,7 +128,7 @@ export function AdminDashboardClient({
       {/* Header panel admin */}
       <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-muted">
+          <p className="text-xs font-semibold uppercase tracking-widest text-accent">
             Panel Admin · {adminEmail}
           </p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-foreground">
@@ -141,7 +141,7 @@ export function AdminDashboardClient({
             Lihat Katalog
           </LinkButton>
           <form action={logoutAdminAction}>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="dark">
               Keluar
             </Button>
           </form>
@@ -150,7 +150,7 @@ export function AdminDashboardClient({
 
       {/* Tab navigasi */}
       <div
-        className="flex border-b border-border"
+        className="flex gap-2 border-b border-border"
         role="tablist"
         aria-label="Bagian pengelolaan"
       >
@@ -161,7 +161,7 @@ export function AdminDashboardClient({
           onClick={() => setActiveTab("items")}
           className={`min-h-11 border-b-2 px-5 py-3 text-sm font-semibold transition-colors ${
             activeTab === "items"
-              ? "border-foreground text-foreground"
+              ? "border-accent text-accent"
               : "border-transparent text-muted hover:text-foreground"
           }`}
         >
@@ -174,7 +174,7 @@ export function AdminDashboardClient({
           onClick={() => setActiveTab("categories")}
           className={`min-h-11 border-b-2 px-5 py-3 text-sm font-semibold transition-colors ${
             activeTab === "categories"
-              ? "border-foreground text-foreground"
+              ? "border-accent text-accent"
               : "border-transparent text-muted hover:text-foreground"
           }`}
         >
@@ -185,7 +185,7 @@ export function AdminDashboardClient({
       {actionMessage.error ? (
         <div
           role="alert"
-          className="rounded-xl border border-foreground px-4 py-3 text-sm text-foreground"
+          className="rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-sm text-danger"
         >
           {actionMessage.error}
         </div>
@@ -194,7 +194,7 @@ export function AdminDashboardClient({
       {actionMessage.success ? (
         <div
           role="status"
-          className="rounded-xl border border-border px-4 py-3 text-sm text-foreground"
+          className="rounded-xl border border-success-border bg-success-soft px-4 py-3 text-sm text-success"
         >
           {actionMessage.success}
         </div>
@@ -203,7 +203,7 @@ export function AdminDashboardClient({
       {activeTab === "items" ? (
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Form tambah / ubah barang */}
-          <div className="rounded-2xl border border-border p-6 lg:col-span-5">
+          <div className="rounded-2xl border border-border bg-surface p-6 shadow-xs lg:col-span-5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-heading text-lg font-bold text-foreground">
                 {editingItem ? "Ubah Barang" : "Tambah Barang"}
@@ -212,7 +212,7 @@ export function AdminDashboardClient({
                 <button
                   type="button"
                   onClick={() => setEditingItem(null)}
-                  className="min-h-11 px-2 text-sm text-muted underline underline-offset-4 hover:text-foreground"
+                  className="min-h-10 px-2 text-sm font-medium text-muted underline underline-offset-4 hover:text-foreground"
                 >
                   Batal ubah
                 </button>
@@ -245,7 +245,7 @@ export function AdminDashboardClient({
                   required
                   defaultValue={editingItem?.name ?? ""}
                   placeholder="Contoh: Sony A7 IV (Body Only)"
-                  className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+                  className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-accent focus:bg-surface focus:outline-none"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export function AdminDashboardClient({
                   id="item-category"
                   name="category_id"
                   defaultValue={editingItem?.category_id ?? ""}
-                  className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+                  className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-accent focus:bg-surface focus:outline-none"
                 >
                   <option value="">Tanpa kategori</option>
                   {categories.map((cat) => (
@@ -287,7 +287,7 @@ export function AdminDashboardClient({
                     step={1000}
                     required
                     defaultValue={editingItem?.price_per_day ?? 0}
-                    className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-accent focus:bg-surface focus:outline-none"
                   />
                 </div>
 
@@ -306,7 +306,7 @@ export function AdminDashboardClient({
                     step={1}
                     required
                     defaultValue={editingItem?.stock ?? 1}
-                    className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-accent focus:bg-surface focus:outline-none"
                   />
                 </div>
               </div>
@@ -324,7 +324,7 @@ export function AdminDashboardClient({
                   rows={3}
                   defaultValue={editingItem?.description ?? ""}
                   placeholder="Kelengkapan unit, catatan singkat, dll."
-                  className="mt-1.5 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-accent focus:bg-surface focus:outline-none"
                 />
               </div>
 
@@ -340,12 +340,12 @@ export function AdminDashboardClient({
                   name="image_file"
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
-                  className="mt-1.5 block w-full text-xs text-muted file:mr-3 file:min-h-10 file:rounded-lg file:border file:border-foreground file:bg-background file:px-3.5 file:py-1.5 file:text-xs file:font-medium file:text-foreground"
+                  className="mt-1.5 block w-full text-xs text-muted file:mr-3 file:min-h-10 file:rounded-xl file:border file:border-accent-border file:bg-accent-soft file:px-3.5 file:py-1.5 file:text-xs file:font-semibold file:text-accent hover:file:bg-accent hover:file:text-white"
                 />
 
                 {editingItemImageUrl ? (
-                  <div className="mt-3 flex items-center gap-3 rounded-xl border border-border p-3">
-                    <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-lg border border-border">
+                  <div className="mt-3 flex items-center gap-3 rounded-xl border border-border bg-background p-3">
+                    <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-lg border border-border bg-surface">
                       <Image
                         src={editingItemImageUrl}
                         alt={editingItem?.name ?? "Foto saat ini"}
@@ -358,7 +358,7 @@ export function AdminDashboardClient({
                       <input
                         type="checkbox"
                         name="remove_image"
-                        className="h-4 w-4 accent-[#111111]"
+                        className="h-4 w-4 accent-[#D95D24]"
                       />
                       Hapus foto saat ini
                     </label>
@@ -372,7 +372,7 @@ export function AdminDashboardClient({
                     type="checkbox"
                     name="is_active"
                     defaultChecked={editingItem ? editingItem.is_active : true}
-                    className="h-4 w-4 accent-[#111111]"
+                    className="h-4 w-4 accent-[#D95D24]"
                   />
                   Aktif di katalog
                 </label>
@@ -382,7 +382,7 @@ export function AdminDashboardClient({
                     type="checkbox"
                     name="is_featured"
                     defaultChecked={editingItem?.is_featured ?? false}
-                    className="h-4 w-4 accent-[#111111]"
+                    className="h-4 w-4 accent-[#D95D24]"
                   />
                   Tampilkan di unggulan
                 </label>
@@ -391,7 +391,7 @@ export function AdminDashboardClient({
               {itemFormState.error ? (
                 <p
                   role="alert"
-                  className="rounded-lg border border-foreground px-3.5 py-2.5 text-sm text-foreground"
+                  className="rounded-xl border border-danger-border bg-danger-soft px-3.5 py-2.5 text-sm text-danger"
                 >
                   {itemFormState.error}
                 </p>
@@ -400,7 +400,7 @@ export function AdminDashboardClient({
               {itemFormState.success ? (
                 <p
                   role="status"
-                  className="rounded-lg border border-border px-3.5 py-2.5 text-sm text-foreground"
+                  className="rounded-xl border border-success-border bg-success-soft px-3.5 py-2.5 text-sm text-success"
                 >
                   {itemFormState.success}
                 </p>
@@ -428,11 +428,11 @@ export function AdminDashboardClient({
             </h2>
 
             {items.length === 0 ? (
-              <div className="rounded-xl border border-border p-8 text-center text-sm text-muted">
+              <div className="rounded-2xl border border-border bg-surface p-8 text-center text-sm text-muted shadow-xs">
                 Belum ada barang. Tambahkan barang pertama di formulir sebelah.
               </div>
             ) : (
-              <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+              <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-xs">
                 {items.map((item) => {
                   const imageUrl = getItemImagePublicUrl(item.image_path);
                   const categoryName = item.category_id
@@ -442,7 +442,7 @@ export function AdminDashboardClient({
                   return (
                     <li key={item.id} className="space-y-3 p-4 sm:p-5">
                       <div className="flex items-start gap-4">
-                        <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border border-border">
+                        <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl border border-border bg-surface-subtle">
                           {imageUrl ? (
                             <Image
                               src={imageUrl}
@@ -463,24 +463,30 @@ export function AdminDashboardClient({
                             <p className="font-heading text-base font-bold text-foreground">
                               {item.name}
                             </p>
-                            {!item.is_active ? (
-                              <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted">
+                            {item.is_active ? (
+                              <span className="rounded-full border border-success-border bg-success-soft px-2.5 py-0.5 text-xs font-semibold text-success">
+                                Aktif
+                              </span>
+                            ) : (
+                              <span className="rounded-full border border-border bg-surface-subtle px-2.5 py-0.5 text-xs font-medium text-muted">
                                 Nonaktif
                               </span>
-                            ) : null}
+                            )}
                             {item.is_featured ? (
-                              <span className="rounded-full border border-foreground px-2.5 py-0.5 text-xs font-medium text-foreground">
+                              <span className="rounded-full border border-accent-border bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">
                                 Unggulan
+                              </span>
+                            ) : null}
+                            {item.stock === 0 ? (
+                              <span className="rounded-full border border-danger-border bg-danger-soft px-2.5 py-0.5 text-xs font-semibold text-danger">
+                                Stok habis
                               </span>
                             ) : null}
                           </div>
 
                           <p className="mt-1 text-sm text-muted">
                             {categoryName} · {formatRupiah(item.price_per_day)}
-                            /hari ·{" "}
-                            {item.stock === 0
-                              ? "Stok habis (0)"
-                              : `Stok: ${item.stock} unit`}
+                            /hari · Stok: {item.stock} unit
                           </p>
                         </div>
                       </div>
@@ -492,7 +498,7 @@ export function AdminDashboardClient({
                           onClick={() =>
                             handleToggleFlag(item, "is_active", !item.is_active)
                           }
-                          className="min-h-10 rounded-lg border border-border px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-foreground disabled:opacity-40"
+                          className="min-h-10 rounded-xl border border-border bg-background px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-surface-subtle disabled:opacity-40"
                         >
                           {item.is_active ? "Nonaktifkan" : "Aktifkan"}
                         </button>
@@ -507,7 +513,7 @@ export function AdminDashboardClient({
                               !item.is_featured,
                             )
                           }
-                          className="min-h-10 rounded-lg border border-border px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-foreground disabled:opacity-40"
+                          className="min-h-10 rounded-xl border border-border bg-background px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-foreground/40 hover:bg-surface-subtle disabled:opacity-40"
                         >
                           {item.is_featured
                             ? "Hapus Unggulan"
@@ -517,7 +523,7 @@ export function AdminDashboardClient({
                         <button
                           type="button"
                           onClick={() => setEditingItem(item)}
-                          className="min-h-10 rounded-lg border border-foreground px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background"
+                          className="min-h-10 rounded-xl border border-accent-border bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
                         >
                           Ubah
                         </button>
@@ -526,7 +532,7 @@ export function AdminDashboardClient({
                           type="button"
                           disabled={isMutating}
                           onClick={() => handleDeleteItem(item)}
-                          className="ml-auto min-h-10 px-2 text-xs text-muted underline underline-offset-4 hover:text-foreground disabled:opacity-40"
+                          className="ml-auto min-h-10 px-2 text-xs font-medium text-muted hover:text-danger hover:underline disabled:opacity-40"
                         >
                           Hapus
                         </button>
@@ -541,7 +547,7 @@ export function AdminDashboardClient({
       ) : (
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Form tambah / ubah kategori */}
-          <div className="rounded-2xl border border-border p-6 lg:col-span-5">
+          <div className="rounded-2xl border border-border bg-surface p-6 shadow-xs lg:col-span-5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-heading text-lg font-bold text-foreground">
                 {editingCategory ? "Ubah Kategori" : "Tambah Kategori"}
@@ -550,7 +556,7 @@ export function AdminDashboardClient({
                 <button
                   type="button"
                   onClick={resetCategoryForm}
-                  className="min-h-11 px-2 text-sm text-muted underline underline-offset-4 hover:text-foreground"
+                  className="min-h-10 px-2 text-sm text-muted underline underline-offset-4 hover:text-foreground"
                 >
                   Batal ubah
                 </button>
@@ -585,7 +591,7 @@ export function AdminDashboardClient({
                     }
                   }}
                   placeholder="Contoh: Kamera Mirrorless"
-                  className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+                  className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-accent focus:bg-surface focus:outline-none"
                 />
               </div>
 
@@ -604,14 +610,14 @@ export function AdminDashboardClient({
                   value={categorySlugDraft}
                   onChange={(event) => setCategorySlugDraft(event.target.value)}
                   placeholder="kamera-mirrorless"
-                  className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+                  className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-accent focus:bg-surface focus:outline-none"
                 />
               </div>
 
               {categoryFormState.error ? (
                 <p
                   role="alert"
-                  className="rounded-lg border border-foreground px-3.5 py-2.5 text-sm text-foreground"
+                  className="rounded-xl border border-danger-border bg-danger-soft px-3.5 py-2.5 text-sm text-danger"
                 >
                   {categoryFormState.error}
                 </p>
@@ -620,7 +626,7 @@ export function AdminDashboardClient({
               {categoryFormState.success ? (
                 <p
                   role="status"
-                  className="rounded-lg border border-border px-3.5 py-2.5 text-sm text-foreground"
+                  className="rounded-xl border border-success-border bg-success-soft px-3.5 py-2.5 text-sm text-success"
                 >
                   {categoryFormState.success}
                 </p>
@@ -648,11 +654,11 @@ export function AdminDashboardClient({
             </h2>
 
             {categories.length === 0 ? (
-              <div className="rounded-xl border border-border p-8 text-center text-sm text-muted">
+              <div className="rounded-2xl border border-border bg-surface p-8 text-center text-sm text-muted shadow-xs">
                 Belum ada kategori.
               </div>
             ) : (
-              <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+              <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-xs">
                 {categories.map((category) => (
                   <li
                     key={category.id}
@@ -672,7 +678,7 @@ export function AdminDashboardClient({
                       <button
                         type="button"
                         onClick={() => startEditCategory(category)}
-                        className="min-h-10 rounded-lg border border-foreground px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background"
+                        className="min-h-10 rounded-xl border border-accent-border bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
                       >
                         Ubah
                       </button>
@@ -680,7 +686,7 @@ export function AdminDashboardClient({
                         type="button"
                         disabled={isMutating}
                         onClick={() => handleDeleteCategory(category)}
-                        className="min-h-10 px-2 text-xs text-muted underline underline-offset-4 hover:text-foreground disabled:opacity-40"
+                        className="min-h-10 px-2 text-xs font-medium text-muted hover:text-danger hover:underline disabled:opacity-40"
                       >
                         Hapus
                       </button>
