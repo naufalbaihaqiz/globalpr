@@ -8,9 +8,9 @@ export function HeroPhoto() {
 
   return (
     <figure className="relative">
-      <div className="relative isolate aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-surface-dark shadow-lg">
+      <div className="relative isolate aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-surface-subtle shadow-md">
         {failed ? (
-          <div className="absolute inset-0 grid place-items-center p-6 text-center text-zinc-300">
+          <div className="absolute inset-0 grid place-items-center p-6 text-center text-muted">
             <p className="text-sm">Foto ilustrasi belum dapat dimuat.</p>
           </div>
         ) : (

@@ -175,7 +175,7 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
               onChange={(event) =>
                 setRememberEmailOverride(event.target.checked)
               }
-              className="h-4 w-4 accent-[#D95D24]"
+              className="h-4 w-4 accent-[#2563EB]"
             />
             <span>Ingat email saya</span>
           </label>

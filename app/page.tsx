@@ -307,15 +307,15 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl bg-surface-dark p-6 text-white shadow-sm sm:p-8">
+            <div className="flex flex-col justify-between rounded-2xl bg-accent p-6 text-white shadow-sm sm:p-8">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-accent-border">
+                <p className="text-xs font-semibold uppercase tracking-widest text-blue-100">
                   Kontak Admin
                 </p>
                 <h2 className="mt-2 text-2xl font-bold text-white">
                   Konfirmasi jadwal &amp; ketersediaan
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+                <p className="mt-4 text-sm leading-relaxed text-blue-50">
                   Hubungi admin langsung melalui WhatsApp untuk konfirmasi
                   ketersediaan tanggal, syarat sewa, jam ambil di toko, dan
                   pembayaran.
@@ -327,14 +327,14 @@ export default function HomePage() {
                   href={contactWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-success px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-success-hover"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-success px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-success-hover"
                 >
                   Chat Admin via WhatsApp <Arrow diagonal />
                 </a>
                 <LinkButton
                   href="/katalog"
                   variant="secondary"
-                  className="min-h-12 border-zinc-700 bg-transparent text-white hover:border-zinc-500 hover:bg-zinc-800"
+                  className="min-h-12 border-white/30 bg-white/10 text-white hover:border-white hover:bg-white hover:text-accent"
                 >
                   Buka Katalog
                 </LinkButton>

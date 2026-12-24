@@ -148,14 +148,14 @@ export function CatalogClient({
       )}
 
       {totalSelectedUnits > 0 ? (
-        <div className="sticky bottom-4 z-20 rounded-2xl bg-surface-dark p-4 text-white shadow-lg sm:p-5">
+        <div className="sticky bottom-4 z-20 rounded-2xl border-2 border-accent bg-surface p-4 text-foreground shadow-lg sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="font-heading text-sm font-bold text-white">
+              <p className="font-heading text-sm font-bold text-foreground">
                 {selectedItemCount} jenis barang dipilih ({totalSelectedUnits}{" "}
                 unit)
               </p>
-              <p className="text-sm text-zinc-300">
+              <p className="text-sm text-muted">
                 Lanjutkan ke halaman booking untuk memilih tanggal dan melihat
                 estimasi total sewa.
               </p>

@@ -141,7 +141,7 @@ export function AdminDashboardClient({
             Lihat Katalog
           </LinkButton>
           <form action={logoutAdminAction}>
-            <Button type="submit" variant="dark">
+            <Button type="submit" variant="secondary">
               Keluar
             </Button>
           </form>
@@ -358,7 +358,7 @@ export function AdminDashboardClient({
                       <input
                         type="checkbox"
                         name="remove_image"
-                        className="h-4 w-4 accent-[#D95D24]"
+                        className="h-4 w-4 accent-[#2563EB]"
                       />
                       Hapus foto saat ini
                     </label>
@@ -372,7 +372,7 @@ export function AdminDashboardClient({
                     type="checkbox"
                     name="is_active"
                     defaultChecked={editingItem ? editingItem.is_active : true}
-                    className="h-4 w-4 accent-[#D95D24]"
+                    className="h-4 w-4 accent-[#2563EB]"
                   />
                   Aktif di katalog
                 </label>
@@ -382,7 +382,7 @@ export function AdminDashboardClient({
                     type="checkbox"
                     name="is_featured"
                     defaultChecked={editingItem?.is_featured ?? false}
-                    className="h-4 w-4 accent-[#D95D24]"
+                    className="h-4 w-4 accent-[#2563EB]"
                   />
                   Tampilkan di unggulan
                 </label>
