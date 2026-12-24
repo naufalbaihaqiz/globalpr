@@ -8,49 +8,43 @@ export function SiteFooter() {
   );
 
   return (
-    <footer className="border-t border-border bg-background">
-      <Container className="py-12 sm:py-14">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <footer className="bg-foreground text-background">
+      <Container className="pb-6 pt-10 sm:pt-14">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_auto]">
           <div className="space-y-2">
-            <p className="font-heading text-base font-bold text-foreground">
+            <p className="max-w-[12ch] font-heading text-2xl font-bold uppercase leading-tight sm:text-3xl">
               {SITE_CONFIG.name}
             </p>
-            <p className="text-sm leading-relaxed text-muted">
-              {SITE_CONFIG.tagline}. {SITE_CONFIG.pickupPolicy}.
-            </p>
+            <p className="text-sm text-border">Rental kamera · {SITE_CONFIG.locationShort}</p>
           </div>
 
           <div className="space-y-2">
-            <p className="font-heading text-xs font-semibold uppercase tracking-widest text-foreground">
+            <p className="text-sm font-semibold uppercase tracking-widest">
               Lokasi &amp; Jam Buka
             </p>
-            <p className="text-sm leading-relaxed text-muted">
+            <p className="text-sm leading-relaxed text-border">
               {SITE_CONFIG.storeAddress}
             </p>
-            <p className="text-sm text-muted">{SITE_CONFIG.openingHours}</p>
+            <p className="text-sm text-border">{SITE_CONFIG.openingHours}</p>
           </div>
 
           <div className="space-y-2">
-            <p className="font-heading text-xs font-semibold uppercase tracking-widest text-foreground">
+            <p className="text-sm font-semibold uppercase tracking-widest">
               Kontak Admin
-            </p>
-            <p className="text-sm leading-relaxed text-muted">
-              Konfirmasi ketersediaan tanggal, syarat sewa, dan jam ambil
-              langsung bersama admin.
             </p>
             <a
               href={contactWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center text-sm font-semibold text-foreground underline underline-offset-4 hover:text-muted"
+              className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 hover:text-border focus-visible:ring-2 focus-visible:ring-background"
             >
               Chat Admin via WhatsApp
             </a>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-border pt-6 text-xs text-muted">
-          © {SITE_CONFIG.name} — {SITE_CONFIG.locationShort}
+        <div className="mt-8 border-t border-muted pt-5 text-sm text-border">
+          © {SITE_CONFIG.name}
         </div>
       </Container>
     </footer>

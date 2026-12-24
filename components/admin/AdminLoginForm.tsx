@@ -103,9 +103,9 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-background p-6 sm:p-8">
+    <div className="min-w-0 border-t border-border pt-5">
       {!supabaseConfigured ? (
-        <div className="mb-6 rounded-xl border border-foreground p-4 text-xs leading-relaxed text-foreground">
+        <div role="status" className="mb-6 border-l border-foreground pl-3 text-sm leading-relaxed text-muted">
           Layanan autentikasi belum terhubung. Lengkapi konfigurasi Supabase di
           pengaturan aplikasi sebelum masuk.
         </div>
@@ -115,7 +115,7 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
         <div>
           <label
             htmlFor="admin-email"
-            className="block text-xs font-semibold uppercase tracking-widest text-muted"
+            className="block text-sm font-semibold text-foreground"
           >
             Email
           </label>
@@ -128,14 +128,14 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
             value={emailValue}
             onChange={(event) => setEmailInput(event.target.value)}
             placeholder="admin@fokusphotorental.id"
-            className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus:border-foreground focus:outline-none"
+            className="mt-1.5 min-h-12 w-full border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus-visible:border-foreground"
           />
         </div>
 
         <div>
           <label
             htmlFor="admin-password"
-            className="block text-xs font-semibold uppercase tracking-widest text-muted"
+            className="block text-sm font-semibold text-foreground"
           >
             Password
           </label>
@@ -147,7 +147,7 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
               autoComplete="current-password"
               required
               placeholder="Masukkan password"
-              className="min-h-11 w-full rounded-lg border border-border bg-background py-2.5 pl-3.5 pr-12 text-sm text-foreground placeholder:text-muted focus:border-foreground focus:outline-none"
+              className="min-h-12 w-full border border-border bg-background py-2.5 pl-3.5 pr-14 text-sm text-foreground placeholder:text-muted focus-visible:border-foreground"
             />
             <button
               type="button"
@@ -156,7 +156,8 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
                 showPassword ? "Sembunyikan password" : "Tampilkan password"
               }
               aria-pressed={showPassword}
-              className="absolute right-1 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-md text-muted transition-colors hover:text-foreground"
+              aria-controls="admin-password"
+              className="absolute right-1 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center text-muted hover:text-foreground"
             >
               <EyeIcon visible={showPassword} />
             </button>
@@ -164,7 +165,7 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <label className="inline-flex min-h-10 cursor-pointer items-center gap-2.5 text-sm text-foreground">
+          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-foreground">
             <input
               type="checkbox"
               checked={rememberEmail}
@@ -180,7 +181,7 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
         {state.error ? (
           <p
             role="alert"
-            className="rounded-lg border border-foreground px-3.5 py-2.5 text-sm text-foreground"
+            className="border-l border-foreground pl-3 text-sm text-foreground"
           >
             {state.error}
           </p>
@@ -196,9 +197,8 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
         </Button>
       </form>
 
-      <p className="mt-6 border-t border-border pt-4 text-xs leading-relaxed text-muted">
-        Khusus admin terdaftar. Hubungi pengelola toko jika lupa atau
-        memerlukan akses masuk.
+      <p className="mt-6 border-t border-border pt-4 text-sm leading-relaxed text-muted">
+        Khusus admin terdaftar. Tidak ada pendaftaran akun di situs ini.
       </p>
     </div>
   );

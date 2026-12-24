@@ -25,26 +25,21 @@ async function AdminLoginGate() {
 
 export default function AdminLoginPage() {
   return (
-    <section className="py-12 sm:py-20">
-      <Container className="max-w-md">
-        <div className="mb-6">
+    <section className="py-10 sm:py-16 lg:py-24">
+      <Container className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] md:gap-14 lg:gap-24">
+        <div className="border-t border-foreground pt-5">
           <p className="text-sm font-semibold uppercase tracking-widest text-muted">
-            Area Admin
+            Fokus Photo Rental / Admin
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
-            Masuk Admin
+          <h1 className="mt-3 text-4xl font-bold leading-none tracking-[-0.06em] text-foreground sm:text-6xl">
+            Masuk admin
           </h1>
-          <p className="mt-2 text-sm text-muted">
-            Gunakan email dan password akun admin untuk mengelola kategori,
-            barang, stok, dan foto katalog.
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted sm:text-base">
+            Kelola katalog, stok, dan foto perlengkapan.
           </p>
         </div>
 
-        <Suspense
-          fallback={
-            <div className="h-72 rounded-2xl border border-border bg-background" />
-          }
-        >
+        <Suspense fallback={<p role="status" className="border-t border-border py-5 text-sm text-muted">Memuat formulir masuk…</p>}>
           <AdminLoginGate />
         </Suspense>
       </Container>

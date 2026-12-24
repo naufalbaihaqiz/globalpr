@@ -58,19 +58,11 @@ export function CatalogClient({
 
   return (
     <div className="space-y-8">
-      {isPreviewData ? (
-        <div className="rounded-xl border border-border px-4 py-3 text-sm text-muted">
-          <span className="font-semibold text-foreground">Mode pratinjau:</span>{" "}
-          Variabel Supabase belum diatur, sehingga daftar di bawah menampilkan
-          data contoh sementara.
-        </div>
-      ) : null}
-
-      <div className="flex flex-col gap-4 border-b border-border pb-6">
-        <div className="w-full sm:max-w-md">
+      <div className="grid items-end gap-4 border-y border-border py-4 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,0.45fr)]">
+        <div className="w-full lg:order-last">
           <label
             htmlFor="catalog-search"
-            className="block text-xs font-semibold uppercase tracking-widest text-muted"
+            className="sr-only"
           >
             Cari nama barang
           </label>
@@ -79,23 +71,24 @@ export function CatalogClient({
             type="search"
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Contoh: Sony A7, lensa 24-70, Godox..."
-            className="mt-2 min-h-11 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus:border-foreground focus:outline-none"
+            placeholder="Cari nama barang"
+            className="min-h-11 w-full border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus-visible:border-foreground"
           />
         </div>
 
         <div
-          className="flex flex-wrap gap-2"
+          className="flex flex-wrap gap-x-5 gap-y-1"
           role="group"
           aria-label="Filter kategori"
         >
           <button
             type="button"
             onClick={() => setSelectedSlug("")}
-            className={`min-h-11 rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
+            aria-pressed={selectedSlug === ""}
+            className={`min-h-11 border-b px-0.5 text-sm font-medium ${
               selectedSlug === ""
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-background text-foreground hover:border-foreground"
+                ? "border-foreground text-foreground"
+                : "border-transparent text-muted hover:border-border hover:text-foreground"
             }`}
           >
             Semua ({items.length})
@@ -108,10 +101,11 @@ export function CatalogClient({
                 key={category.id}
                 type="button"
                 onClick={() => setSelectedSlug(category.slug)}
-                className={`min-h-11 rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
+                aria-pressed={isSelected}
+                className={`min-h-11 border-b px-0.5 text-left text-sm font-medium ${
                   isSelected
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border bg-background text-foreground hover:border-foreground"
+                    ? "border-foreground text-foreground"
+                    : "border-transparent text-muted hover:border-border hover:text-foreground"
                 }`}
               >
                 {category.name}
@@ -121,8 +115,13 @@ export function CatalogClient({
         </div>
       </div>
 
+      <div className="flex flex-wrap justify-between gap-2 text-sm text-muted">
+        <p role="status">{filteredItems.length} barang</p>
+        {isPreviewData ? <p>Pratinjau dengan data contoh dan ilustrasi.</p> : null}
+      </div>
+
       {filteredItems.length === 0 ? (
-        <div className="rounded-xl border border-border px-6 py-12 text-center">
+        <div className="border-t border-border py-10">
           <p className="font-heading text-base font-bold text-foreground">
             Barang tidak ditemukan
           </p>
@@ -131,11 +130,12 @@ export function CatalogClient({
           </p>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-9 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {filteredItems.map((item) => (
             <ItemCard
               key={item.id}
               item={item}
+              sample={isPreviewData}
               categoryName={
                 item.category_id
                   ? (categoryNameById.get(item.category_id) ?? null)
@@ -147,16 +147,12 @@ export function CatalogClient({
       )}
 
       {totalSelectedUnits > 0 ? (
-        <div className="sticky bottom-4 z-20 rounded-xl border border-foreground bg-background p-4 shadow-sm">
+        <div className="sticky bottom-0 z-20 border-t border-foreground bg-background py-3">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-heading text-sm font-bold text-foreground">
                 {selectedItemCount} jenis barang dipilih ({totalSelectedUnits}{" "}
                 unit)
-              </p>
-              <p className="text-sm text-muted">
-                Lanjutkan ke halaman booking untuk memilih tanggal dan melihat
-                estimasi total sewa.
               </p>
             </div>
             <LinkButton href="/booking" variant="primary" className="shrink-0">
