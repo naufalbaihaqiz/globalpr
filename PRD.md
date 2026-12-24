@@ -1,7 +1,7 @@
-# PRD: Website Fokus Photo Rental
+# PRD: Website Fokus Rental Jakarta
 
 ## 1. Ringkasan
-Landing page dan katalog responsif untuk rental kamera dan perlengkapannya di Jakarta Selatan. Pengunjung memilih barang dan tanggal, lalu diarahkan ke WhatsApp admin.
+Landing page dan katalog responsif untuk rental kamera dan perlengkapannya di Jakarta Selatan (**Fokus Rental Jakarta**). Pengunjung memilih barang dan tanggal, lalu diarahkan ke WhatsApp admin.
 
 - Target pengguna: fotografer dan penyelenggara event
 - Fokus layanan: unit terawat siap pakai, estimasi harga transparan tanpa akun pelanggan, konfirmasi cepat via WhatsApp
@@ -64,12 +64,17 @@ Keamanan (RLS wajib aktif):
 - Tidak ada pendaftaran akun dari web. Admin dibuat manual di Supabase.
 
 ## 8. Desain
-- Monokrom mengikuti logo: latar `#FFFFFF`, teks `#111111`, sekunder `#555555`, garis `#E5E5E5`
-- Tombol utama hitam (`#111111`) dengan teks putih (`#FFFFFF`); tanpa warna tambahan maupun gradien
-- Font: Montserrat (judul), Inter (isi)
-- Gaya editorial studio fotografi modern — bersih, terstruktur, banyak ruang kosong, foto produk jadi fokus utama
-- Hindari kesan generik / "AI slop": hindari kotak-kotak kartu seragam berulang, pill/dot dekoratif klise, ikon hiasan berlebihan, dan kalimat filler generik; gunakan hierarki tipografi yang tegas, grid editorial yang rapi, dan teks ringkas yang fungsional
-- Mobile-first, nyaman mulai lebar 360px
+- **Bukan monokrom ketat:** desain modern, bersih, dan hangat yang memadukan netral bersih dengan warna aksen profesional khas dunia fotografi/studio.
+- **Identitas brand:** menggunakan logo resmi **Fokus Rental Jakarta** (`FOKUS RENTAL JAKARTA`) di navbar dan footer.
+- **Palet warna modern:**
+  - Latar utama lembut `#FAFAF9`, permukaan kartu `#FFFFFF`, permukaan kontras lembut `#F4F4F5`, dan aksen bagian gelap elegan `#141417` bila diperlukan.
+  - Teks utama `#18181B`, teks sekunder `#52525B`, garis tipis `#E4E4E7`.
+  - Aksen utama **Camera Copper / Amber `#D95D24`** (hover `#B84B19`, tint lembut `#FFF7ED`) untuk tombol aksi utama dan sorotan penting.
+  - Warna semantik fungsional: hijau `#15803D` (tint `#F0FDF4`) untuk status stok tersedia & tombol aksi WhatsApp, merah `#B91C1C` (tint `#FEF2F2`) untuk status "Stok habis" & pesan error.
+- **Foto produk tampil berwarna penuh** (tanpa filter `grayscale`) agar kamera, lensa, dan perlengkapan terlihat hidup dan menarik.
+- **Tipografi:** Montserrat (judul), Inter (isi).
+- **Gaya modern non-AI-slop:** sudut membulat rapi, bayangan kartu halus (*subtle elevation*), ruang kosong lega, hierarki visual tegas, tanpa dekorasi klise atau teks filler generik.
+- Mobile-first, nyaman mulai lebar 360px.
 
 ## 9. Di luar versi pertama
 Promo/diskon durasi, status "sudah dibooking", sisa stok per tanggal, denda telat, pembayaran online, akun pelanggan, pengantaran.
@@ -81,13 +86,14 @@ Promo/diskon durasi, status "sudah dibooking", sisa stok per tanggal, denda tela
 - [ ] Tautan Login tersedia di navbar dan form `/admin/login` memiliki komponen login standar
 - [ ] Admin bisa mengelola barang dan foto, perubahan tampil di katalog
 - [ ] Tamu tidak bisa membuka `/admin` atau mengubah data
-- [ ] Tampilan modern, bersih (non-AI-slop), dan rapi di HP, tablet, dan desktop
+- [ ] Logo resmi Fokus Rental Jakarta terpasang dan tampilan modern berwarna (non-monokrom, non-AI-slop) rapi di HP, tablet, dan desktop
 - [ ] `npm run build` berhasil tanpa error
 
 ## 11. Data yang masih perlu diisi
-Nomor WA admin (di environment variable, tidak ditampilkan di web), alamat toko, jam buka, daftar barang beserta harga, stok, dan foto, file logo.
+Nomor WA admin (di environment variable, tidak ditampilkan di web), alamat toko, jam buka, daftar barang beserta harga, stok, dan foto asli.
 
 ## Riwayat Perubahan
 - **2026-12-23:** Dokumen PRD awal dibuat.
 - **2026-12-23:** Menambahkan kolom dan aturan `stock` per barang, jumlah unit 1 s.d. stok, label "Stok habis" saat stok 0, serta format pesan WA dengan `x{jumlah}`.
 - **2026-12-24:** Menghapus promo/diskon durasi, menambahkan tautan Login di navbar, menyembunyikan nomor WhatsApp tujuan dari tampilan web, melengkapi spesifikasi komponen form login standar, dan memperbarui arahan desain monokrom editorial modern (non-AI-slop).
+- **2026-12-24:** Mengganti arah desain dari monokrom menjadi desain modern berwarna (palet netral hangat + aksen Camera Copper `#D95D24` & warna semantik fungsional, foto produk berwarna tanpa `grayscale`) serta mengadopsi logo resmi terbaru **Fokus Rental Jakarta**.
