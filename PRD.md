@@ -86,3 +86,8 @@ Promo/diskon durasi, status "sudah dibooking", sisa stok per tanggal, denda tela
 
 ## 11. Data yang masih perlu diisi
 Nomor WA admin (di environment variable, tidak ditampilkan di web), alamat toko, jam buka, daftar barang beserta harga, stok, dan foto, file logo.
+
+## Riwayat Perubahan
+- **2026-12-23:** Dokumen PRD awal dibuat.
+- **2026-12-23:** Menambahkan kolom dan aturan `stock` per barang, jumlah unit 1 s.d. stok, label "Stok habis" saat stok 0, serta format pesan WA dengan `x{jumlah}`.
+- **2026-12-24:** Menghapus promo/diskon durasi, menambahkan tautan Login di navbar, menyembunyikan nomor WhatsApp tujuan dari tampilan web, melengkapi spesifikasi komponen form login standar, dan memperbarui arahan desain monokrom editorial modern (non-AI-slop).

@@ -31,6 +31,8 @@ Next.js (App Router, versi stabil terbaru), TypeScript strict, Tailwind CSS, Sup
 3. Setelah tiap tahap, jalankan lint, test, dan build.
 
 ## Aturan
+- Jika ada revisi, perbarui PRD.md (dan README.md bila perlu) sebelum mengubah kode, lalu tunggu persetujuan.
+- Catat setiap revisi di bagian "Riwayat Perubahan" di akhir PRD.md: tanggal dan isi perubahan.
 - Teks antarmuka berbahasa Indonesia; nama variabel dan file berbahasa Inggris.
 - Ikuti desain di `PRD.md` bagian 8: monokrom modern bergaya editorial studio fotografi, tanpa warna tambahan atau gradien, dan hindari gaya template generik ("AI slop").
 - Logika harga hanya di satu tempat (`lib/pricing.ts`), tanpa promo/diskon durasi: `total (harga per hari x jumlah unit) x jumlah_hari` (inklusif).
