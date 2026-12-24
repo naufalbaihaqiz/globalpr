@@ -100,26 +100,15 @@ export function clampQuantityToStock(quantity: number, stock: number): number {
 }
 
 /**
- * Promo setiap 3 hari cukup bayar 2 hari:
- * hari_bayar = jumlah_hari - floor(jumlah_hari / 3)
- */
-export function calculateBillableDays(totalDays: number): number {
-  if (!Number.isInteger(totalDays) || totalDays < 1) {
-    return 0;
-  }
-
-  return totalDays - Math.floor(totalDays / 3);
-}
-
-/**
- * Menghitung estimasi total harga sewa dalam Rupiah:
- * estimasi = total (harga per hari x jumlah unit) x hari_bayar
+ * Menghitung estimasi total harga sewa dalam Rupiah (tanpa promo):
+ * estimasi = total (harga per hari x jumlah unit) x jumlah_hari
  */
 export function calculatePriceEstimate(
   items: ReadonlyArray<{ price_per_day: number; quantity: number }>,
   totalDays: number,
 ): PriceEstimate {
-  const billableDays = calculateBillableDays(totalDays);
+  const validDays =
+    Number.isInteger(totalDays) && totalDays >= 1 ? totalDays : 0;
   const dailyTotal = items.reduce((sum, item) => {
     const unitPrice = Math.max(0, Math.round(item.price_per_day));
     const quantity = Math.max(0, Math.floor(item.quantity));
@@ -127,9 +116,8 @@ export function calculatePriceEstimate(
   }, 0);
 
   return {
-    totalDays: billableDays > 0 ? totalDays : 0,
-    billableDays,
+    totalDays: validDays,
     dailyTotal,
-    estimatedTotal: dailyTotal * billableDays,
+    estimatedTotal: dailyTotal * validDays,
   };
 }

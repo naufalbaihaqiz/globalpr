@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: "/", label: "Beranda" },
   { href: "/katalog", label: "Katalog" },
   { href: "/booking", label: "Booking" },
+  { href: "/admin/login", label: "Login" },
 ] as const;
 
 export function SiteHeader() {
@@ -18,21 +19,21 @@ export function SiteHeader() {
   const { totalSelectedUnits } = useBooking();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-[#FFFFFF]">
-      <Container className="flex min-h-16 items-center justify-between gap-1 sm:min-h-[4.5rem] sm:gap-3">
+    <header className="sticky top-0 z-30 border-b border-border bg-background">
+      <Container className="flex min-h-16 items-center justify-between gap-2 sm:min-h-[4.5rem] sm:gap-4">
         <Link
           href="/"
           aria-label={`${SITE_CONFIG.name} — Beranda`}
-          className="flex min-h-11 items-center gap-2 rounded-md text-foreground"
+          className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-md text-foreground sm:gap-2.5"
         >
           <Image
             src="/logo-placeholder.svg"
             alt=""
-            width={28}
-            height={28}
-            className="shrink-0"
+            width={26}
+            height={26}
+            className="size-6 shrink-0 sm:size-7"
           />
-          <span className="font-heading text-sm font-bold tracking-tight sm:text-base">
+          <span className="truncate font-heading text-xs font-bold tracking-tight sm:text-base">
             <span className="sm:hidden">Fokus</span>
             <span className="hidden sm:inline">{SITE_CONFIG.name}</span>
           </span>
@@ -46,24 +47,33 @@ export function SiteHeader() {
             const isActive =
               item.href === "/"
                 ? pathname === "/"
-                : pathname.startsWith(item.href);
+                : item.href === "/admin/login"
+                  ? pathname.startsWith("/admin")
+                  : pathname.startsWith(item.href);
+
+            const isBooking = item.href === "/booking";
+            const isLogin = item.href === "/admin/login";
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-md px-1.5 text-sm sm:gap-2 sm:px-3 ${
-                  item.href === "/booking"
+                className={`inline-flex min-h-11 items-center justify-center gap-1 rounded-lg px-2 text-xs transition-colors sm:min-w-11 sm:gap-2 sm:px-3 sm:text-sm ${
+                  isBooking
                     ? "bg-foreground font-semibold text-background hover:bg-muted"
-                    : isActive
-                      ? "font-semibold text-foreground underline decoration-1 underline-offset-4"
-                      : "text-muted hover:text-foreground"
+                    : isLogin
+                      ? isActive
+                        ? "border border-foreground font-semibold text-foreground"
+                        : "border border-border font-medium text-foreground hover:border-foreground"
+                      : isActive
+                        ? "font-semibold text-foreground underline decoration-1 underline-offset-4"
+                        : "text-muted hover:text-foreground"
                 }`}
               >
                 <span>{item.label}</span>
-                {item.href === "/booking" && totalSelectedUnits > 0 ? (
-                  <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-background px-1 py-0.5 text-xs font-semibold leading-none text-foreground">
+                {isBooking && totalSelectedUnits > 0 ? (
+                  <span className="inline-flex min-w-4 items-center justify-center rounded-full bg-background px-1 py-0.5 text-[11px] font-semibold leading-none text-foreground sm:min-w-5 sm:text-xs">
                     {totalSelectedUnits}
                   </span>
                 ) : null}

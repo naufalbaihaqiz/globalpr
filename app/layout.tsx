@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "Rental kamera dan perlengkapan fotografi di Jakarta Selatan. Lebih hemat, setiap 3 hari cukup bayar 2. Pengambilan di toko.",
+    "Rental kamera dan perlengkapan fotografi di Jakarta Selatan untuk fotografer dan penyelenggara event. Pengambilan langsung di toko.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${montserrat.variable} ${inter.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-[#FFFFFF] text-[#111111]">
+      <body className="flex min-h-full flex-col bg-background text-foreground">
         <BookingProvider>
           <SiteHeader />
           <main className="flex-1">{children}</main>

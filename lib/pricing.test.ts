@@ -1,32 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
-  calculateBillableDays,
   calculateInclusiveDays,
   calculatePriceEstimate,
   clampQuantityToStock,
   validateBookingDates,
 } from "@/lib/pricing";
-
-describe("calculateBillableDays", () => {
-  it.each([
-    [1, 1],
-    [2, 2],
-    [3, 2],
-    [4, 3],
-    [5, 4],
-    [6, 4],
-    [7, 5],
-    [9, 6],
-  ])("menghitung %i hari sewa menjadi %i hari bayar", (days, expected) => {
-    expect(calculateBillableDays(days)).toBe(expected);
-  });
-
-  it("mengembalikan 0 untuk input tidak valid", () => {
-    expect(calculateBillableDays(0)).toBe(0);
-    expect(calculateBillableDays(-2)).toBe(0);
-    expect(calculateBillableDays(1.5)).toBe(0);
-  });
-});
 
 describe("calculateInclusiveDays", () => {
   it("menghitung tanggal inklusif (5-7 Jan = 3 hari)", () => {
@@ -80,7 +58,7 @@ describe("clampQuantityToStock", () => {
 });
 
 describe("calculatePriceEstimate", () => {
-  it("menghitung estimasi total (harga x jumlah unit) x hari bayar", () => {
+  it("menghitung estimasi total (harga x jumlah unit) x jumlah hari tanpa promo", () => {
     const result = calculatePriceEstimate(
       [
         { price_per_day: 250_000, quantity: 2 },
@@ -91,9 +69,32 @@ describe("calculatePriceEstimate", () => {
 
     expect(result).toEqual({
       totalDays: 3,
-      billableDays: 2,
       dailyTotal: 600_000,
-      estimatedTotal: 1_200_000,
+      estimatedTotal: 1_800_000,
+    });
+  });
+
+  it("mengembalikan estimasi 0 jika jumlah hari tidak valid", () => {
+    expect(
+      calculatePriceEstimate([{ price_per_day: 250_000, quantity: 1 }], 0),
+    ).toEqual({
+      totalDays: 0,
+      dailyTotal: 250_000,
+      estimatedTotal: 0,
+    });
+    expect(
+      calculatePriceEstimate([{ price_per_day: 250_000, quantity: 1 }], -1),
+    ).toEqual({
+      totalDays: 0,
+      dailyTotal: 250_000,
+      estimatedTotal: 0,
+    });
+    expect(
+      calculatePriceEstimate([{ price_per_day: 250_000, quantity: 1 }], 1.5),
+    ).toEqual({
+      totalDays: 0,
+      dailyTotal: 250_000,
+      estimatedTotal: 0,
     });
   });
 });
