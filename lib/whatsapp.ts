@@ -20,7 +20,7 @@ export function buildWhatsAppMessage(payload: WhatsAppBookingPayload): string {
     "Halo admin, saya mau sewa:",
     ...itemLines,
     "",
-    `Tanggal: ${payload.startDateLabel} - ${payload.endDateLabel} (${estimate.totalDays} hari, bayar ${estimate.billableDays} hari)`,
+    `Tanggal: ${payload.startDateLabel} - ${payload.endDateLabel} (${estimate.totalDays} hari)`,
     `Estimasi total: ${formatRupiah(estimate.estimatedTotal)}`,
   ].join("\n");
 }

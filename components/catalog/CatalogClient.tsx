@@ -156,7 +156,7 @@ export function CatalogClient({
               </p>
               <p className="text-sm text-muted">
                 Lanjutkan ke halaman booking untuk memilih tanggal dan melihat
-                estimasi promo.
+                estimasi total sewa.
               </p>
             </div>
             <LinkButton href="/booking" variant="primary" className="shrink-0">

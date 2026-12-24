@@ -25,7 +25,6 @@ export interface PricingItem {
 
 export interface PriceEstimate {
   totalDays: number;
-  billableDays: number;
   dailyTotal: number;
   estimatedTotal: number;
 }

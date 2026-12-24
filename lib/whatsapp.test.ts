@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildWhatsAppMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
 describe("buildWhatsAppMessage", () => {
-  it("membuat format pesan WhatsApp dengan jumlah unit sesuai PRD bagian 6", () => {
+  it("membuat format pesan WhatsApp tanpa promo sesuai PRD bagian 6", () => {
     const message = buildWhatsAppMessage({
       items: [
         { name: "Sony A7 IV", price_per_day: 300_000, quantity: 2 },
@@ -19,8 +19,8 @@ describe("buildWhatsAppMessage", () => {
         "- Sony A7 IV x2 (Rp300.000/hari per unit)",
         "- Lensa 24-70mm f/2.8 x1 (Rp150.000/hari per unit)",
         "",
-        "Tanggal: 5 Jan 2026 - 7 Jan 2026 (3 hari, bayar 2 hari)",
-        "Estimasi total: Rp1.500.000",
+        "Tanggal: 5 Jan 2026 - 7 Jan 2026 (3 hari)",
+        "Estimasi total: Rp2.250.000",
       ].join("\n"),
     );
   });

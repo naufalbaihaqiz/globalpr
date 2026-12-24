@@ -7,7 +7,7 @@ import { getPublicCatalogData } from "@/lib/supabase/public";
 export const metadata: Metadata = {
   title: "Booking",
   description:
-    "Atur jumlah unit dan tanggal sewa, lihat estimasi harga promo 3 hari bayar 2, lalu kirim pesanan ke WhatsApp admin.",
+    "Atur jumlah unit dan tanggal sewa, lihat estimasi total harga, lalu kirim pesanan ke WhatsApp admin.",
 };
 
 async function BookingContent() {

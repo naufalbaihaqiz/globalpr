@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { Button, LinkButton } from "@/components/ui/Button";
-import { formatRupiah, SITE_CONFIG } from "@/lib/config";
+import { formatRupiah } from "@/lib/config";
 import { formatIndonesianDate } from "@/lib/date-format";
 import {
   calculateInclusiveDays,
@@ -123,7 +123,6 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
   ]);
 
   const whatsAppUrl = canSendWhatsApp ? buildWhatsAppUrl(whatsAppMessage) : "#";
-  const savedDays = estimate.totalDays - estimate.billableDays;
 
   return (
     <div className="space-y-8">
@@ -131,11 +130,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
         <div className="rounded-xl border border-border px-4 py-3 text-sm text-muted">
           <span className="font-semibold text-foreground">Mode pratinjau:</span>{" "}
           Data barang menggunakan contoh sementara karena variabel Supabase
-          belum diatur. Nomor WA tujuan saat ini:{" "}
-          <span className="font-semibold text-foreground">
-            {SITE_CONFIG.whatsappNumber}
-          </span>
-          .
+          belum diatur.
         </div>
       ) : null}
 
@@ -334,14 +329,6 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                 <span>Durasi sewa</span>
                 <span className="font-semibold text-foreground">
                   {estimate.totalDays} hari
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between text-muted">
-                <span>Hari dibayar (promo 3 bayar 2)</span>
-                <span className="font-semibold text-foreground">
-                  {estimate.billableDays} hari
-                  {savedDays > 0 ? ` (hemat ${savedDays} hari)` : ""}
                 </span>
               </div>
 
