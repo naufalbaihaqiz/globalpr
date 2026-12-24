@@ -4,20 +4,22 @@
 Landing page dan katalog responsif untuk rental kamera dan perlengkapannya di Jakarta Selatan. Pengunjung memilih barang dan tanggal, lalu diarahkan ke WhatsApp admin.
 
 - Target pengguna: fotografer dan penyelenggara event
-- Keunggulan: lebih hemat, setiap 3 hari cukup bayar 2
+- Fokus layanan: unit terawat siap pakai, estimasi harga transparan tanpa akun pelanggan, konfirmasi cepat via WhatsApp
 - Pengambilan: hanya di toko
 
 ## 2. Peran
 - **Tamu:** tanpa login. Melihat katalog, memilih barang dan tanggal, lanjut ke WA.
 - **Admin:** login untuk mengelola kategori dan barang.
 
-## 3. Halaman
+## 3. Halaman & Navigasi
+Navigasi utama (navbar) memuat tautan: **Beranda** (`/`), **Katalog** (`/katalog`), **Booking** (`/booking`), dan **Login** (`/admin/login`) agar akses admin mudah tanpa perlu mengubah URL manual di address bar.
+
 | Rute | Isi |
 |---|---|
-| `/` | Hero, keunggulan dan promo, barang unggulan, cara sewa, lokasi, kontak |
+| `/` | Hero, keunggulan layanan, barang unggulan, cara sewa, lokasi, kontak (tombol WA tanpa menampilkan nomor telepon) |
 | `/katalog` | Daftar barang, filter kategori, pencarian nama |
 | `/booking` | Barang terpilih, tanggal mulai dan selesai, estimasi harga, tombol WA |
-| `/admin/login` | Login email dan password |
+| `/admin/login` | Form login standar (email, password dengan tombol tampilkan/sembunyikan, opsi "Ingat email saya", validasi & status loading; tanpa pendaftaran akun) |
 | `/admin` | Tambah, ubah, hapus barang dan kategori, unggah foto, isi stok, atur aktif/nonaktif dan unggulan |
 
 ## 4. Aturan booking
@@ -30,25 +32,21 @@ Landing page dan katalog responsif untuk rental kamera dan perlengkapannya di Ja
 - Tanggal mulai tidak boleh sebelum hari ini (zona Asia/Jakarta). Tanggal selesai tidak boleh sebelum tanggal mulai.
 - Tidak ada pilihan jam.
 
-## 5. Harga dan promo
-`hari_bayar = jumlah_hari - floor(jumlah_hari / 3)`
+## 5. Harga
+Tidak ada promo atau diskon durasi.
 
-`estimasi = total (harga per hari x jumlah unit) x hari_bayar`
-
-| Jumlah hari | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| Hari dibayar | 1 | 2 | 2 | 3 | 4 | 4 |
+`estimasi = total (harga per hari x jumlah unit) x jumlah_hari`
 
 Harga dalam Rupiah dan diberi label "estimasi".
 
 ## 6. Pesan WhatsApp
-Tombol membuka `https://wa.me/<nomor>?text=<pesan ter-encode>`.
+Tombol membuka `https://wa.me/<nomor>?text=<pesan ter-encode>`. Nomor WhatsApp tujuan disimpan di konfigurasi (`NEXT_PUBLIC_WA_NUMBER`) dan **tidak ditampilkan sebagai teks di halaman website**.
 
 ```
 Halo admin, saya mau sewa:
 - {nama barang} x{jumlah} (Rp{harga}/hari per unit)
 
-Tanggal: {mulai} - {selesai} ({n} hari, bayar {m} hari)
+Tanggal: {mulai} - {selesai} ({n} hari)
 Estimasi total: Rp{total}
 ```
 
@@ -67,22 +65,24 @@ Keamanan (RLS wajib aktif):
 
 ## 8. Desain
 - Monokrom mengikuti logo: latar `#FFFFFF`, teks `#111111`, sekunder `#555555`, garis `#E5E5E5`
-- Tombol utama hitam dengan teks putih
+- Tombol utama hitam (`#111111`) dengan teks putih (`#FFFFFF`); tanpa warna tambahan maupun gradien
 - Font: Montserrat (judul), Inter (isi)
-- Gaya minimalis, banyak ruang kosong, foto produk jadi fokus
+- Gaya editorial studio fotografi modern — bersih, terstruktur, banyak ruang kosong, foto produk jadi fokus utama
+- Hindari kesan generik / "AI slop": hindari kotak-kotak kartu seragam berulang, pill/dot dekoratif klise, ikon hiasan berlebihan, dan kalimat filler generik; gunakan hierarki tipografi yang tegas, grid editorial yang rapi, dan teks ringkas yang fungsional
 - Mobile-first, nyaman mulai lebar 360px
 
 ## 9. Di luar versi pertama
-Status "sudah dibooking", sisa stok per tanggal, denda telat, pembayaran online, akun pelanggan, pengantaran.
+Promo/diskon durasi, status "sudah dibooking", sisa stok per tanggal, denda telat, pembayaran online, akun pelanggan, pengantaran.
 
 ## 10. Kriteria selesai
-- [ ] Tamu bisa memilih beberapa barang dan tanggal, lalu WA terbuka dengan pesan yang benar
+- [ ] Tamu bisa memilih beberapa barang dan tanggal, lalu WA terbuka dengan pesan yang benar (tanpa menampilkan nomor WA di UI)
 - [ ] Jumlah yang dipilih tidak bisa melebihi stok
-- [ ] Perhitungan promo sesuai tabel dan punya unit test
+- [ ] Perhitungan harga dan durasi inklusif benar (tanpa promo) dan punya unit test
+- [ ] Tautan Login tersedia di navbar dan form `/admin/login` memiliki komponen login standar
 - [ ] Admin bisa mengelola barang dan foto, perubahan tampil di katalog
 - [ ] Tamu tidak bisa membuka `/admin` atau mengubah data
-- [ ] Tampilan rapi di HP, tablet, dan desktop
+- [ ] Tampilan modern, bersih (non-AI-slop), dan rapi di HP, tablet, dan desktop
 - [ ] `npm run build` berhasil tanpa error
 
 ## 11. Data yang masih perlu diisi
-Nomor WA admin, alamat toko, jam buka, daftar barang beserta harga, stok, dan foto, file logo.
+Nomor WA admin (di environment variable, tidak ditampilkan di web), alamat toko, jam buka, daftar barang beserta harga, stok, dan foto, file logo.

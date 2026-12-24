@@ -32,9 +32,11 @@ Next.js (App Router, versi stabil terbaru), TypeScript strict, Tailwind CSS, Sup
 
 ## Aturan
 - Teks antarmuka berbahasa Indonesia; nama variabel dan file berbahasa Inggris.
-- Ikuti desain di `PRD.md` bagian 8. Jangan menambah warna atau gradien.
-- Logika harga hanya di satu tempat (`lib/pricing.ts`).
+- Ikuti desain di `PRD.md` bagian 8: monokrom modern bergaya editorial studio fotografi, tanpa warna tambahan atau gradien, dan hindari gaya template generik ("AI slop").
+- Logika harga hanya di satu tempat (`lib/pricing.ts`), tanpa promo/diskon durasi: `total (harga per hari x jumlah unit) x jumlah_hari` (inklusif).
+- Jangan menampilkan nomor WhatsApp tujuan secara teks di halaman web; gunakan hanya di balik tautan `wa.me`.
+- Sertakan tautan Login (`/admin/login`) di navbar, dan lengkapi form `/admin/login` dengan komponen login standar (email, password + tombol tampilkan/sembunyikan, checkbox "Ingat email saya", validasi/loading, tanpa pendaftaran akun).
 - Aktifkan RLS di semua tabel. Cek hak admin di server, bukan hanya di tampilan.
 - Jangan commit `.env.local` atau memakai secret/service role key di kode browser.
 - Jangan menambah fitur di luar `PRD.md` atau dependensi besar tanpa izin.
-- Jika data belum ada (harga, alamat, nomor WA), pakai placeholder yang jelas dan beri tahu.
+- Jika data belum ada (harga, alamat, jam buka), pakai placeholder yang jelas dan beri tahu.
