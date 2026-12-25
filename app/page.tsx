@@ -1,3 +1,10 @@
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Clock,
+  MapPin,
+  MessageCircle,
+} from "lucide-react";
 import { Suspense } from "react";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import { HeroPhoto } from "@/components/layout/HeroPhoto";
@@ -27,23 +34,6 @@ const SERVICE_HIGHLIGHTS = [
       "Pengambilan dan pengecekan alat dilakukan langsung di lokasi kami di Jakarta Selatan.",
   },
 ] as const;
-
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="size-4 shrink-0"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={diagonal ? "M6 18 18 6M7 6h11v11" : "M3 12h17m-6-6 6 6-6 6"} />
-    </svg>
-  );
-}
 
 const RENTAL_STEPS = [
   {
@@ -171,7 +161,8 @@ export default function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <LinkButton href="/katalog" variant="primary" className="min-h-12">
-                Lihat Katalog <Arrow />
+                <span>Lihat Katalog</span>
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
               </LinkButton>
               <LinkButton
                 href="/booking"
@@ -240,7 +231,8 @@ export default function HomePage() {
               variant="secondary"
               className="self-start sm:self-auto"
             >
-              Semua Barang <Arrow diagonal />
+              <span>Semua Barang</span>
+              <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
             </LinkButton>
           </div>
 
@@ -295,11 +287,19 @@ export default function HomePage() {
                 <h2 className="mt-2 text-2xl font-bold text-foreground">
                   {SITE_CONFIG.locationShort}
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-muted">
-                  {SITE_CONFIG.storeAddress}
+                <p className="mt-4 flex items-start gap-2.5 text-sm leading-relaxed text-muted">
+                  <MapPin
+                    aria-hidden="true"
+                    className="mt-0.5 size-4 shrink-0 text-accent"
+                  />
+                  <span>{SITE_CONFIG.storeAddress}</span>
                 </p>
-                <p className="mt-2 text-sm font-medium text-foreground">
-                  Jam buka: {SITE_CONFIG.openingHours}
+                <p className="mt-3 flex items-center gap-2.5 text-sm font-medium text-foreground">
+                  <Clock
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-accent"
+                  />
+                  <span>Jam buka: {SITE_CONFIG.openingHours}</span>
                 </p>
               </div>
               <p className="mt-6 border-t border-border pt-4 text-xs text-muted">
@@ -329,7 +329,11 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-success px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-success-hover"
                 >
-                  Chat Admin via WhatsApp <Arrow diagonal />
+                  <MessageCircle
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                  />
+                  <span>Chat Admin via WhatsApp</span>
                 </a>
                 <LinkButton
                   href="/katalog"

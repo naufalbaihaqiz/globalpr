@@ -1,5 +1,6 @@
 "use client";
 
+import { Calendar, MessageCircle, Minus, Plus, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { EquipmentPhoto } from "@/components/catalog/EquipmentPhoto";
@@ -175,9 +176,10 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
               <button
                 type="button"
                 onClick={clearItems}
-                className="min-h-10 px-2 text-sm font-medium text-danger hover:underline"
+                className="inline-flex min-h-10 items-center gap-1.5 px-2 text-sm font-medium text-danger hover:underline"
               >
-                Kosongkan semua
+                <Trash2 aria-hidden="true" className="size-4" />
+                <span>Kosongkan semua</span>
               </button>
             </div>
 
@@ -220,9 +222,9 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                           type="button"
                           onClick={() => decrementItem(item.id, item.stock)}
                           aria-label={`Kurangi jumlah ${item.name}`}
-                          className="flex size-10 items-center justify-center rounded-l-xl text-sm font-bold text-accent transition-colors hover:bg-accent hover:text-white"
+                          className="flex size-10 items-center justify-center rounded-l-xl text-accent transition-colors hover:bg-accent hover:text-white"
                         >
-                          −
+                          <Minus aria-hidden="true" className="size-4" />
                         </button>
                         <span className="min-w-8 text-center text-sm font-bold tabular-nums text-foreground">
                           {quantity}
@@ -232,18 +234,19 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                           onClick={() => incrementItem(item.id, item.stock)}
                           disabled={quantity >= item.stock}
                           aria-label={`Tambah jumlah ${item.name}`}
-                          className="flex size-10 items-center justify-center rounded-r-xl text-sm font-bold text-accent transition-colors enabled:hover:bg-accent enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+                          className="flex size-10 items-center justify-center rounded-r-xl text-accent transition-colors enabled:hover:bg-accent enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
                         >
-                          +
+                          <Plus aria-hidden="true" className="size-4" />
                         </button>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => removeItem(item.id)}
-                        className="min-h-10 px-2 text-sm text-muted hover:text-danger hover:underline"
+                        className="inline-flex min-h-10 items-center gap-1 px-2 text-sm text-muted hover:text-danger hover:underline"
                       >
-                        Hapus
+                        <Trash2 aria-hidden="true" className="size-4" />
+                        <span>Hapus</span>
                       </button>
                     </div>
                   </li>
@@ -253,7 +256,8 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
 
             <div>
               <LinkButton href="/katalog" variant="secondary">
-                + Tambah Barang Lain
+                <Plus aria-hidden="true" className="size-4 shrink-0" />
+                <span>Tambah Barang Lain</span>
               </LinkButton>
             </div>
           </div>
@@ -261,8 +265,12 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
           {/* Tanggal & Estimasi Harga */}
           <div className="space-y-6 rounded-2xl border border-border bg-surface p-6 shadow-xs lg:col-span-5">
             <div>
-              <h2 className="font-heading text-lg font-bold text-foreground">
-                Tanggal Sewa
+              <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-foreground">
+                <Calendar
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-accent"
+                />
+                <span>Tanggal Sewa</span>
               </h2>
               <p className="mt-1 text-sm text-muted">
                 Dihitung inklusif (zona waktu WIB / Asia/Jakarta). Tanggal sama
@@ -348,9 +356,13 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                   href={whatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-success px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-success-hover"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-success px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-success-hover"
                 >
-                  Pesan via WhatsApp
+                  <MessageCircle
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                  />
+                  <span>Pesan via WhatsApp</span>
                 </a>
 
                 <details className="rounded-xl border border-border bg-background p-3.5 text-xs text-muted">
@@ -364,7 +376,8 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
               </div>
             ) : (
               <Button variant="whatsapp" disabled className="min-h-12 w-full">
-                Pesan via WhatsApp
+                <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
+                <span>Pesan via WhatsApp</span>
               </Button>
             )}
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { Minus, Plus } from "lucide-react";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { EquipmentPhoto } from "@/components/catalog/EquipmentPhoto";
 import { Button } from "@/components/ui/Button";
@@ -71,7 +72,8 @@ export function ItemCard({ item, categoryName, sample }: ItemCardProps) {
                 aria-label={`Pilih ${item.name}`}
                 className="px-4 py-2 text-xs"
               >
-                Pilih
+                <Plus aria-hidden="true" className="size-3.5 shrink-0" />
+                <span>Pilih</span>
               </Button>
             ) : (
               <div
@@ -82,9 +84,9 @@ export function ItemCard({ item, categoryName, sample }: ItemCardProps) {
                   type="button"
                   onClick={() => decrementItem(item.id, item.stock)}
                   aria-label={`Kurangi jumlah ${item.name}`}
-                  className="flex size-10 items-center justify-center rounded-l-xl text-sm font-bold text-accent transition-colors hover:bg-accent hover:text-white"
+                  className="flex size-10 items-center justify-center rounded-l-xl text-accent transition-colors hover:bg-accent hover:text-white"
                 >
-                  −
+                  <Minus aria-hidden="true" className="size-4" />
                 </button>
                 <span className="min-w-8 text-center text-sm font-bold tabular-nums text-foreground">
                   {selectedQuantity}
@@ -94,9 +96,9 @@ export function ItemCard({ item, categoryName, sample }: ItemCardProps) {
                   onClick={() => incrementItem(item.id, item.stock)}
                   disabled={selectedQuantity >= item.stock}
                   aria-label={`Tambah jumlah ${item.name}`}
-                  className="flex size-10 items-center justify-center rounded-r-xl text-sm font-bold text-accent transition-colors enabled:hover:bg-accent enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+                  className="flex size-10 items-center justify-center rounded-r-xl text-accent transition-colors enabled:hover:bg-accent enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
                 >
-                  +
+                  <Plus aria-hidden="true" className="size-4" />
                 </button>
               </div>
             )}

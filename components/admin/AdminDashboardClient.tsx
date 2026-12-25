@@ -1,5 +1,6 @@
 "use client";
 
+import { ExternalLink, LogOut, Pencil, Plus, Trash2 } from "lucide-react";
 import Image from "next/image";
 import { useActionState, useState, useTransition } from "react";
 import {
@@ -138,11 +139,13 @@ export function AdminDashboardClient({
 
         <div className="flex flex-wrap items-center gap-3">
           <LinkButton href="/katalog" variant="secondary">
-            Lihat Katalog
+            <ExternalLink aria-hidden="true" className="size-4 shrink-0" />
+            <span>Lihat Katalog</span>
           </LinkButton>
           <form action={logoutAdminAction}>
             <Button type="submit" variant="danger">
-              Keluar
+              <LogOut aria-hidden="true" className="size-4 shrink-0" />
+              <span>Keluar</span>
             </Button>
           </form>
         </div>
@@ -412,11 +415,16 @@ export function AdminDashboardClient({
                 disabled={isSavingItem}
                 className="min-h-12 w-full"
               >
-                {isSavingItem
-                  ? "Menyimpan..."
-                  : editingItem
-                    ? "Simpan Perubahan"
-                    : "Tambah Barang"}
+                {!editingItem ? (
+                  <Plus aria-hidden="true" className="size-4 shrink-0" />
+                ) : null}
+                <span>
+                  {isSavingItem
+                    ? "Menyimpan..."
+                    : editingItem
+                      ? "Simpan Perubahan"
+                      : "Tambah Barang"}
+                </span>
               </Button>
             </form>
           </div>
@@ -523,18 +531,20 @@ export function AdminDashboardClient({
                         <button
                           type="button"
                           onClick={() => setEditingItem(item)}
-                          className="min-h-10 rounded-xl border border-accent-border bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-accent-border bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
                         >
-                          Ubah
+                          <Pencil aria-hidden="true" className="size-3.5" />
+                          <span>Ubah</span>
                         </button>
 
                         <button
                           type="button"
                           disabled={isMutating}
                           onClick={() => handleDeleteItem(item)}
-                          className="ml-auto min-h-10 px-2 text-xs font-medium text-muted hover:text-danger hover:underline disabled:opacity-40"
+                          className="ml-auto inline-flex min-h-10 items-center gap-1 px-2 text-xs font-medium text-muted hover:text-danger hover:underline disabled:opacity-40"
                         >
-                          Hapus
+                          <Trash2 aria-hidden="true" className="size-3.5" />
+                          <span>Hapus</span>
                         </button>
                       </div>
                     </li>
@@ -638,11 +648,16 @@ export function AdminDashboardClient({
                 disabled={isSavingCategory}
                 className="min-h-12 w-full"
               >
-                {isSavingCategory
-                  ? "Menyimpan..."
-                  : editingCategory
-                    ? "Simpan Kategori"
-                    : "Tambah Kategori"}
+                {!editingCategory ? (
+                  <Plus aria-hidden="true" className="size-4 shrink-0" />
+                ) : null}
+                <span>
+                  {isSavingCategory
+                    ? "Menyimpan..."
+                    : editingCategory
+                      ? "Simpan Kategori"
+                      : "Tambah Kategori"}
+                </span>
               </Button>
             </form>
           </div>
@@ -678,17 +693,19 @@ export function AdminDashboardClient({
                       <button
                         type="button"
                         onClick={() => startEditCategory(category)}
-                        className="min-h-10 rounded-xl border border-accent-border bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-accent-border bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
                       >
-                        Ubah
+                        <Pencil aria-hidden="true" className="size-3.5" />
+                        <span>Ubah</span>
                       </button>
                       <button
                         type="button"
                         disabled={isMutating}
                         onClick={() => handleDeleteCategory(category)}
-                        className="min-h-10 px-2 text-xs font-medium text-muted hover:text-danger hover:underline disabled:opacity-40"
+                        className="inline-flex min-h-10 items-center gap-1 px-2 text-xs font-medium text-muted hover:text-danger hover:underline disabled:opacity-40"
                       >
-                        Hapus
+                        <Trash2 aria-hidden="true" className="size-3.5" />
+                        <span>Hapus</span>
                       </button>
                     </div>
                   </li>

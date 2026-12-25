@@ -1,3 +1,4 @@
+import { Clock, MapPin, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -32,10 +33,20 @@ export function SiteFooter() {
             <p className="font-heading text-xs font-semibold uppercase tracking-widest text-accent">
               Lokasi &amp; Jam Buka
             </p>
-            <p className="text-sm leading-relaxed text-muted">
-              {SITE_CONFIG.storeAddress}
+            <p className="flex items-start gap-2 text-sm leading-relaxed text-muted">
+              <MapPin
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-accent"
+              />
+              <span>{SITE_CONFIG.storeAddress}</span>
             </p>
-            <p className="text-sm text-muted">{SITE_CONFIG.openingHours}</p>
+            <p className="flex items-center gap-2 text-sm text-muted">
+              <Clock
+                aria-hidden="true"
+                className="size-4 shrink-0 text-accent"
+              />
+              <span>{SITE_CONFIG.openingHours}</span>
+            </p>
           </div>
 
           <div className="space-y-3">
@@ -50,9 +61,10 @@ export function SiteFooter() {
               href={contactWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-success px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-success-hover"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-success px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-success-hover"
             >
-              Chat Admin via WhatsApp
+              <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
+              <span>Chat Admin via WhatsApp</span>
             </a>
           </div>
         </div>

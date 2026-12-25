@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { ItemCard } from "@/components/catalog/ItemCard";
@@ -74,14 +75,20 @@ export function CatalogClient({
           >
             Cari nama barang
           </label>
-          <input
-            id="catalog-search"
-            type="search"
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Contoh: Sony A7, lensa 24-70, Godox..."
-            className="mt-2 min-h-11 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted focus:border-accent focus:bg-surface focus:outline-none"
-          />
+          <div className="relative mt-2">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
+            />
+            <input
+              id="catalog-search"
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Contoh: Sony A7, lensa 24-70, Godox..."
+              className="min-h-11 w-full rounded-xl border border-border bg-background py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted focus:border-accent focus:bg-surface focus:outline-none"
+            />
+          </div>
         </div>
 
         <div
@@ -161,7 +168,8 @@ export function CatalogClient({
               </p>
             </div>
             <LinkButton href="/booking" variant="primary" className="shrink-0">
-              Lanjut ke Booking
+              <span>Lanjut ke Booking</span>
+              <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
             </LinkButton>
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Camera } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { getItemImagePublicUrl } from "@/lib/supabase/storage";
@@ -55,19 +56,7 @@ export function EquipmentPhoto({
       ) : (
         <div className="flex flex-col items-center gap-1.5 px-2 text-center text-muted">
           {!compact ? (
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              className="opacity-50"
-            >
-              <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-9Z" />
-              <circle cx="12" cy="13" r="3.5" />
-            </svg>
+            <Camera aria-hidden="true" className="size-8 opacity-45" />
           ) : null}
           <span className="text-xs leading-tight">
             {compact ? "Tanpa foto" : "Foto belum tersedia"}

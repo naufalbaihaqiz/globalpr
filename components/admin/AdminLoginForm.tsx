@@ -1,5 +1,6 @@
 "use client";
 
+import { Eye, EyeOff, LogIn } from "lucide-react";
 import { useActionState, useState, useSyncExternalStore } from "react";
 import { loginAdminAction, type ActionFeedback } from "@/app/admin/actions";
 import { Button } from "@/components/ui/Button";
@@ -25,44 +26,6 @@ function readRememberedEmail(): string {
   } catch {
     return "";
   }
-}
-
-function EyeIcon({ visible }: { visible: boolean }) {
-  if (visible) {
-    return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        fill="none"
-        className="size-5"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M3 3l18 18" />
-        <path d="M10.58 10.58a2 2 0 1 0 2.83 2.83" />
-        <path d="M9.88 5.09A10.94 10.94 0 0 1 12 4.91c5 0 9.27 3.11 11 7.5a11.83 11.83 0 0 1-4.16 5.19" />
-        <path d="M6.61 6.61A11.84 11.84 0 0 0 1 12.41c1.73 4.39 6 7.5 11 7.5a10.9 10.9 0 0 0 3.39-.54" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="size-5"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M1 12s4-7.5 11-7.5S23 12 23 12s-4 7.5-11 7.5S1 12 1 12Z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  );
 }
 
 interface AdminLoginFormProps {
@@ -162,7 +125,11 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
               aria-controls="admin-password"
               className="absolute right-1.5 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-subtle hover:text-foreground"
             >
-              <EyeIcon visible={showPassword} />
+              {showPassword ? (
+                <EyeOff aria-hidden="true" className="size-5" />
+              ) : (
+                <Eye aria-hidden="true" className="size-5" />
+              )}
             </button>
           </div>
         </div>
@@ -196,7 +163,8 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
           disabled={isPending || !supabaseConfigured}
           className="min-h-12 w-full"
         >
-          {isPending ? "Memeriksa akses..." : "Masuk"}
+          <LogIn aria-hidden="true" className="size-4 shrink-0" />
+          <span>{isPending ? "Memeriksa akses..." : "Masuk"}</span>
         </Button>
       </form>
 

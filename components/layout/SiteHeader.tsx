@@ -1,5 +1,6 @@
 "use client";
 
+import { LogIn, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -66,7 +67,7 @@ export function SiteHeader() {
                 }
                 className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 px-2 text-sm font-medium transition-colors sm:rounded-xl sm:px-3.5 ${
                   isBooking
-                    ? "text-accent font-semibold sm:bg-accent sm:text-white sm:hover:bg-accent-hover"
+                    ? "font-semibold text-accent sm:bg-accent sm:text-white sm:hover:bg-accent-hover"
                     : isLogin
                       ? isActive
                         ? "border-b-2 border-accent font-semibold text-accent sm:border sm:border-accent sm:bg-accent-soft"
@@ -76,6 +77,17 @@ export function SiteHeader() {
                         : "text-muted hover:text-foreground sm:hover:bg-surface-subtle"
                 }`}
               >
+                {isBooking ? (
+                  <ShoppingBag
+                    aria-hidden="true"
+                    className="hidden size-4 shrink-0 sm:block"
+                  />
+                ) : isLogin ? (
+                  <LogIn
+                    aria-hidden="true"
+                    className="hidden size-4 shrink-0 sm:block"
+                  />
+                ) : null}
                 <span className="truncate">{item.label}</span>
                 {isBooking && totalSelectedUnits > 0 ? (
                   <span
