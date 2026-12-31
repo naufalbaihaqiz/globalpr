@@ -9,18 +9,16 @@ Landing page dan katalog responsif untuk rental kamera dan perlengkapannya di Ja
 
 ## 2. Peran
 - **Tamu:** tanpa login. Melihat katalog, memilih barang dan tanggal, lanjut ke WA.
-- **Admin:** login untuk mengelola kategori dan barang.
+- *(Pengelolaan katalog, stok, pesanan, pelanggan, jadwal, dan keuangan dilakukan melalui aplikasi **Web Admin terpisah** `fokus-rental-admin` yang berbagi database Supabase yang sama.)*
 
 ## 3. Halaman & Navigasi
-Navigasi utama (navbar) memuat tautan: **Beranda** (`/`), **Katalog** (`/katalog`), **Booking** (`/booking`), dan **Login** (`/admin/login`) agar akses admin mudah tanpa perlu mengubah URL manual di address bar.
+Navigasi utama (navbar) memuat tautan publik: **Beranda** (`/`), **Katalog** (`/katalog`), dan **Booking** (`/booking`) tanpa tautan login admin.
 
 | Rute | Isi |
 |---|---|
 | `/` | Hero, keunggulan layanan, barang unggulan, cara sewa, lokasi, kontak (tombol WA tanpa menampilkan nomor telepon) |
 | `/katalog` | Daftar barang, filter kategori, pencarian nama |
 | `/booking` | Barang terpilih, tanggal mulai dan selesai, estimasi harga, tombol WA |
-| `/admin/login` | Form login standar (email, password dengan tombol tampilkan/sembunyikan, opsi "Ingat email saya", validasi & status loading; tanpa pendaftaran akun) |
-| `/admin` | Tambah, ubah, hapus barang dan kategori, unggah foto, isi stok, atur aktif/nonaktif dan unggulan |
 
 ## 4. Aturan booking
 - Bisa memilih beberapa barang, dengan jumlah per barang dari 1 sampai stoknya.
@@ -53,14 +51,15 @@ Estimasi total: Rp{total}
 Syarat, jam ambil, dan pembayaran dibahas admin di chat.
 
 ## 7. Data (Supabase)
+Skema dasar bersama (`supabase/migrations/202612220001_initial_schema_and_rls.sql`) digunakan bersama oleh web publik (`globalpr`) dan Web Admin (`fokus-rental-admin`):
 - `categories`: id, name, slug
 - `items`: id, category_id, name, description, price_per_day (integer), stock (integer, minimal 0), image_path, is_active, is_featured, created_at
 - `admins`: user_id (mengacu ke auth.users)
 - Storage bucket `item-images`
 
 Keamanan (RLS wajib aktif):
-- Publik hanya bisa membaca kategori dan barang yang aktif.
-- Hanya pengguna yang terdaftar di `admins` yang bisa menulis data dan foto.
+- Web publik hanya membaca kategori dan barang yang aktif (`is_active = true`).
+- Penulisan data dan foto hanya dilakukan melalui Web Admin terpisah oleh pengguna yang terdaftar di `admins`.
 - Tidak ada pendaftaran akun dari web. Admin dibuat manual di Supabase.
 
 ## 8. Desain
@@ -77,17 +76,16 @@ Keamanan (RLS wajib aktif):
 - Mobile-first, nyaman mulai lebar 360px.
 
 ## 9. Di luar versi pertama
-Promo/diskon durasi, status "sudah dibooking", sisa stok per tanggal, denda telat, pembayaran online, akun pelanggan, pengantaran.
+Promo/diskon durasi, status "sudah dibooking", sisa stok per tanggal di sisi publik, pembayaran online, akun pelanggan, pengantaran.
 
 ## 10. Kriteria selesai
-- [ ] Tamu bisa memilih beberapa barang dan tanggal, lalu WA terbuka dengan pesan yang benar (tanpa menampilkan nomor WA di UI)
-- [ ] Jumlah yang dipilih tidak bisa melebihi stok
-- [ ] Perhitungan harga dan durasi inklusif benar (tanpa promo) dan punya unit test
-- [ ] Tautan Login tersedia di navbar dan form `/admin/login` memiliki komponen login standar
-- [ ] Admin bisa mengelola barang dan foto, perubahan tampil di katalog
-- [ ] Tamu tidak bisa membuka `/admin` atau mengubah data
-- [ ] Logo resmi Fokus Rental Jakarta terpasang dan tampilan modern berwarna biru-putih (non-monokrom, tanpa blok hitam, non-AI-slop) rapi di HP, tablet, dan desktop
-- [ ] `npm run build` berhasil tanpa error
+- [x] Tamu bisa memilih beberapa barang dan tanggal, lalu WA terbuka dengan pesan yang benar (tanpa menampilkan nomor WA di UI)
+- [x] Jumlah yang dipilih tidak bisa melebihi stok
+- [x] Perhitungan harga dan durasi inklusif benar (tanpa promo) dan punya unit test
+- [x] Web publik hanya menyediakan akses baca katalog & booking tanpa rute `/admin`, `/admin/login`, maupun tautan Login
+- [x] Perubahan barang, stok, dan foto dari Web Admin terpisah (`fokus-rental-admin`) langsung tampil di katalog publik
+- [x] Logo resmi Fokus Rental Jakarta terpasang dan tampilan modern berwarna biru-putih (non-monokrom, tanpa blok hitam, non-AI-slop) rapi di HP, tablet, dan desktop
+- [x] `npm run build` berhasil tanpa error
 
 ## 11. Data yang masih perlu diisi
 Nomor WA admin (di environment variable, tidak ditampilkan di web), alamat toko, jam buka, daftar barang beserta harga, stok, dan foto asli.
@@ -98,3 +96,4 @@ Nomor WA admin (di environment variable, tidak ditampilkan di web), alamat toko,
 - **2026-12-24:** Menghapus promo/diskon durasi, menambahkan tautan Login di navbar, menyembunyikan nomor WhatsApp tujuan dari tampilan web, melengkapi spesifikasi komponen form login standar, dan memperbarui arahan desain monokrom editorial modern (non-AI-slop).
 - **2026-12-24:** Mengganti arah desain dari monokrom menjadi desain modern berwarna serta mengadopsi logo resmi terbaru **Fokus Rental Jakarta**.
 - **2026-12-24:** Mengubah aksen utama dari oranye menjadi biru modern (`#2563EB`) dan menghilangkan seluruh kombinasi blok warna hitam di halaman web.
+- **2026-12-31:** Menghapus rute `/admin`, `/admin/login`, serta tautan Login di navbar dan footer dari web publik karena pengelolaan operasional dipindahkan ke aplikasi Web Admin terpisah (`fokus-rental-admin`).

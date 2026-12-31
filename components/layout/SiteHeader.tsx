@@ -1,6 +1,6 @@
 "use client";
 
-import { LogIn, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,7 +12,6 @@ const NAV_ITEMS = [
   { href: "/", label: "Beranda" },
   { href: "/katalog", label: "Katalog" },
   { href: "/booking", label: "Booking" },
-  { href: "/admin/login", label: "Login" },
 ] as const;
 
 export function SiteHeader() {
@@ -41,19 +40,16 @@ export function SiteHeader() {
 
         <nav
           aria-label="Navigasi utama"
-          className="grid grid-cols-4 border-t border-border sm:flex sm:items-center sm:gap-2 sm:border-0"
+          className="grid grid-cols-3 border-t border-border sm:flex sm:items-center sm:gap-2 sm:border-0"
         >
           {NAV_ITEMS.map((item) => {
             const isActive =
               item.href === "/"
                 ? pathname === "/"
-                : item.href === "/admin/login"
-                  ? pathname.startsWith("/admin")
-                  : pathname === item.href ||
-                    pathname.startsWith(`${item.href}/`);
+                : pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`);
 
             const isBooking = item.href === "/booking";
-            const isLogin = item.href === "/admin/login";
 
             return (
               <Link
@@ -68,22 +64,13 @@ export function SiteHeader() {
                 className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 px-2 text-sm font-medium transition-colors sm:rounded-xl sm:px-3.5 ${
                   isBooking
                     ? "font-semibold text-accent sm:bg-accent sm:text-white sm:hover:bg-accent-hover"
-                    : isLogin
-                      ? isActive
-                        ? "border-b-2 border-accent font-semibold text-accent sm:border sm:border-accent sm:bg-accent-soft"
-                        : "text-muted hover:text-foreground sm:border sm:border-border sm:bg-surface sm:text-foreground sm:hover:border-foreground/40"
-                      : isActive
-                        ? "border-b-2 border-accent font-semibold text-accent sm:border-b-0 sm:bg-accent-soft"
-                        : "text-muted hover:text-foreground sm:hover:bg-surface-subtle"
+                    : isActive
+                      ? "border-b-2 border-accent font-semibold text-accent sm:border-b-0 sm:bg-accent-soft"
+                      : "text-muted hover:text-foreground sm:hover:bg-surface-subtle"
                 }`}
               >
                 {isBooking ? (
                   <ShoppingBag
-                    aria-hidden="true"
-                    className="hidden size-4 shrink-0 sm:block"
-                  />
-                ) : isLogin ? (
-                  <LogIn
                     aria-hidden="true"
                     className="hidden size-4 shrink-0 sm:block"
                   />

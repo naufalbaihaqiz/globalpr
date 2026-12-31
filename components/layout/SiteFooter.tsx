@@ -80,9 +80,6 @@ export function SiteFooter() {
             <Link href="/booking" className="hover:text-accent">
               Booking
             </Link>
-            <Link href="/admin/login" className="hover:text-accent">
-              Login Admin
-            </Link>
           </div>
         </div>
       </Container>

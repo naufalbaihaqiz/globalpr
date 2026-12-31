@@ -37,8 +37,8 @@ Next.js (App Router, versi stabil terbaru), TypeScript strict, Tailwind CSS, Sup
 - Ikuti desain di `PRD.md` bagian 8: desain modern berwarna biru-putih (non-monokrom, tanpa blok hitam) dengan logo resmi Fokus Rental Jakarta, aksen biru `#2563EB` + warna semantik fungsional, foto produk berwarna penuh tanpa `grayscale`, dan hindari gaya template generik ("AI slop").
 - Logika harga hanya di satu tempat (`lib/pricing.ts`), tanpa promo/diskon durasi: `total (harga per hari x jumlah unit) x jumlah_hari` (inklusif).
 - Jangan menampilkan nomor WhatsApp tujuan secara teks di halaman web; gunakan hanya di balik tautan `wa.me`.
-- Sertakan tautan Login (`/admin/login`) di navbar, dan lengkapi form `/admin/login` dengan komponen login standar (email, password + tombol tampilkan/sembunyikan, checkbox "Ingat email saya", validasi/loading, tanpa pendaftaran akun).
-- Aktifkan RLS di semua tabel. Cek hak admin di server, bukan hanya di tampilan.
+- Web publik hanya melayani etalase & booking tamu (tanpa rute `/admin`, `/admin/login`, maupun tautan Login). Pengelolaan admin dilakukan di repositori Web Admin terpisah (`fokus-rental-admin`).
+- Aktifkan RLS di semua tabel. Pastikan web publik hanya membaca data aktif.
 - Jangan commit `.env.local` atau memakai secret/service role key di kode browser.
 - Jangan menambah fitur di luar `PRD.md` atau dependensi besar tanpa izin.
 - Jika data belum ada (harga, alamat, jam buka), pakai placeholder yang jelas dan beri tahu.
