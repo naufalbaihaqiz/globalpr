@@ -1,4 +1,9 @@
-import { clampQuantityToStock } from "@/lib/pricing";
+import {
+  DEFAULT_PICKUP_TIME,
+  DEFAULT_RETURN_TIME,
+  OPERATING_TIME_SLOTS,
+  clampQuantityToStock,
+} from "@/lib/pricing";
 import type { Item } from "@/lib/types";
 
 export const BOOKING_STORAGE_KEY = "fokus_photo_rental_booking_v1";
@@ -7,6 +12,10 @@ export interface StoredBookingState {
   quantities: Record<string, number>;
   startDate: string;
   endDate: string;
+  fullName: string;
+  pickupTime: string;
+  returnTime: string;
+  purpose: string;
 }
 
 export interface ReconcileResult {
@@ -15,11 +24,22 @@ export interface ReconcileResult {
   changed: boolean;
 }
 
+function sanitizeStoredTime(value: unknown, fallback: string): string {
+  if (typeof value === "string" && OPERATING_TIME_SLOTS.includes(value)) {
+    return value;
+  }
+  return fallback;
+}
+
 export function parseStoredBooking(raw: string | null): StoredBookingState {
   const empty: StoredBookingState = {
     quantities: {},
     startDate: "",
     endDate: "",
+    fullName: "",
+    pickupTime: DEFAULT_PICKUP_TIME,
+    returnTime: DEFAULT_RETURN_TIME,
+    purpose: "",
   };
 
   if (!raw) {
@@ -51,6 +71,10 @@ export function parseStoredBooking(raw: string | null): StoredBookingState {
       startDate:
         typeof record.startDate === "string" ? record.startDate : "",
       endDate: typeof record.endDate === "string" ? record.endDate : "",
+      fullName: typeof record.fullName === "string" ? record.fullName : "",
+      pickupTime: sanitizeStoredTime(record.pickupTime, DEFAULT_PICKUP_TIME),
+      returnTime: sanitizeStoredTime(record.returnTime, DEFAULT_RETURN_TIME),
+      purpose: typeof record.purpose === "string" ? record.purpose : "",
     };
   } catch {
     return empty;

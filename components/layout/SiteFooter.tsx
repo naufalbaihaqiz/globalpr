@@ -1,4 +1,4 @@
-import { Clock, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -50,6 +50,15 @@ export function SiteFooter() {
               />
               <span>{SITE_CONFIG.openingHours}</span>
             </p>
+            <a
+              href={SITE_CONFIG.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white underline-offset-4 hover:underline"
+            >
+              <span>Buka di Google Maps</span>
+              <ArrowUpRight aria-hidden="true" className="size-3.5" />
+            </a>
           </div>
 
           <div className="space-y-3.5">

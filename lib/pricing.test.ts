@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
+  MAX_RENTAL_DAYS,
+  OPERATING_TIME_SLOTS,
+  addDaysToIsoDate,
   calculateInclusiveDays,
   calculatePriceEstimate,
   clampQuantityToStock,
   validateBookingDates,
+  validateBookingTimes,
 } from "@/lib/pricing";
 
-describe("calculateInclusiveDays", () => {
+describe("calculateInclusiveDays & addDaysToIsoDate", () => {
   it("menghitung tanggal inklusif (5-7 Jan = 3 hari)", () => {
     expect(calculateInclusiveDays("2026-01-05", "2026-01-07")).toBe(3);
   });
@@ -18,25 +22,75 @@ describe("calculateInclusiveDays", () => {
   it("mengembalikan 0 jika tanggal selesai sebelum tanggal mulai", () => {
     expect(calculateInclusiveDays("2026-01-07", "2026-01-05")).toBe(0);
   });
+
+  it("menambahkan hari dengan akurat melewati batas bulan", () => {
+    expect(addDaysToIsoDate("2026-01-29", 5)).toBe("2026-02-03");
+  });
 });
 
 describe("validateBookingDates", () => {
-  it("menerima tanggal mulai hari ini atau setelahnya", () => {
+  it("menerima durasi sewa 1 sampai 6 hari mulai hari ini atau setelahnya", () => {
     expect(
       validateBookingDates("2026-01-05", "2026-01-07", "2026-01-05"),
+    ).toBeNull();
+    // 5..10 Jan = 6 hari (tepat di batas maks)
+    expect(
+      validateBookingDates("2026-01-05", "2026-01-10", "2026-01-05"),
     ).toBeNull();
   });
 
   it("menolak tanggal mulai sebelum hari ini", () => {
     expect(
       validateBookingDates("2026-01-04", "2026-01-07", "2026-01-05"),
-    ).toBe("Tanggal mulai tidak boleh sebelum hari ini.");
+    ).toBe("Tanggal pengambilan tidak boleh sebelum hari ini.");
   });
 
   it("menolak tanggal selesai sebelum tanggal mulai", () => {
     expect(
       validateBookingDates("2026-01-07", "2026-01-06", "2026-01-05"),
-    ).toBe("Tanggal selesai tidak boleh sebelum tanggal mulai.");
+    ).toBe("Tanggal pengembalian tidak boleh sebelum tanggal pengambilan.");
+  });
+
+  it("menolak durasi sewa melebihi batas maksimal 6 hari", () => {
+    // 5..11 Jan = 7 hari
+    expect(
+      validateBookingDates("2026-01-05", "2026-01-11", "2026-01-05"),
+    ).toBe(`Maksimal durasi sewa adalah ${MAX_RENTAL_DAYS} hari.`);
+  });
+});
+
+describe("validateBookingTimes & OPERATING_TIME_SLOTS", () => {
+  it("menyediakan slot operasional tepat dari 07:00 sampai 22:00", () => {
+    expect(OPERATING_TIME_SLOTS[0]).toBe("07:00");
+    expect(OPERATING_TIME_SLOTS[OPERATING_TIME_SLOTS.length - 1]).toBe("22:00");
+    expect(OPERATING_TIME_SLOTS).toHaveLength(31);
+  });
+
+  it("menerima jam valid di rentang 07:00-22:00", () => {
+    expect(
+      validateBookingTimes("2026-01-05", "2026-01-07", "07:00", "22:00"),
+    ).toBeNull();
+    expect(
+      validateBookingTimes("2026-01-05", "2026-01-05", "09:00", "18:00"),
+    ).toBeNull();
+  });
+
+  it("menolak jam di luar operasional 07:00-22:00", () => {
+    expect(
+      validateBookingTimes("2026-01-05", "2026-01-07", "06:30", "18:00"),
+    ).toContain("07:00 – 22:00");
+    expect(
+      validateBookingTimes("2026-01-05", "2026-01-07", "09:00", "22:30"),
+    ).toContain("07:00 – 22:00");
+  });
+
+  it("menolak jam pengembalian <= jam pengambilan pada tanggal yang sama", () => {
+    expect(
+      validateBookingTimes("2026-01-05", "2026-01-05", "14:00", "14:00"),
+    ).toContain("jam pengembalian harus setelah jam pengambilan");
+    expect(
+      validateBookingTimes("2026-01-05", "2026-01-05", "16:00", "10:00"),
+    ).toContain("jam pengembalian harus setelah jam pengambilan");
   });
 });
 
@@ -58,7 +112,7 @@ describe("clampQuantityToStock", () => {
 });
 
 describe("calculatePriceEstimate", () => {
-  it("menghitung estimasi total (harga x jumlah unit) x jumlah hari tanpa promo", () => {
+  it("menghitung estimasi total normal (harga x jumlah unit) x jumlah hari", () => {
     const result = calculatePriceEstimate(
       [
         { price_per_day: 250_000, quantity: 2 },

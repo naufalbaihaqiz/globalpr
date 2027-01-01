@@ -35,7 +35,7 @@ Next.js (App Router, versi stabil terbaru), TypeScript strict, Tailwind CSS, Sup
 - Catat setiap revisi di bagian "Riwayat Perubahan" di akhir PRD.md: tanggal dan isi perubahan.
 - Teks antarmuka berbahasa Indonesia; nama variabel dan file berbahasa Inggris.
 - Ikuti desain di `PRD.md` bagian 8: konsep *Editorial Camera Showroom* dengan palet 6 nada **Midnight Slate** (`#06141B`, `#11212D`, `#253745`, `#4A5C6A`, `#9BA8AB`, `#CCD0CF`) di atas kanvas terang studio mist, logo resmi Fokus Rental Jakarta, foto produk berwarna penuh tanpa `grayscale`, dan hindari gaya template generik ("AI slop").
-- Logika harga hanya di satu tempat (`lib/pricing.ts`), tanpa promo/diskon durasi: `total (harga per hari x jumlah unit) x jumlah_hari` (inklusif).
+- Logika harga & validasi booking hanya di satu tempat (`lib/pricing.ts`): durasi inklusif maksimal 6 hari, jam ambil/kembali khusus `07:00–22:00` WIB, dan estimasi harga normal `total (harga per hari x jumlah unit) x jumlah_hari` (promo diumumkan di beranda dan dikonfirmasi langsung oleh admin di WhatsApp).
 - Jangan menampilkan nomor WhatsApp tujuan secara teks di halaman web; gunakan hanya di balik tautan `wa.me`.
 - Web publik hanya melayani etalase & booking tamu (tanpa rute `/admin`, `/admin/login`, maupun tautan Login). Pengelolaan admin dilakukan di repositori Web Admin terpisah (`fokus-rental-admin`).
 - Aktifkan RLS di semua tabel. Pastikan web publik hanya membaca data aktif.

@@ -5,25 +5,37 @@ import {
 } from "@/lib/booking-storage";
 
 describe("parseStoredBooking", () => {
-  it("mengembalikan state kosong untuk data rusak atau kosong", () => {
+  it("mengembalikan state kosong dengan jam default untuk data rusak atau kosong", () => {
     expect(parseStoredBooking(null)).toEqual({
       quantities: {},
       startDate: "",
       endDate: "",
+      fullName: "",
+      pickupTime: "09:00",
+      returnTime: "18:00",
+      purpose: "",
     });
     expect(parseStoredBooking("{invalid json")).toEqual({
       quantities: {},
       startDate: "",
       endDate: "",
+      fullName: "",
+      pickupTime: "09:00",
+      returnTime: "18:00",
+      purpose: "",
     });
   });
 
-  it("mem-parse pilihan valid dan mengabaikan nilai jumlah tidak valid", () => {
+  it("mem-parse pilihan valid, field form sewa, dan sanitasi jam di luar operasional", () => {
     const parsed = parseStoredBooking(
       JSON.stringify({
         quantities: { a: 2, b: 0, c: -1, d: 3.8 },
         startDate: "2026-01-05",
         endDate: "2026-01-07",
+        fullName: "Bima Pratama",
+        pickupTime: "08:30",
+        returnTime: "23:30", // di luar jam 07:00-22:00 -> fallback ke 18:00
+        purpose: "Konten YouTube",
       }),
     );
 
@@ -31,6 +43,10 @@ describe("parseStoredBooking", () => {
       quantities: { a: 2, d: 3 },
       startDate: "2026-01-05",
       endDate: "2026-01-07",
+      fullName: "Bima Pratama",
+      pickupTime: "08:30",
+      returnTime: "18:00",
+      purpose: "Konten YouTube",
     });
   });
 });

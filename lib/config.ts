@@ -6,10 +6,11 @@ export const SITE_CONFIG = {
   pickupPolicy: "Pengambilan hanya di toko",
   timeZone: "Asia/Jakarta",
   // Nomor WA dipakai hanya untuk membangun tautan wa.me (tidak ditampilkan di teks web).
-  whatsappNumber: process.env.NEXT_PUBLIC_WA_NUMBER || "628xxxxxxxxxx",
-  // Placeholder data sesuai PRD bagian 11 — ganti saat data toko tersedia.
-  storeAddress: "[PLACEHOLDER: Alamat lengkap toko di Jakarta Selatan]",
-  openingHours: "[PLACEHOLDER: Senin–Minggu, 09.00–21.00 WIB]",
+  whatsappNumber: process.env.NEXT_PUBLIC_WA_NUMBER || "6285210780702",
+  storeAddress:
+    "Jl. Mampang Prapatan X No.23f, RT.7/RW.1, Tegal Parang, Kec. Mampang Prapatan, Kota Jakarta Selatan, DKI Jakarta 12760",
+  openingHours: "Senin–Minggu, 07.00–22.00 WIB",
+  googleMapsUrl: "https://maps.app.goo.gl/JP3L47QNQaxBjJN59?g_st=ac",
 } as const;
 
 export function formatNumberId(value: number): string {

@@ -14,13 +14,23 @@ import {
   reconcileQuantitiesWithItems,
   type StoredBookingState,
 } from "@/lib/booking-storage";
-import { clampQuantityToStock } from "@/lib/pricing";
+import {
+  DEFAULT_PICKUP_TIME,
+  DEFAULT_RETURN_TIME,
+  MAX_RENTAL_DAYS,
+  addDaysToIsoDate,
+  clampQuantityToStock,
+} from "@/lib/pricing";
 import type { Item } from "@/lib/types";
 
 const EMPTY_BOOKING_STATE: StoredBookingState = {
   quantities: {},
   startDate: "",
   endDate: "",
+  fullName: "",
+  pickupTime: DEFAULT_PICKUP_TIME,
+  returnTime: DEFAULT_RETURN_TIME,
+  purpose: "",
 };
 
 const listeners = new Set<() => void>();
@@ -97,6 +107,10 @@ interface BookingContextValue {
   quantities: Record<string, number>;
   startDate: string;
   endDate: string;
+  fullName: string;
+  pickupTime: string;
+  returnTime: string;
+  purpose: string;
   totalSelectedUnits: number;
   selectedItemCount: number;
   setItemQuantity: (itemId: string, quantity: number, stock: number) => void;
@@ -106,6 +120,10 @@ interface BookingContextValue {
   clearItems: () => void;
   setStartDate: (date: string) => void;
   setEndDate: (date: string) => void;
+  setFullName: (value: string) => void;
+  setPickupTime: (value: string) => void;
+  setReturnTime: (value: string) => void;
+  setPurpose: (value: string) => void;
   reconcileWithCatalog: (
     items: ReadonlyArray<Pick<Item, "id" | "name" | "stock" | "is_active">>,
   ) => string[];
@@ -181,10 +199,14 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
   const setStartDate = useCallback((startDate: string) => {
     const current = readSnapshot();
-    const nextEndDate =
-      current.endDate && current.endDate < startDate
-        ? startDate
-        : current.endDate;
+    const maxEndDate = addDaysToIsoDate(startDate, MAX_RENTAL_DAYS - 1);
+    let nextEndDate = current.endDate;
+
+    if (!nextEndDate || nextEndDate < startDate) {
+      nextEndDate = startDate;
+    } else if (maxEndDate && nextEndDate > maxEndDate) {
+      nextEndDate = maxEndDate;
+    }
 
     writeBookingState({
       ...current,
@@ -198,6 +220,38 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     writeBookingState({
       ...current,
       endDate,
+    });
+  }, []);
+
+  const setFullName = useCallback((fullName: string) => {
+    const current = readSnapshot();
+    writeBookingState({
+      ...current,
+      fullName,
+    });
+  }, []);
+
+  const setPickupTime = useCallback((pickupTime: string) => {
+    const current = readSnapshot();
+    writeBookingState({
+      ...current,
+      pickupTime,
+    });
+  }, []);
+
+  const setReturnTime = useCallback((returnTime: string) => {
+    const current = readSnapshot();
+    writeBookingState({
+      ...current,
+      returnTime,
+    });
+  }, []);
+
+  const setPurpose = useCallback((purpose: string) => {
+    const current = readSnapshot();
+    writeBookingState({
+      ...current,
+      purpose,
     });
   }, []);
 
@@ -226,6 +280,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       quantities: state.quantities,
       startDate: state.startDate,
       endDate: state.endDate,
+      fullName: state.fullName,
+      pickupTime: state.pickupTime,
+      returnTime: state.returnTime,
+      purpose: state.purpose,
       totalSelectedUnits,
       selectedItemCount: entries.length,
       setItemQuantity,
@@ -235,6 +293,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       clearItems,
       setStartDate,
       setEndDate,
+      setFullName,
+      setPickupTime,
+      setReturnTime,
+      setPurpose,
       reconcileWithCatalog,
     };
   }, [
@@ -246,6 +308,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     clearItems,
     setStartDate,
     setEndDate,
+    setFullName,
+    setPickupTime,
+    setReturnTime,
+    setPurpose,
     reconcileWithCatalog,
   ]);
 
