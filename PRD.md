@@ -73,10 +73,14 @@ Keamanan (RLS wajib aktif):
   - `#9BA8AB` — label kategori ringan, indikator slide, garis tipis, dan metadata.
   - `#CCD0CF` — pembatas lembut dan panggung foto *studio mist* (dipadukan dengan kanvas terang `#F4F6F6` dan kartu `#FFFFFF` agar produk tampil lapang).
   - Warna semantik fungsional tetap digunakan seperlunya: hijau `#15803D` untuk status stok tersedia & tombol WhatsApp, merah `#B91C1C` untuk status "Stok habis" & pesan error.
-- **Hero Showcase Interaktif (`/`):** panggung produk unggulan bergaya showroom dengan foto kamera berwarna penuh di kiri, kategori + judul + deskripsi ringkas + strip spesifikasi sewa + kotak harga (`Rp .../hari`) + tombol langsung `+ Tambah ke Booking` di kanan, lengkap dengan indikator slide vertikal (`01 — 0N`) dan navigasi `< Prev` / `Next >`.
+- **Konsep Layout Editorial Modern (berpalet Midnight Slate):**
+  - **Navbar Pill Minimalis:** logo resmi di kiri, navigasi kapsul (`Beranda`, `Katalog`, `Booking`) di tengah dengan pill aktif `#11212D`, serta pintasan pencarian & tas booking di kanan.
+  - **Hero Banner Fotografi Full-Bleed:** visual kamera studio berlatar gradasi atmosfer *Midnight Slate* (`#06141B`–`#253745`), judul tegas + tombol kapsul CTA putih berikon panah gelap, serta kartu ringkasan katalog mengambang di kanan bawah.
+  - **Pita Merek Kamera Berjalan (*Brand Marquee*):** deretan merek perlengkapan fotografi/videografi (Sony, Canon, Nikon, Fujifilm, Sigma, Tamron, Godox, Aputure, DJI, Rode, Sennheiser, Manfrotto) bergerak mulus secara horizontal dengan *pause on hover* dan dukungan `prefers-reduced-motion`.
+  - **Bento Keunggulan 3 Kolom & Split Alur Sewa 2 Kolom:** kombinasi kartu terang, kartu visual fotografi, dan kartu gelap `#11212D` berilustrasi grafik batang bersih, diikuti daftar alur sewa berpanah `↗` dan grid barang unggulan langsung dari Supabase.
 - **Foto produk tampil berwarna penuh** (tanpa filter `grayscale`) di atas panggung *studio mist* agar kamera, lensa, dan lighting terlihat nyata dan menarik.
 - **Tipografi:** Montserrat (judul & angka harga `tabular-nums`), Inter (isi & formulir).
-- **Gaya modern non-AI-slop:** sudut tegas yang halus, bayangan lembut, ruang kosong lega, hierarki visual kuat, tanpa dekorasi klise atau teks filler generik.
+- **Gaya modern non-AI-slop:** sudut membulat rapi, bayangan lembut, ruang kosong lega, hierarki visual kuat, tanpa dekorasi klise atau teks filler generik.
 - Mobile-first, rapi mulai lebar 360px hingga desktop lebar.
 
 ## 9. Di luar versi pertama
@@ -88,7 +92,7 @@ Promo/diskon durasi, status "sudah dibooking", sisa stok per tanggal di sisi pub
 - [x] Perhitungan harga dan durasi inklusif benar (tanpa promo) dan punya unit test
 - [x] Web publik hanya menyediakan akses baca katalog & booking tanpa rute `/admin`, `/admin/login`, maupun tautan Login
 - [x] Perubahan barang, stok, dan foto dari Web Admin terpisah (`fokus-rental-admin`) langsung tampil di katalog publik
-- [x] Logo resmi Fokus Rental Jakarta terpasang dengan desain Editorial Camera Showroom berpalet Midnight Slate (`#06141B`–`#CCD0CF`) yang rapi di HP, tablet, dan desktop
+- [x] Logo resmi Fokus Rental Jakarta terpasang dengan desain Editorial Modern berpalet Midnight Slate (`#06141B`–`#CCD0CF`) + pita merek kamera berjalan yang rapi di HP, tablet, dan desktop
 - [x] `npm run build` berhasil tanpa error
 
 ## 11. Data yang masih perlu diisi
@@ -102,3 +106,4 @@ Nomor WA admin (di environment variable, tidak ditampilkan di web), alamat toko,
 - **2026-12-24:** Mengubah aksen utama dari oranye menjadi biru modern (`#2563EB`) dan menghilangkan seluruh kombinasi blok warna hitam di halaman web.
 - **2026-12-31:** Menghapus rute `/admin`, `/admin/login`, serta tautan Login di navbar dan footer dari web publik karena pengelolaan operasional dipindahkan ke aplikasi Web Admin terpisah (`fokus-rental-admin`).
 - **2027-01-01:** Memperbarui sistem warna web publik menjadi palet 6 nada *Midnight Slate & Studio Mist* (`#06141B`, `#11212D`, `#253745`, `#4A5C6A`, `#9BA8AB`, `#CCD0CF`) serta mengadopsi konsep *Editorial Camera Showroom* dengan hero showcase produk interaktif.
+- **2027-01-01:** Memperbarui layout beranda mengikuti konsep editorial modern (hero banner fotografi full-bleed dengan kartu sorotan mengambang, bento 3 kolom keunggulan, split alur sewa 2 kolom) sambil mempertahankan palet *Midnight Slate* dan menambahkan pita merek kamera berjalan (*brand marquee*).
