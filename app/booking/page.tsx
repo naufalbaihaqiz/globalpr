@@ -27,8 +27,8 @@ async function BookingContent() {
 function BookingSkeleton() {
   return (
     <div className="grid gap-8 lg:grid-cols-12">
-      <div className="h-72 rounded-2xl border border-border bg-surface lg:col-span-7" />
-      <div className="h-96 rounded-2xl border border-border bg-surface lg:col-span-5" />
+      <div className="h-72 rounded-xl border border-border bg-surface lg:col-span-7" />
+      <div className="h-96 rounded-xl border border-border bg-surface lg:col-span-5" />
     </div>
   );
 }
@@ -38,13 +38,13 @@ export default function BookingPage() {
     <section className="py-10 sm:py-16">
       <Container>
         <div className="mb-8 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
             Ringkasan Sewa
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
             Booking &amp; Estimasi Harga
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             Periksa kembali daftar barang, sesuaikan jumlah unit dan tanggal
             sewa, lalu kirim ke WhatsApp admin untuk konfirmasi.
           </p>

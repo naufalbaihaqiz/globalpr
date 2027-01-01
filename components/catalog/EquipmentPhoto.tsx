@@ -28,10 +28,10 @@ export function EquipmentPhoto({
 
   return (
     <div
-      className={`relative grid place-items-center overflow-hidden bg-surface-subtle ${
+      className={`studio-card-stage relative grid place-items-center overflow-hidden ${
         compact
-          ? "aspect-square w-20 shrink-0 rounded-xl border border-border"
-          : "aspect-[5/4] w-full rounded-t-2xl border-b border-border"
+          ? "aspect-square w-20 shrink-0 rounded-lg border border-border/80"
+          : "aspect-[5/4] w-full rounded-t-xl border-b border-border/60"
       }`}
     >
       {source && source !== failed ? (
@@ -50,15 +50,15 @@ export function EquipmentPhoto({
               ? "80px"
               : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           }
-          className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+          className="object-contain p-4 drop-shadow-[0_12px_18px_rgba(6,20,27,0.12)] transition-transform duration-300 group-hover:scale-[1.04]"
           onError={() => setFailed(source)}
         />
       ) : (
-        <div className="flex flex-col items-center gap-1.5 px-2 text-center text-muted">
+        <div className="flex flex-col items-center gap-1.5 px-2 text-center text-slate-600">
           {!compact ? (
-            <Camera aria-hidden="true" className="size-8 opacity-45" />
+            <Camera aria-hidden="true" className="size-8 text-slate-400" />
           ) : null}
-          <span className="text-xs leading-tight">
+          <span className="text-xs leading-tight text-slate-600">
             {compact ? "Tanpa foto" : "Foto belum tersedia"}
           </span>
         </div>

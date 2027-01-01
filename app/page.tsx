@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   ArrowUpRight,
   Clock,
   MapPin,
@@ -7,7 +6,7 @@ import {
 } from "lucide-react";
 import { Suspense } from "react";
 import { ItemCard } from "@/components/catalog/ItemCard";
-import { HeroPhoto } from "@/components/layout/HeroPhoto";
+import { HeroGearShowcase } from "@/components/home/HeroGearShowcase";
 import { LinkButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SITE_CONFIG } from "@/lib/config";
@@ -16,22 +15,25 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const SERVICE_HIGHLIGHTS = [
   {
-    label: "Kualitas unit",
+    code: "01",
+    label: "Kualitas Unit",
     title: "Terawat & siap pakai",
     description:
-      "Setiap kamera, lensa, dan lampu dicek kondisinya secara menyeluruh sebelum diserahkan di toko.",
+      "Setiap kamera, lensa, dan lighting diperiksa fungsinya secara menyeluruh sebelum diserahkan di toko.",
   },
   {
+    code: "02",
     label: "Transparan",
     title: "Tarif harian jelas",
     description:
-      "Estimasi total dihitung otomatis berdasarkan jumlah unit dan durasi hari sewa inklusif.",
+      "Estimasi total dihitung otomatis sesuai jumlah unit dan durasi hari inklusif tanpa biaya tersembunyi.",
   },
   {
+    code: "03",
     label: "Pengambilan",
     title: "Ambil langsung di toko",
     description:
-      "Pengambilan dan pengecekan alat dilakukan langsung di lokasi kami di Jakarta Selatan.",
+      "Serah-terima dan pengecekan unit dilakukan langsung di lokasi kami di Jakarta Selatan.",
   },
 ] as const;
 
@@ -62,6 +64,36 @@ const RENTAL_STEPS = [
   },
 ] as const;
 
+async function HeroShowcaseLoader() {
+  const { items, categories, isPreviewData } = await getFeaturedCatalogData();
+  return (
+    <HeroGearShowcase
+      items={items}
+      categories={categories}
+      isPreviewData={isPreviewData}
+    />
+  );
+}
+
+function HeroShowcaseSkeleton() {
+  return (
+    <section className="studio-stage border-b border-border/80 py-14 sm:py-20">
+      <Container className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="aspect-[4/3] w-full rounded-2xl bg-slate-200/60 lg:col-span-6" />
+        <div className="space-y-4 lg:col-span-6">
+          <div className="h-3 w-28 rounded bg-slate-200" />
+          <div className="h-12 w-3/4 rounded bg-slate-200" />
+          <div className="h-16 w-full rounded bg-slate-200/80" />
+          <div className="flex gap-3 pt-4">
+            <div className="h-12 w-40 rounded-lg bg-slate-200" />
+            <div className="h-12 w-44 rounded-lg bg-slate-400/40" />
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 async function FeaturedItemsSection() {
   const { items, categories, isPreviewData, error } =
     await getFeaturedCatalogData();
@@ -70,7 +102,7 @@ async function FeaturedItemsSection() {
 
   if (error) {
     return (
-      <div className="rounded-2xl border border-danger-border bg-danger-soft p-6 text-sm text-danger">
+      <div className="rounded-xl border border-danger-border bg-danger-soft p-6 text-sm text-danger">
         {error}
       </div>
     );
@@ -78,7 +110,7 @@ async function FeaturedItemsSection() {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-border bg-surface p-8 text-center">
+      <div className="rounded-xl border border-border bg-surface p-8 text-center">
         <p className="text-sm text-muted">
           Belum ada barang unggulan yang ditampilkan.
         </p>
@@ -89,10 +121,9 @@ async function FeaturedItemsSection() {
   return (
     <div className="space-y-6">
       {isPreviewData ? (
-        <p className="rounded-xl border border-accent-border bg-accent-soft px-4 py-3 text-sm text-foreground">
-          <span className="font-semibold text-accent">Mode pratinjau:</span>{" "}
-          Menampilkan data contoh sementara karena koneksi database belum
-          diatur.
+        <p className="rounded-xl border border-accent-border bg-accent-soft px-4 py-3 text-sm text-slate-950">
+          <span className="font-semibold">Mode pratinjau:</span> Menampilkan
+          data contoh sementara karena koneksi database belum diatur.
         </p>
       ) : null}
 
@@ -120,9 +151,9 @@ function FeaturedItemsSkeleton() {
       {[1, 2, 3].map((slot) => (
         <div
           key={slot}
-          className="h-88 rounded-2xl border border-border bg-surface p-5 shadow-xs"
+          className="h-88 rounded-xl border border-border bg-surface p-5 shadow-xs"
         >
-          <div className="aspect-[5/4] w-full rounded-xl bg-surface-subtle" />
+          <div className="aspect-[5/4] w-full rounded-lg bg-surface-subtle" />
           <div className="mt-4 h-4 w-2/3 rounded bg-surface-subtle" />
           <div className="mt-2 h-3 w-1/2 rounded bg-surface-subtle" />
         </div>
@@ -138,65 +169,45 @@ export default function HomePage() {
 
   return (
     <div className="bg-background">
-      {/* Hero */}
-      <section
-        aria-labelledby="hero-title"
-        className="border-b border-border bg-surface pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-16"
-      >
-        <Container className="grid items-center gap-10 md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">
-          <div>
-            <p className="inline-flex items-center rounded-full border border-accent-border bg-accent-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-accent">
-              {SITE_CONFIG.locationShort} · Sewa Harian
-            </p>
-            <h1
-              id="hero-title"
-              className="mt-5 text-[clamp(2.4rem,5vw,4rem)] font-bold leading-[1.03] tracking-[-0.04em] text-foreground"
-            >
-              Sewa kamera &amp; lensa siap produksi.
-            </h1>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-              Perlengkapan fotografi dan lighting terawat untuk fotografer dan
-              penyelenggara event di Jakarta Selatan. Pilih alat dan tanggal
-              sewa, lalu konfirmasi cepat lewat WhatsApp.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <LinkButton href="/katalog" variant="primary" className="min-h-12">
-                <span>Lihat Katalog</span>
-                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-              </LinkButton>
-              <LinkButton
-                href="/booking"
-                variant="secondary"
-                className="min-h-12"
-              >
-                Cek Estimasi Sewa
-              </LinkButton>
-            </div>
-          </div>
-          <HeroPhoto />
-        </Container>
-      </section>
+      {/* Interactive Showroom Hero Showcase */}
+      <Suspense fallback={<HeroShowcaseSkeleton />}>
+        <HeroShowcaseLoader />
+      </Suspense>
 
-      {/* Keunggulan Layanan */}
-      <section aria-labelledby="advantages-title" className="py-12 sm:py-16">
+      {/* Keunggulan Layanan — Architectural 3-Column Strip */}
+      <section
+        aria-labelledby="advantages-title"
+        className="border-b border-border/80 bg-surface py-14 sm:py-16"
+      >
         <Container>
           <h2 id="advantages-title" className="sr-only">
             Keunggulan layanan
           </h2>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            {SERVICE_HIGHLIGHTS.map((item) => (
+          <div className="grid gap-8 md:grid-cols-3 md:divide-x md:divide-border/80 md:gap-0">
+            {SERVICE_HIGHLIGHTS.map((item, idx) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-border bg-surface p-6 shadow-xs"
+                className={
+                  idx === 0
+                    ? "md:pr-8"
+                    : idx === 1
+                      ? "md:px-8"
+                      : "md:pl-8"
+                }
               >
-                <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                  {item.label}
-                </p>
-                <h3 className="mt-2 font-heading text-lg font-bold text-foreground">
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                    {item.label}
+                  </p>
+                  <span className="font-heading text-xs font-bold text-slate-800 tabular-nums">
+                    {item.code}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-heading text-lg font-bold text-slate-950">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {item.description}
                 </p>
               </div>
@@ -207,23 +218,24 @@ export default function HomePage() {
 
       {/* Barang Unggulan */}
       <section
+        id="unggulan"
         aria-labelledby="featured-title"
-        className="border-t border-border py-14 sm:py-20"
+        className="py-16 sm:py-20"
       >
         <Container>
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
                 Pilihan Populer
               </p>
               <h2
                 id="featured-title"
-                className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+                className="mt-2 text-3xl font-bold text-slate-950 sm:text-4xl"
               >
                 Perlengkapan unggulan
               </h2>
-              <p className="mt-2 text-sm text-muted sm:text-base">
-                Unit favorit fotografer dan tim event, siap diambil di toko.
+              <p className="mt-2 text-sm text-slate-600 sm:text-base">
+                Unit favorit fotografer dan tim produksi, siap diambil di toko.
               </p>
             </div>
             <LinkButton
@@ -242,31 +254,31 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Cara Sewa */}
-      <section className="border-t border-border bg-surface py-14 sm:py-20">
+      {/* Cara Sewa — Midnight Slate Architectural Contrast Band (#11212D) */}
+      <section className="border-y border-slate-800 bg-slate-900 py-16 text-white sm:py-20">
         <Container>
           <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
               Alur Pemesanan
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
               Cara sewa di {SITE_CONFIG.shortName}
             </h2>
           </div>
 
-          <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {RENTAL_STEPS.map((item) => (
               <li
                 key={item.step}
-                className="flex flex-col rounded-2xl border border-border bg-background p-6"
+                className="flex flex-col rounded-xl border border-slate-800 bg-slate-950/60 p-6 transition-colors hover:border-slate-600"
               >
-                <span className="inline-flex size-10 items-center justify-center rounded-xl border border-accent-border bg-accent-soft font-heading text-sm font-bold text-accent tabular-nums">
+                <span className="inline-flex size-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-800/70 font-heading text-sm font-bold text-slate-200 tabular-nums">
                   {item.step}
                 </span>
-                <h3 className="mt-4 font-heading text-base font-bold text-foreground">
+                <h3 className="mt-4 font-heading text-base font-bold text-white">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
                   {item.description}
                 </p>
               </li>
@@ -276,46 +288,46 @@ export default function HomePage() {
       </section>
 
       {/* Lokasi & Kontak */}
-      <section className="border-t border-border py-14 sm:py-20">
+      <section className="py-16 sm:py-20">
         <Container>
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-8">
+            <div className="flex flex-col justify-between rounded-xl border border-border bg-surface p-6 shadow-xs sm:p-8">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
                   Lokasi Toko
                 </p>
-                <h2 className="mt-2 text-2xl font-bold text-foreground">
+                <h2 className="mt-2 text-2xl font-bold text-slate-950">
                   {SITE_CONFIG.locationShort}
                 </h2>
-                <p className="mt-4 flex items-start gap-2.5 text-sm leading-relaxed text-muted">
+                <p className="mt-4 flex items-start gap-2.5 text-sm leading-relaxed text-slate-600">
                   <MapPin
                     aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-accent"
+                    className="mt-0.5 size-4 shrink-0 text-slate-800"
                   />
                   <span>{SITE_CONFIG.storeAddress}</span>
                 </p>
-                <p className="mt-3 flex items-center gap-2.5 text-sm font-medium text-foreground">
+                <p className="mt-3 flex items-center gap-2.5 text-sm font-medium text-slate-950">
                   <Clock
                     aria-hidden="true"
-                    className="size-4 shrink-0 text-accent"
+                    className="size-4 shrink-0 text-slate-800"
                   />
                   <span>Jam buka: {SITE_CONFIG.openingHours}</span>
                 </p>
               </div>
-              <p className="mt-6 border-t border-border pt-4 text-xs text-muted">
+              <p className="mt-6 border-t border-border/80 pt-4 text-xs text-slate-600">
                 {SITE_CONFIG.pickupPolicy}. Tidak tersedia layanan pengantaran.
               </p>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl bg-accent p-6 text-white shadow-sm sm:p-8">
+            <div className="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-800 p-6 text-white shadow-sm sm:p-8">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-blue-100">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
                   Kontak Admin
                 </p>
                 <h2 className="mt-2 text-2xl font-bold text-white">
                   Konfirmasi jadwal &amp; ketersediaan
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-blue-50">
+                <p className="mt-4 text-sm leading-relaxed text-slate-200">
                   Hubungi admin langsung melalui WhatsApp untuk konfirmasi
                   ketersediaan tanggal, syarat sewa, jam ambil di toko, dan
                   pembayaran.
@@ -327,7 +339,7 @@ export default function HomePage() {
                   href={contactWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-success px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-success-hover"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-success px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-success-hover"
                 >
                   <MessageCircle
                     aria-hidden="true"
@@ -338,7 +350,7 @@ export default function HomePage() {
                 <LinkButton
                   href="/katalog"
                   variant="secondary"
-                  className="min-h-12 border-white/30 bg-white/10 text-white hover:border-white hover:bg-white hover:text-accent"
+                  className="min-h-12 border-slate-400/50 bg-slate-900/50 text-white hover:border-white hover:bg-white hover:text-slate-950"
                 >
                   Buka Katalog
                 </LinkButton>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ShoppingBag } from "lucide-react";
+import { Search, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,13 +19,14 @@ export function SiteHeader() {
   const { totalSelectedUnits } = useBooking();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface/95 backdrop-blur-sm">
-      <Container className="grid grid-cols-1 sm:min-h-[4.75rem] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6">
-        <div className="flex min-h-14 items-center justify-between py-2 sm:py-0">
+    <header className="sticky top-0 z-30 border-b border-border/80 bg-surface/95 backdrop-blur-md">
+      <Container>
+        {/* Top Row: Logo (Left) — Centered Showroom Nav (Desktop) — Icon Actions (Right) */}
+        <div className="flex min-h-16 items-center justify-between gap-4 md:min-h-[4.75rem]">
           <Link
             href="/"
             aria-label={`${SITE_CONFIG.name} — Beranda`}
-            className="inline-flex items-center rounded-lg focus-visible:outline-offset-4"
+            className="inline-flex shrink-0 items-center rounded-lg focus-visible:outline-offset-4"
           >
             <Image
               src="/logo-fokus-rental.png"
@@ -33,14 +34,82 @@ export function SiteHeader() {
               width={558}
               height={182}
               priority
-              className="h-8 w-auto sm:h-10"
+              className="h-8 w-auto sm:h-9"
             />
           </Link>
+
+          {/* Desktop Centered Minimalist Nav */}
+          <nav
+            aria-label="Navigasi utama"
+            className="hidden items-center gap-8 md:flex"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative flex min-h-11 items-center text-sm font-medium tracking-wide transition-colors ${
+                    isActive
+                      ? "font-semibold text-slate-950"
+                      : "text-slate-600 hover:text-slate-950"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-slate-900"
+                    />
+                  ) : null}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right Icon Actions (Search + Booking Bag) */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link
+              href="/katalog"
+              aria-label="Cari di katalog"
+              className="inline-flex size-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-surface-subtle hover:text-slate-950"
+            >
+              <Search aria-hidden="true" className="size-[18px]" />
+            </Link>
+
+            <Link
+              href="/booking"
+              aria-label={
+                totalSelectedUnits > 0
+                  ? `Booking, ${totalSelectedUnits} unit dipilih`
+                  : "Buka daftar booking"
+              }
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-semibold text-slate-950 transition-colors hover:border-slate-800 hover:bg-slate-900 hover:text-white"
+            >
+              <ShoppingBag aria-hidden="true" className="size-[17px] shrink-0" />
+              <span className="hidden sm:inline">Booking</span>
+              {totalSelectedUnits > 0 ? (
+                <span
+                  aria-hidden="true"
+                  className="inline-flex min-w-5 items-center justify-center rounded-md bg-slate-900 px-1.5 py-0.5 text-[11px] font-bold leading-none text-white tabular-nums"
+                >
+                  {totalSelectedUnits > 99 ? "99+" : totalSelectedUnits}
+                </span>
+              ) : null}
+            </Link>
+          </div>
         </div>
 
+        {/* Mobile 3-Column Sub-Nav (< md) */}
         <nav
-          aria-label="Navigasi utama"
-          className="grid grid-cols-3 border-t border-border sm:flex sm:items-center sm:gap-2 sm:border-0"
+          aria-label="Navigasi mobile"
+          className="grid grid-cols-3 border-t border-border/70 md:hidden"
         >
           {NAV_ITEMS.map((item) => {
             const isActive =
@@ -49,40 +118,23 @@ export function SiteHeader() {
                 : pathname === item.href ||
                   pathname.startsWith(`${item.href}/`);
 
-            const isBooking = item.href === "/booking";
-
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                aria-label={
-                  isBooking && totalSelectedUnits > 0
-                    ? `Booking, ${totalSelectedUnits} unit dipilih`
-                    : undefined
-                }
-                className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 px-2 text-sm font-medium transition-colors sm:rounded-xl sm:px-3.5 ${
-                  isBooking
-                    ? "font-semibold text-accent sm:bg-accent sm:text-white sm:hover:bg-accent-hover"
-                    : isActive
-                      ? "border-b-2 border-accent font-semibold text-accent sm:border-b-0 sm:bg-accent-soft"
-                      : "text-muted hover:text-foreground sm:hover:bg-surface-subtle"
+                className={`relative flex min-h-11 items-center justify-center gap-1.5 px-2 text-xs font-medium tracking-wide transition-colors ${
+                  isActive
+                    ? "font-semibold text-slate-950"
+                    : "text-slate-600 hover:text-slate-950"
                 }`}
               >
-                {isBooking ? (
-                  <ShoppingBag
-                    aria-hidden="true"
-                    className="hidden size-4 shrink-0 sm:block"
-                  />
-                ) : null}
-                <span className="truncate">{item.label}</span>
-                {isBooking && totalSelectedUnits > 0 ? (
+                <span>{item.label}</span>
+                {isActive ? (
                   <span
                     aria-hidden="true"
-                    className="inline-flex min-w-5 items-center justify-center rounded-full bg-accent px-1.5 py-0.5 text-[11px] font-bold leading-none text-white tabular-nums sm:bg-white sm:text-accent"
-                  >
-                    {totalSelectedUnits > 99 ? "99+" : totalSelectedUnits}
-                  </span>
+                    className="absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-slate-900"
+                  />
                 ) : null}
               </Link>
             );

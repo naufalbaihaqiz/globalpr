@@ -21,30 +21,30 @@ export function ItemCard({ item, categoryName, sample }: ItemCardProps) {
   const isOutOfStock = item.stock <= 0;
 
   return (
-    <article className="group flex min-w-0 flex-col rounded-2xl border border-border bg-surface shadow-xs transition-all hover:border-foreground/20 hover:shadow-md">
+    <article className="group flex min-w-0 flex-col rounded-xl border border-border/80 bg-surface shadow-[0_2px_10px_rgba(6,20,27,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-800/40 hover:shadow-[0_12px_28px_rgba(6,20,27,0.08)]">
       <EquipmentPhoto item={item} sample={sample} />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-semibold uppercase tracking-wider text-muted">
+          <span className="font-semibold uppercase tracking-[0.14em] text-slate-400">
             {categoryName ?? "Perlengkapan"}
           </span>
           {isOutOfStock ? (
-            <span className="rounded-full border border-danger-border bg-danger-soft px-2.5 py-0.5 font-semibold text-danger">
+            <span className="rounded-md border border-danger-border bg-danger-soft px-2 py-0.5 text-[11px] font-semibold text-danger">
               Stok habis
             </span>
           ) : (
-            <span className="rounded-full border border-success-border bg-success-soft px-2.5 py-0.5 font-semibold text-success">
-              Stok: {item.stock} unit
+            <span className="rounded-md border border-border bg-background px-2 py-0.5 text-[11px] font-semibold text-slate-800 tabular-nums">
+              {item.stock} unit tersedia
             </span>
           )}
         </div>
 
-        <h3 className="mt-2.5 font-heading text-base font-bold leading-snug text-foreground">
+        <h3 className="mt-2 font-heading text-lg font-bold leading-snug text-slate-950">
           {item.name}
         </h3>
 
         {item.description ? (
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
             {sample
               ? item.description.replace(/^\[CONTOH\]\s*/, "")
               : item.description}
@@ -52,17 +52,19 @@ export function ItemCard({ item, categoryName, sample }: ItemCardProps) {
         ) : null}
 
         <div className="mt-auto pt-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-            <div>
-              <p className="font-heading text-base font-bold tabular-nums text-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border/70 pt-4">
+            <div className="rounded-lg border border-slate-800/25 bg-background/70 px-3 py-1.5">
+              <p className="font-heading text-sm font-bold tabular-nums text-slate-950">
                 {formatRupiah(item.price_per_day)}
-                <span className="text-xs font-normal text-muted"> / hari</span>
+                <span className="text-[11px] font-medium text-slate-600">
+                  {" "}
+                  / hari
+                </span>
               </p>
-              <p className="text-xs text-muted">Estimasi per unit</p>
             </div>
 
             {isOutOfStock ? (
-              <Button variant="secondary" disabled className="px-4 py-2 text-xs">
+              <Button variant="secondary" disabled className="min-h-10 px-3.5 text-xs">
                 Stok habis
               </Button>
             ) : selectedQuantity === 0 ? (
@@ -70,25 +72,25 @@ export function ItemCard({ item, categoryName, sample }: ItemCardProps) {
                 variant="primary"
                 onClick={() => incrementItem(item.id, item.stock)}
                 aria-label={`Pilih ${item.name}`}
-                className="px-4 py-2 text-xs"
+                className="min-h-10 px-4 text-xs"
               >
+                <span>Tambah</span>
                 <Plus aria-hidden="true" className="size-3.5 shrink-0" />
-                <span>Pilih</span>
               </Button>
             ) : (
               <div
-                className="inline-flex items-center rounded-xl border border-accent bg-accent-soft"
+                className="inline-flex items-center rounded-lg border border-slate-900 bg-surface"
                 aria-label={`Jumlah unit ${item.name}`}
               >
                 <button
                   type="button"
                   onClick={() => decrementItem(item.id, item.stock)}
                   aria-label={`Kurangi jumlah ${item.name}`}
-                  className="flex size-10 items-center justify-center rounded-l-xl text-accent transition-colors hover:bg-accent hover:text-white"
+                  className="flex size-10 items-center justify-center rounded-l-lg text-slate-900 transition-colors hover:bg-slate-900 hover:text-white cursor-pointer"
                 >
-                  <Minus aria-hidden="true" className="size-4" />
+                  <Minus aria-hidden="true" className="size-3.5" />
                 </button>
-                <span className="min-w-8 text-center text-sm font-bold tabular-nums text-foreground">
+                <span className="min-w-8 text-center text-sm font-bold tabular-nums text-slate-950">
                   {selectedQuantity}
                 </span>
                 <button
@@ -96,9 +98,9 @@ export function ItemCard({ item, categoryName, sample }: ItemCardProps) {
                   onClick={() => incrementItem(item.id, item.stock)}
                   disabled={selectedQuantity >= item.stock}
                   aria-label={`Tambah jumlah ${item.name}`}
-                  className="flex size-10 items-center justify-center rounded-r-xl text-accent transition-colors enabled:hover:bg-accent enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+                  className="flex size-10 items-center justify-center rounded-r-lg text-slate-900 transition-colors enabled:hover:bg-slate-900 enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
                 >
-                  <Plus aria-hidden="true" className="size-4" />
+                  <Plus aria-hidden="true" className="size-3.5" />
                 </button>
               </div>
             )}

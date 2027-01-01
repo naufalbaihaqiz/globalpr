@@ -63,17 +63,21 @@ Keamanan (RLS wajib aktif):
 - Tidak ada pendaftaran akun dari web. Admin dibuat manual di Supabase.
 
 ## 8. Desain
-- **Bukan monokrom dan tanpa kombinasi blok hitam:** desain modern, terang, bersih, dan segar bernuansa biru-putih.
-- **Identitas brand:** menggunakan logo resmi **Fokus Rental Jakarta** (`FOKUS RENTAL JAKARTA`) di navbar dan footer terang.
-- **Palet warna modern biru-putih:**
-  - Latar utama terang `#F8FAFC`, permukaan kartu `#FFFFFF`, permukaan lembut `#F1F5F9` (tanpa blok latar hitam).
-  - Teks utama navy-slate `#0F172A`, teks sekunder `#475569`, garis tipis `#E2E8F0`.
-  - Aksen utama **Biru Modern `#2563EB`** (hover `#1D4ED8`, tint lembut `#EFF6FF`, border `#BFDBFE`) untuk tombol aksi utama, kartu sorotan, dan navigasi aktif.
-  - Warna semantik fungsional: hijau `#15803D` (tint `#F0FDF4`) untuk status stok tersedia & tombol aksi WhatsApp, merah `#B91C1C` (tint `#FEF2F2`) untuk status "Stok habis" & pesan error.
-- **Foto produk tampil berwarna penuh** (tanpa filter `grayscale`) agar kamera, lensa, dan perlengkapan terlihat hidup dan menarik.
-- **Tipografi:** Montserrat (judul), Inter (isi).
-- **Gaya modern non-AI-slop:** sudut membulat rapi, bayangan kartu halus (*subtle elevation*), ruang kosong lega, hierarki visual tegas, tanpa dekorasi klise atau teks filler generik.
-- Mobile-first, nyaman mulai lebar 360px.
+- **Konsep Editorial Camera Showroom (*Midnight Slate & Studio Mist*):** terinspirasi dari panggung produk kamera bergaya showroom minimalis yang bersih, elegan, dan menonjolkan fisik kamera serta perlengkapan.
+- **Identitas brand:** menggunakan logo resmi **Fokus Rental Jakarta** (`FOKUS RENTAL JAKARTA`) di navbar minimalis dan footer.
+- **Palet warna 6 nada Midnight Slate:**
+  - `#06141B` — teks judul utama, kontras tertinggi, dan aksen terdalam.
+  - `#11212D` — tombol aksi utama (`CTA`), latar blok sorotan gelap, dan state aktif.
+  - `#253745` — aksen sekunder, border aktif, hover tombol sekunder, dan badge penekanan.
+  - `#4A5C6A` — teks isi sekunder, deskripsi barang, dan ikon netral.
+  - `#9BA8AB` — label kategori ringan, indikator slide, garis tipis, dan metadata.
+  - `#CCD0CF` — pembatas lembut dan panggung foto *studio mist* (dipadukan dengan kanvas terang `#F4F6F6` dan kartu `#FFFFFF` agar produk tampil lapang).
+  - Warna semantik fungsional tetap digunakan seperlunya: hijau `#15803D` untuk status stok tersedia & tombol WhatsApp, merah `#B91C1C` untuk status "Stok habis" & pesan error.
+- **Hero Showcase Interaktif (`/`):** panggung produk unggulan bergaya showroom dengan foto kamera berwarna penuh di kiri, kategori + judul + deskripsi ringkas + strip spesifikasi sewa + kotak harga (`Rp .../hari`) + tombol langsung `+ Tambah ke Booking` di kanan, lengkap dengan indikator slide vertikal (`01 — 0N`) dan navigasi `< Prev` / `Next >`.
+- **Foto produk tampil berwarna penuh** (tanpa filter `grayscale`) di atas panggung *studio mist* agar kamera, lensa, dan lighting terlihat nyata dan menarik.
+- **Tipografi:** Montserrat (judul & angka harga `tabular-nums`), Inter (isi & formulir).
+- **Gaya modern non-AI-slop:** sudut tegas yang halus, bayangan lembut, ruang kosong lega, hierarki visual kuat, tanpa dekorasi klise atau teks filler generik.
+- Mobile-first, rapi mulai lebar 360px hingga desktop lebar.
 
 ## 9. Di luar versi pertama
 Promo/diskon durasi, status "sudah dibooking", sisa stok per tanggal di sisi publik, pembayaran online, akun pelanggan, pengantaran.
@@ -84,7 +88,7 @@ Promo/diskon durasi, status "sudah dibooking", sisa stok per tanggal di sisi pub
 - [x] Perhitungan harga dan durasi inklusif benar (tanpa promo) dan punya unit test
 - [x] Web publik hanya menyediakan akses baca katalog & booking tanpa rute `/admin`, `/admin/login`, maupun tautan Login
 - [x] Perubahan barang, stok, dan foto dari Web Admin terpisah (`fokus-rental-admin`) langsung tampil di katalog publik
-- [x] Logo resmi Fokus Rental Jakarta terpasang dan tampilan modern berwarna biru-putih (non-monokrom, tanpa blok hitam, non-AI-slop) rapi di HP, tablet, dan desktop
+- [x] Logo resmi Fokus Rental Jakarta terpasang dengan desain Editorial Camera Showroom berpalet Midnight Slate (`#06141B`–`#CCD0CF`) yang rapi di HP, tablet, dan desktop
 - [x] `npm run build` berhasil tanpa error
 
 ## 11. Data yang masih perlu diisi
@@ -97,3 +101,4 @@ Nomor WA admin (di environment variable, tidak ditampilkan di web), alamat toko,
 - **2026-12-24:** Mengganti arah desain dari monokrom menjadi desain modern berwarna serta mengadopsi logo resmi terbaru **Fokus Rental Jakarta**.
 - **2026-12-24:** Mengubah aksen utama dari oranye menjadi biru modern (`#2563EB`) dan menghilangkan seluruh kombinasi blok warna hitam di halaman web.
 - **2026-12-31:** Menghapus rute `/admin`, `/admin/login`, serta tautan Login di navbar dan footer dari web publik karena pengelolaan operasional dipindahkan ke aplikasi Web Admin terpisah (`fokus-rental-admin`).
+- **2027-01-01:** Memperbarui sistem warna web publik menjadi palet 6 nada *Midnight Slate & Studio Mist* (`#06141B`, `#11212D`, `#253745`, `#4A5C6A`, `#9BA8AB`, `#CCD0CF`) serta mengadopsi konsep *Editorial Camera Showroom* dengan hero showcase produk interaktif.

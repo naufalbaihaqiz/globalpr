@@ -11,49 +11,52 @@ export function SiteFooter() {
   );
 
   return (
-    <footer className="border-t border-border bg-surface text-foreground">
-      <Container className="py-12 sm:py-16">
+    <footer className="border-t border-slate-800 bg-slate-950 text-slate-200">
+      <Container className="py-14 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-4">
-            <Link href="/" className="inline-block">
+            <Link
+              href="/"
+              className="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-xs"
+            >
               <Image
                 src="/logo-fokus-rental.png"
                 alt={SITE_CONFIG.name}
                 width={558}
                 height={182}
-                className="h-9 w-auto"
+                className="h-8 w-auto"
               />
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-muted">
+            <p className="max-w-xs text-sm leading-relaxed text-slate-400">
               {SITE_CONFIG.tagline}. {SITE_CONFIG.pickupPolicy}.
             </p>
           </div>
 
-          <div className="space-y-2.5">
-            <p className="font-heading text-xs font-semibold uppercase tracking-widest text-accent">
+          <div className="space-y-3">
+            <p className="font-heading text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
               Lokasi &amp; Jam Buka
             </p>
-            <p className="flex items-start gap-2 text-sm leading-relaxed text-muted">
+            <p className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200">
               <MapPin
                 aria-hidden="true"
-                className="mt-0.5 size-4 shrink-0 text-accent"
+                className="mt-0.5 size-4 shrink-0 text-slate-400"
               />
               <span>{SITE_CONFIG.storeAddress}</span>
             </p>
-            <p className="flex items-center gap-2 text-sm text-muted">
+            <p className="flex items-center gap-2.5 text-sm text-slate-200">
               <Clock
                 aria-hidden="true"
-                className="size-4 shrink-0 text-accent"
+                className="size-4 shrink-0 text-slate-400"
               />
               <span>{SITE_CONFIG.openingHours}</span>
             </p>
           </div>
 
-          <div className="space-y-3">
-            <p className="font-heading text-xs font-semibold uppercase tracking-widest text-accent">
+          <div className="space-y-3.5">
+            <p className="font-heading text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
               Kontak Admin
             </p>
-            <p className="text-sm leading-relaxed text-muted">
+            <p className="text-sm leading-relaxed text-slate-400">
               Konfirmasi ketersediaan tanggal, syarat sewa, dan jam ambil
               langsung bersama admin kami.
             </p>
@@ -61,7 +64,7 @@ export function SiteFooter() {
               href={contactWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-success px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-success-hover"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-success px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-success-hover"
             >
               <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
               <span>Chat Admin via WhatsApp</span>
@@ -69,15 +72,27 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {SITE_CONFIG.name} — {SITE_CONFIG.locationShort}
           </p>
-          <div className="flex items-center gap-5">
-            <Link href="/katalog" className="hover:text-accent">
+          <div className="flex items-center gap-6">
+            <Link
+              href="/"
+              className="transition-colors hover:text-white"
+            >
+              Beranda
+            </Link>
+            <Link
+              href="/katalog"
+              className="transition-colors hover:text-white"
+            >
               Katalog
             </Link>
-            <Link href="/booking" className="hover:text-accent">
+            <Link
+              href="/booking"
+              className="transition-colors hover:text-white"
+            >
               Booking
             </Link>
           </div>

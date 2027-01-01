@@ -5,9 +5,9 @@ type ButtonVariant = "primary" | "secondary" | "whatsapp" | "danger";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent text-white border border-accent hover:bg-accent-hover shadow-xs",
+    "bg-slate-900 text-white border border-slate-900 hover:bg-slate-950 hover:border-slate-950 shadow-xs",
   secondary:
-    "bg-surface text-foreground border border-border hover:border-accent/50 hover:bg-accent-soft hover:text-accent",
+    "bg-surface text-slate-950 border border-slate-800/35 hover:border-slate-900 hover:bg-slate-900 hover:text-white",
   whatsapp:
     "bg-success text-white border border-success hover:bg-success-hover shadow-xs",
   danger:
@@ -15,7 +15,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const BASE_CLASSES =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

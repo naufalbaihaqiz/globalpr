@@ -34,12 +34,12 @@ async function CatalogContent() {
 function CatalogSkeleton() {
   return (
     <div className="space-y-8">
-      <div className="h-28 rounded-2xl border border-border bg-surface" />
+      <div className="h-28 rounded-xl border border-border bg-surface" />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {[1, 2, 3, 4, 5, 6].map((slot) => (
           <div
             key={slot}
-            className="h-88 rounded-2xl border border-border bg-surface p-5"
+            className="h-88 rounded-xl border border-border bg-surface p-5"
           />
         ))}
       </div>
@@ -52,13 +52,13 @@ export default function CatalogPage() {
     <section className="py-10 sm:py-16">
       <Container>
         <div className="mb-8 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
             Katalog Perlengkapan
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
             Pilih Kamera &amp; Perlengkapan
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             Pilih beberapa barang sekaligus sesuai stok yang dimiliki toko.
             Pilihan kamu tersimpan otomatis dan bisa langsung dilanjutkan ke
             halaman booking.
