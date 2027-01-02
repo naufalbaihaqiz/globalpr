@@ -5,7 +5,7 @@ Landing page dan katalog responsif untuk rental kamera dan perlengkapannya di Ja
 
 - Target pengguna: fotografer dan penyelenggara event
 - Fokus layanan: unit terawat siap pakai, estimasi harga transparan tanpa akun pelanggan, konfirmasi cepat via WhatsApp
-- Pengambilan: hanya di toko
+- Pengambilan & pengantaran: bisa diambil langsung di toko atau diantar apabila kurir tersedia (dikonfirmasi bersama admin via WhatsApp)
 
 ## 2. Peran
 - **Tamu:** tanpa login. Melihat katalog, memilih barang, mengisi Form Sewa, lalu lanjut ke WhatsApp admin.
@@ -104,7 +104,7 @@ Keamanan (RLS wajib aktif):
 - Mobile-first, rapi mulai lebar 360px hingga desktop lebar.
 
 ## 9. Di luar versi pertama
-Perhitungan diskon promo otomatis di web publik, status "sudah dibooking", sisa stok per tanggal di sisi publik, pembayaran online, akun pelanggan, pengantaran.
+Perhitungan diskon promo otomatis di web publik, status "sudah dibooking", sisa stok per tanggal di sisi publik, pembayaran online, akun pelanggan, pemesanan kurir otomatis di web (pengantaran tetap bisa ditanyakan langsung ke admin via WhatsApp jika kurir tersedia).
 
 ## 10. Kriteria selesai
 - [x] Tamu bisa memilih beberapa barang, mengisi Form Sewa lengkap (nama, tanggal tanpa batas maksimal hari, jam `07:00–22:00`, keperluan), lalu WA terbuka dengan format `*FORM SEWA*` yang rapi (tanpa menampilkan nomor WA di UI)
@@ -133,3 +133,4 @@ Perhitungan diskon promo otomatis di web publik, status "sudah dibooking", sisa 
 - **2027-01-01:** Memperbarui layout beranda mengikuti konsep editorial modern (hero banner fotografi full-bleed dengan kartu sorotan mengambang, bento 3 kolom keunggulan, split alur sewa 2 kolom) sambil mempertahankan palet *Midnight Slate* dan menambahkan pita merek kamera berjalan (*brand marquee*).
 - **2027-01-01:** Menambahkan batas maksimal sewa 6 hari, banner pengumuman promo *"Sewa 2 Hari, Gratis Tambahan 1 Hari"* di beranda (estimasi web tetap normal, promo dikonfirmasi admin), Form Sewa lengkap di `/booking` dengan jam operasional `07:00–22:00` WIB & tombol *"Tanya Ketersediaan Alat ke Admin"*, serta alamat resmi Mampang Prapatan + tautan Google Maps dan nomor WA resmi di konfigurasi.
 - **2027-01-02:** Menghapus pembatasan maksimal sewa 6 hari, memperbagus tampilan pesan WhatsApp `*FORM SEWA*` (salam pembuka, garis pemisah, label cetak tebal, bullet unit, durasi & estimasi normal, serta penutup konfirmasi), dan mengganti seluruh data contoh katalog dengan 28 produk riil & 9 kategori riil toko.
+- **2027-01-02:** Menghapus keterangan "Pengambilan hanya di toko / tidak tersedia layanan pengantaran" dan memperbaruinya agar fleksibel (bisa ambil langsung di toko atau diantar apabila kurir tersedia sesuai konfirmasi admin di WhatsApp).

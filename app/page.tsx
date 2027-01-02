@@ -64,7 +64,7 @@ async function HeroFloatingStatsCard() {
         </div>
         <p className="mt-0.5 text-xs leading-snug text-slate-600">
           {totalItems} perlengkapan lintas {totalCategories || 1} kategori siap
-          ambil di toko
+          sewa
         </p>
       </div>
     </Link>
@@ -88,8 +88,7 @@ function HeroFloatingStatsFallback() {
           Siap Produksi
         </p>
         <p className="mt-0.5 text-xs leading-snug text-slate-600">
-          Kamera, lensa, dan lighting terawat siap diambil di toko Jakarta
-          Selatan
+          Kamera, lensa, dan lighting terawat siap sewa di Jakarta Selatan
         </p>
       </div>
     </div>
@@ -195,9 +194,9 @@ export default function HomePage() {
       icon: Calculator,
     },
     {
-      title: "Tanya Ketersediaan & Ambil di Toko",
+      title: "Tanya Ketersediaan & Atur Serah-Terima",
       description:
-        "Kirim Form Sewa ke admin via WhatsApp untuk cek stok dan konfirmasi promo, lalu ambil unit di toko",
+        "Kirim Form Sewa ke admin via WhatsApp untuk cek stok, konfirmasi promo, serta atur ambil di toko atau antar bila kurir tersedia",
       href: contactWhatsAppUrl,
       external: true,
       icon: MessageCircle,
@@ -395,7 +394,7 @@ export default function HomePage() {
             <div className="relative isolate flex min-h-[280px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-800/30 bg-slate-800 p-6 text-white sm:p-7">
               <Image
                 src="/editorial/camera-b.webp"
-                alt="Pengambilan kamera langsung di toko Fokus Rental Jakarta"
+                alt="Serah-terima kamera di Fokus Rental Jakarta"
                 fill
                 sizes="(min-width: 768px) 33vw, 100vw"
                 className="object-cover object-center opacity-70"
@@ -407,11 +406,12 @@ export default function HomePage() {
 
               <div className="relative">
                 <h3 className="font-heading text-lg font-bold leading-snug text-white">
-                  Pengambilan Langsung di Toko
+                  Ambil di Toko atau Diantar
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-200/90">
                   Cek langsung kondisi alat bersama tim kami di lokasi Jakarta
-                  Selatan sebelum berangkat ke lokasi syuting
+                  Selatan, atau tanyakan opsi pengantaran ke admin bila kurir
+                  tersedia
                 </p>
               </div>
 
@@ -664,7 +664,8 @@ export default function HomePage() {
                 </div>
               </div>
               <p className="mt-6 border-t border-border/80 pt-4 text-xs text-slate-600">
-                {SITE_CONFIG.pickupPolicy}. Tidak tersedia layanan pengantaran
+                {SITE_CONFIG.pickupPolicy} (konfirmasi bersama admin via
+                WhatsApp)
               </p>
             </div>
 
@@ -678,8 +679,8 @@ export default function HomePage() {
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-slate-200">
                   Hubungi admin langsung melalui WhatsApp untuk konfirmasi
-                  ketersediaan tanggal, syarat sewa, jam ambil di toko, dan
-                  pembayaran
+                  ketersediaan tanggal, syarat sewa, pengambilan atau
+                  pengantaran, dan pembayaran
                 </p>
               </div>
 

@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   shortName: "Fokus Rental",
   tagline: "Rental kamera dan perlengkapannya di Jakarta Selatan",
   locationShort: "Jakarta Selatan",
-  pickupPolicy: "Pengambilan hanya di toko",
+  pickupPolicy: "Bisa ambil di toko atau diantar bila kurir tersedia",
   timeZone: "Asia/Jakarta",
   // Nomor WA dipakai hanya untuk membangun tautan wa.me (tidak ditampilkan di teks web).
   whatsappNumber: process.env.NEXT_PUBLIC_WA_NUMBER || "6285210780702",

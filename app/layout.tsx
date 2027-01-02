@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "Rental kamera dan perlengkapan fotografi di Jakarta Selatan untuk fotografer dan penyelenggara event. Pengambilan langsung di toko.",
+    "Rental kamera dan perlengkapan fotografi di Jakarta Selatan untuk fotografer dan penyelenggara event. Bisa ambil di toko atau diantar bila kurir tersedia",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

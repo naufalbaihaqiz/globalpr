@@ -66,8 +66,8 @@ export function SiteFooter() {
               Kontak Admin
             </p>
             <p className="text-sm leading-relaxed text-slate-400">
-              Konfirmasi ketersediaan tanggal, syarat sewa, dan jam ambil
-              langsung bersama admin kami
+              Konfirmasi ketersediaan tanggal, syarat sewa, dan jadwal ambil
+              atau antar langsung bersama admin kami
             </p>
             <a
               href={contactWhatsAppUrl}
