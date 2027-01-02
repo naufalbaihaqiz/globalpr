@@ -181,7 +181,7 @@ export default function HomePage() {
     {
       title: "Tentukan Tanggal & Jam Sewa",
       description:
-        "Pilih tanggal sewa (maksimal 6 hari) serta jam pengambilan dan pengembalian pukul 07.00–22.00 WIB.",
+        "Pilih tanggal sewa inklusif serta jam pengambilan dan pengembalian pukul 07.00–22.00 WIB.",
       href: "/booking",
       external: false,
       icon: Calendar,
@@ -305,9 +305,8 @@ export default function HomePage() {
                 </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-200/90 sm:text-base">
                   Manfaatkan tambahan 1 hari sewa gratis untuk pemesanan minimal
-                  2 hari (durasi sewa maksimal 6 hari). Perhitungan promo
-                  dikonfirmasi langsung oleh admin melalui WhatsApp saat cek
-                  ketersediaan alat.
+                  2 hari. Perhitungan promo dikonfirmasi langsung oleh admin
+                  melalui WhatsApp saat cek ketersediaan alat.
                 </p>
               </div>
 

@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  MAX_RENTAL_DAYS,
   OPERATING_TIME_SLOTS,
-  addDaysToIsoDate,
   calculateInclusiveDays,
   calculatePriceEstimate,
   clampQuantityToStock,
@@ -10,7 +8,7 @@ import {
   validateBookingTimes,
 } from "@/lib/pricing";
 
-describe("calculateInclusiveDays & addDaysToIsoDate", () => {
+describe("calculateInclusiveDays", () => {
   it("menghitung tanggal inklusif (5-7 Jan = 3 hari)", () => {
     expect(calculateInclusiveDays("2026-01-05", "2026-01-07")).toBe(3);
   });
@@ -22,20 +20,16 @@ describe("calculateInclusiveDays & addDaysToIsoDate", () => {
   it("mengembalikan 0 jika tanggal selesai sebelum tanggal mulai", () => {
     expect(calculateInclusiveDays("2026-01-07", "2026-01-05")).toBe(0);
   });
-
-  it("menambahkan hari dengan akurat melewati batas bulan", () => {
-    expect(addDaysToIsoDate("2026-01-29", 5)).toBe("2026-02-03");
-  });
 });
 
 describe("validateBookingDates", () => {
-  it("menerima durasi sewa 1 sampai 6 hari mulai hari ini atau setelahnya", () => {
+  it("menerima durasi sewa mulai hari ini atau setelahnya termasuk lebih dari 6 hari", () => {
     expect(
       validateBookingDates("2026-01-05", "2026-01-07", "2026-01-05"),
     ).toBeNull();
-    // 5..10 Jan = 6 hari (tepat di batas maks)
+    // 5..14 Jan = 10 hari (tetap diterima tanpa batas maksimal hari)
     expect(
-      validateBookingDates("2026-01-05", "2026-01-10", "2026-01-05"),
+      validateBookingDates("2026-01-05", "2026-01-14", "2026-01-05"),
     ).toBeNull();
   });
 
@@ -49,13 +43,6 @@ describe("validateBookingDates", () => {
     expect(
       validateBookingDates("2026-01-07", "2026-01-06", "2026-01-05"),
     ).toBe("Tanggal pengembalian tidak boleh sebelum tanggal pengambilan.");
-  });
-
-  it("menolak durasi sewa melebihi batas maksimal 6 hari", () => {
-    // 5..11 Jan = 7 hari
-    expect(
-      validateBookingDates("2026-01-05", "2026-01-11", "2026-01-05"),
-    ).toBe(`Maksimal durasi sewa adalah ${MAX_RENTAL_DAYS} hari.`);
   });
 });
 

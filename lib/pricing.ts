@@ -5,7 +5,6 @@ const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const TIME_24H_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
 const MS_PER_DAY = 86_400_000;
 
-export const MAX_RENTAL_DAYS = 6;
 export const MIN_OPERATING_MINUTES = 7 * 60; // 07:00 WIB
 export const MAX_OPERATING_MINUTES = 22 * 60; // 22:00 WIB
 export const DEFAULT_PICKUP_TIME = "09:00";
@@ -58,21 +57,6 @@ function parseTimeToMinutes(time: string): number | null {
 }
 
 /**
- * Menambahkan sejumlah hari pada tanggal ISO YYYY-MM-DD (mengembalikan "" jika tidak valid).
- */
-export function addDaysToIsoDate(isoDate: string, deltaDays: number): string {
-  const baseMs = parseIsoDateToUtcMs(isoDate);
-  if (baseMs === null || !Number.isInteger(deltaDays)) {
-    return "";
-  }
-  const shifted = new Date(baseMs + deltaDays * MS_PER_DAY);
-  const y = shifted.getUTCFullYear();
-  const m = String(shifted.getUTCMonth() + 1).padStart(2, "0");
-  const d = String(shifted.getUTCDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
-
-/**
  * Mengembalikan tanggal hari ini (YYYY-MM-DD) pada zona waktu Asia/Jakarta.
  */
 export function getTodayJakartaIso(now: Date = new Date()): string {
@@ -102,7 +86,7 @@ export function calculateInclusiveDays(
 }
 
 /**
- * Memvalidasi rentang tanggal sesuai aturan PRD bagian 4 (termasuk batas maks. 6 hari).
+ * Memvalidasi rentang tanggal sesuai aturan PRD bagian 4 (inklusif, tanpa batas maksimal hari).
  * Mengembalikan pesan error berbahasa Indonesia atau null jika valid.
  */
 export function validateBookingDates(
@@ -124,11 +108,6 @@ export function validateBookingDates(
 
   if (endMs < startMs) {
     return "Tanggal pengembalian tidak boleh sebelum tanggal pengambilan.";
-  }
-
-  const totalDays = Math.floor((endMs - startMs) / MS_PER_DAY) + 1;
-  if (totalDays > MAX_RENTAL_DAYS) {
-    return `Maksimal durasi sewa adalah ${MAX_RENTAL_DAYS} hari.`;
   }
 
   return null;

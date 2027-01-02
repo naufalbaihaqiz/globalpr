@@ -27,8 +27,7 @@ Navigasi utama (navbar) memuat tautan publik: **Beranda** (`/`), **Katalog** (`/
 - Jika stok berkurang, jumlah di pilihan tersimpan ikut disesuaikan.
 - Pilihan barang dan isian form tetap tersimpan saat halaman dimuat ulang (`localStorage`).
 - Tanggal dihitung inklusif: 5-7 Januari = 3 hari. Tanggal sama = 1 hari.
-- Tanggal mulai tidak boleh sebelum hari ini (zona `Asia/Jakarta`). Tanggal selesai tidak boleh sebelum tanggal mulai.
-- **Maksimal durasi sewa adalah 6 hari** (inklusif).
+- Tanggal mulai tidak boleh sebelum hari ini (zona `Asia/Jakarta`). Tanggal selesai tidak boleh sebelum tanggal mulai (tanpa batas maksimal hari sewa di form web).
 - **Jam pengambilan & jam pengembalian** wajib dipilih pada rentang operasional toko **`07:00` – `22:00` WIB** (interval 30 menit). Jika tanggal pengambilan sama dengan tanggal pengembalian, jam pengembalian harus setelah jam pengambilan.
 - **Nama Lengkap** dan **Keperluan sewa untuk** wajib diisi sebelum tombol WhatsApp aktif.
 
@@ -38,35 +37,42 @@ Perhitungan estimasi harga di web tetap berjalan **normal** tanpa pemotongan pro
 `estimasi = total (harga per hari x jumlah unit) x jumlah_hari`
 
 - Harga ditampilkan dalam Rupiah dan diberi label "estimasi".
-- Halaman depan menampilkan **pengumuman promo**: *"Sewa 2 Hari, Gratis Tambahan 1 Hari"* (berlaku untuk sewa harian hingga maks. 6 hari); penerapan dan penyesuaian potongan promo dihitung serta dikonfirmasi langsung oleh admin di WhatsApp.
+- Halaman depan menampilkan **pengumuman promo**: *"Sewa 2 Hari, Gratis Tambahan 1 Hari"*; penerapan dan penyesuaian potongan promo dihitung serta dikonfirmasi langsung oleh admin di WhatsApp.
 
 ## 6. Pesan WhatsApp
 Tombol utama pada halaman `/booking` bertuliskan **"Tanya Ketersediaan Alat ke Admin"** dan membuka `https://wa.me/<nomor>?text=<pesan ter-encode>`. Nomor WhatsApp tujuan disimpan di konfigurasi (`NEXT_PUBLIC_WA_NUMBER`) dan **tidak ditampilkan sebagai teks di halaman website**.
 
+Format pesan WhatsApp yang dirapikan:
+
 ```
+Halo Admin *Fokus Rental Jakarta*, saya ingin menanyakan ketersediaan alat dengan detail berikut:
+
 *FORM SEWA*
+────────────────────
+*Nama Lengkap :* {nama lengkap}
+*Unit yang disewa :*
+• {nama barang} ×{jumlah} ({Rp}/hari)
 
-Nama Lengkap : {nama lengkap}
-Unit yang disewa :
-- {nama barang} x{jumlah} ({Rp}/hari)
+*Tanggal Pengambilan :* {tanggal mulai}
+*Jam Pengambilan :* {jam ambil} WIB
 
-Tanggal Pengambilan : {tanggal mulai}
-Jam pengambilan : {jam ambil} WIB
+*Tanggal Pengembalian :* {tanggal selesai}
+*Jam Pengembalian :* {jam kembali} WIB
 
-Tanggal Pengembalian : {tanggal selesai}
-Jam pengembalian : {jam kembali} WIB
+*Keperluan Sewa untuk :* {keperluan}
+────────────────────
+*Durasi Sewa :* {n} hari
+*Estimasi Total :* *{Rp}* _(tarif normal)_
 
-Keperluan sewa untuk : {keperluan}
-
-Estimasi Total : {Rp} ({n} hari)
+Mohon info ketersediaan unit dan konfirmasi promo ya Admin. Terima kasih!
 ```
 
 Syarat, promo, ketersediaan tanggal, dan pembayaran dikonfirmasi admin di chat WhatsApp.
 
 ## 7. Data (Supabase)
 Skema dasar bersama (`supabase/migrations/202612220001_initial_schema_and_rls.sql`) digunakan bersama oleh web publik (`globalpr`) dan Web Admin (`fokus-rental-admin`):
-- `categories`: id, name, slug
-- `items`: id, category_id, name, description, price_per_day (integer), stock (integer, minimal 0), image_path, is_active, is_featured, created_at
+- `categories`: id, name, slug — menggunakan 9 kategori riil yang dinormalisasi (`Kamera`, `Kamera + Lensa`, `Lensa`, `Flash`, `Lighting`, `Microphone`, `Battery`, `Card`, `Alat`)
+- `items`: id, category_id, name, description, price_per_day (integer), stock (integer, minimal 0), image_path, is_active, is_featured, created_at — menggunakan 28 produk riil toko (menggantikan seluruh data contoh lama)
 - `admins`: user_id (mengacu ke auth.users)
 - Storage bucket `item-images`
 
@@ -90,7 +96,7 @@ Keamanan (RLS wajib aktif):
   - **Navbar Pill Minimalis:** logo resmi di kiri, navigasi kapsul (`Beranda`, `Katalog`, `Booking`) di tengah dengan pill aktif `#11212D`, serta pintasan pencarian & tas booking di kanan.
   - **Hero Banner Fotografi Full-Bleed:** visual kamera studio berlatar gradasi atmosfer *Midnight Slate* (`#06141B`–`#253745`), judul tegas + tombol kapsul CTA putih berikon panah gelap, serta kartu ringkasan katalog mengambang di kanan bawah.
   - **Pita Merek Kamera Berjalan (*Brand Marquee*):** deretan merek perlengkapan fotografi/videografi (Sony, Canon, Nikon, Fujifilm, Sigma, Tamron, Godox, Aputure, DJI, Rode, Sennheiser, Manfrotto) bergerak mulus secara horizontal dengan *pause on hover* dan dukungan `prefers-reduced-motion`.
-  - **Banner Pengumuman Promo:** pita pengumuman *"Sewa 2 Hari, Gratis Tambahan 1 Hari"* (maks. 6 hari, promo dikonfirmasi admin) di beranda.
+  - **Banner Pengumuman Promo:** pita pengumuman *"Sewa 2 Hari, Gratis Tambahan 1 Hari"* (promo dikonfirmasi admin di WhatsApp) di beranda.
   - **Bento Keunggulan 3 Kolom & Split Alur Sewa 2 Kolom:** kombinasi kartu terang, kartu visual fotografi, dan kartu gelap `#11212D` berilustrasi grafik batang bersih, diikuti daftar alur sewa berpanah `↗` dan grid barang unggulan langsung dari Supabase.
 - **Foto produk tampil berwarna penuh** (tanpa filter `grayscale`) di atas panggung *studio mist* agar kamera, lensa, dan lighting terlihat nyata dan menarik.
 - **Tipografi:** Montserrat (judul & angka harga `tabular-nums`), Inter (isi & formulir).
@@ -101,10 +107,11 @@ Keamanan (RLS wajib aktif):
 Perhitungan diskon promo otomatis di web publik, status "sudah dibooking", sisa stok per tanggal di sisi publik, pembayaran online, akun pelanggan, pengantaran.
 
 ## 10. Kriteria selesai
-- [x] Tamu bisa memilih beberapa barang, mengisi Form Sewa lengkap (nama, tanggal maks. 6 hari, jam `07:00–22:00`, keperluan), lalu WA terbuka dengan format `*FORM SEWA*` yang benar (tanpa menampilkan nomor WA di UI)
+- [x] Tamu bisa memilih beberapa barang, mengisi Form Sewa lengkap (nama, tanggal tanpa batas maksimal hari, jam `07:00–22:00`, keperluan), lalu WA terbuka dengan format `*FORM SEWA*` yang rapi (tanpa menampilkan nomor WA di UI)
 - [x] Jumlah yang dipilih tidak bisa melebihi stok
-- [x] Validasi durasi maks. 6 hari, jam `07:00–22:00`, dan perhitungan estimasi normal memiliki unit test
+- [x] Validasi tanggal inklusif, jam `07:00–22:00`, format pesan WhatsApp, dan perhitungan estimasi normal memiliki unit test
 - [x] Pengumuman promo *"Sewa 2 Hari, Gratis Tambahan 1 Hari"* tampil di beranda, serta alamat resmi Mampang Prapatan + tautan Google Maps tampil di Lokasi & Footer
+- [x] Katalog produk & kategori menggunakan 28 produk riil & 9 kategori riil (menggantikan data contoh lama di seed, fallback, dan skrip SQL Supabase)
 - [x] Web publik hanya menyediakan akses baca katalog & booking tanpa rute `/admin`, `/admin/login`, maupun tautan Login
 - [x] Perubahan barang, stok, dan foto dari Web Admin terpisah (`fokus-rental-admin`) langsung tampil di katalog publik
 - [x] Logo resmi Fokus Rental Jakarta terpasang dengan desain Editorial Modern berpalet Midnight Slate (`#06141B`–`#CCD0CF`) + pita merek kamera berjalan yang rapi di HP, tablet, dan desktop
@@ -125,3 +132,4 @@ Perhitungan diskon promo otomatis di web publik, status "sudah dibooking", sisa 
 - **2027-01-01:** Memperbarui sistem warna web publik menjadi palet 6 nada *Midnight Slate & Studio Mist* (`#06141B`, `#11212D`, `#253745`, `#4A5C6A`, `#9BA8AB`, `#CCD0CF`) serta mengadopsi konsep *Editorial Camera Showroom* dengan hero showcase produk interaktif.
 - **2027-01-01:** Memperbarui layout beranda mengikuti konsep editorial modern (hero banner fotografi full-bleed dengan kartu sorotan mengambang, bento 3 kolom keunggulan, split alur sewa 2 kolom) sambil mempertahankan palet *Midnight Slate* dan menambahkan pita merek kamera berjalan (*brand marquee*).
 - **2027-01-01:** Menambahkan batas maksimal sewa 6 hari, banner pengumuman promo *"Sewa 2 Hari, Gratis Tambahan 1 Hari"* di beranda (estimasi web tetap normal, promo dikonfirmasi admin), Form Sewa lengkap di `/booking` dengan jam operasional `07:00–22:00` WIB & tombol *"Tanya Ketersediaan Alat ke Admin"*, serta alamat resmi Mampang Prapatan + tautan Google Maps dan nomor WA resmi di konfigurasi.
+- **2027-01-02:** Menghapus pembatasan maksimal sewa 6 hari, memperbagus tampilan pesan WhatsApp `*FORM SEWA*` (salam pembuka, garis pemisah, label cetak tebal, bullet unit, durasi & estimasi normal, serta penutup konfirmasi), dan mengganti seluruh data contoh katalog dengan 28 produk riil & 9 kategori riil toko.

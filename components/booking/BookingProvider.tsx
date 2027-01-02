@@ -17,8 +17,6 @@ import {
 import {
   DEFAULT_PICKUP_TIME,
   DEFAULT_RETURN_TIME,
-  MAX_RENTAL_DAYS,
-  addDaysToIsoDate,
   clampQuantityToStock,
 } from "@/lib/pricing";
 import type { Item } from "@/lib/types";
@@ -199,14 +197,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
   const setStartDate = useCallback((startDate: string) => {
     const current = readSnapshot();
-    const maxEndDate = addDaysToIsoDate(startDate, MAX_RENTAL_DAYS - 1);
-    let nextEndDate = current.endDate;
-
-    if (!nextEndDate || nextEndDate < startDate) {
-      nextEndDate = startDate;
-    } else if (maxEndDate && nextEndDate > maxEndDate) {
-      nextEndDate = maxEndDate;
-    }
+    const nextEndDate =
+      current.endDate && current.endDate >= startDate
+        ? current.endDate
+        : startDate;
 
     writeBookingState({
       ...current,

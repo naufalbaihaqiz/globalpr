@@ -18,9 +18,7 @@ import { Button, LinkButton } from "@/components/ui/Button";
 import { formatRupiah } from "@/lib/config";
 import { formatIndonesianDate } from "@/lib/date-format";
 import {
-  MAX_RENTAL_DAYS,
   OPERATING_TIME_SLOTS,
-  addDaysToIsoDate,
   calculateInclusiveDays,
   calculatePriceEstimate,
   clampQuantityToStock,
@@ -73,10 +71,6 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
 
   const effectiveStartDate =
     startDate && startDate >= todayJakarta ? startDate : todayJakarta;
-  const maxEndDate = useMemo(
-    () => addDaysToIsoDate(effectiveStartDate, MAX_RENTAL_DAYS - 1),
-    [effectiveStartDate],
-  );
   const effectiveEndDate =
     endDate && endDate >= effectiveStartDate ? endDate : effectiveStartDate;
 
@@ -328,9 +322,8 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                 Form Sewa
               </h2>
               <p className="mt-1 text-sm text-slate-600">
-                Maksimal durasi sewa <strong>{MAX_RENTAL_DAYS} hari</strong>{" "}
-                (inklusif). Jam pengambilan &amp; pengembalian pukul{" "}
-                <strong>07:00 – 22:00 WIB</strong>.
+                Durasi dihitung inklusif per hari. Jam pengambilan &amp;
+                pengembalian pukul <strong>07:00 – 22:00 WIB</strong>.
               </p>
             </div>
 
@@ -422,7 +415,6 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                     id="booking-end-date"
                     type="date"
                     min={effectiveStartDate}
-                    max={maxEndDate || undefined}
                     value={effectiveEndDate}
                     onChange={(event) => setEndDate(event.target.value)}
                     className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-background px-3.5 py-2 text-sm text-slate-950 tabular-nums focus:border-slate-800 focus:bg-surface focus:outline-none"
@@ -501,7 +493,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
             {/* Ringkasan Estimasi Harga Normal */}
             <div className="space-y-3 border-t border-border/80 pt-5 text-sm">
               <div className="flex items-center justify-between text-slate-600">
-                <span>Durasi sewa (maks. {MAX_RENTAL_DAYS} hari)</span>
+                <span>Durasi sewa</span>
                 <span className="font-semibold text-slate-950 tabular-nums">
                   {estimate.totalDays} hari
                 </span>

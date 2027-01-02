@@ -17,25 +17,30 @@ export function buildWhatsAppMessage(payload: WhatsAppBookingPayload): string {
   const estimate = calculatePriceEstimate(payload.items, payload.totalDays);
   const itemLines = payload.items.map(
     (item) =>
-      `- ${item.name} x${item.quantity} (${formatRupiah(item.price_per_day)}/hari)`,
+      `• ${item.name} ×${item.quantity} (${formatRupiah(item.price_per_day)}/hari)`,
   );
 
   return [
-    "*FORM SEWA*",
+    `Halo Admin *${SITE_CONFIG.name}*, saya ingin menanyakan ketersediaan alat dengan detail berikut:`,
     "",
-    `Nama Lengkap : ${payload.fullName.trim()}`,
-    "Unit yang disewa :",
+    "*FORM SEWA*",
+    "────────────────────",
+    `*Nama Lengkap :* ${payload.fullName.trim()}`,
+    "*Unit yang disewa :*",
     ...itemLines,
     "",
-    `Tanggal Pengambilan : ${payload.startDateLabel}`,
-    `Jam pengambilan : ${payload.pickupTime} WIB`,
+    `*Tanggal Pengambilan :* ${payload.startDateLabel}`,
+    `*Jam Pengambilan :* ${payload.pickupTime} WIB`,
     "",
-    `Tanggal Pengembalian : ${payload.endDateLabel}`,
-    `Jam pengembalian : ${payload.returnTime} WIB`,
+    `*Tanggal Pengembalian :* ${payload.endDateLabel}`,
+    `*Jam Pengembalian :* ${payload.returnTime} WIB`,
     "",
-    `Keperluan sewa untuk : ${payload.purpose.trim()}`,
+    `*Keperluan Sewa untuk :* ${payload.purpose.trim()}`,
+    "────────────────────",
+    `*Durasi Sewa :* ${estimate.totalDays} hari`,
+    `*Estimasi Total :* *${formatRupiah(estimate.estimatedTotal)}* _(tarif normal)_`,
     "",
-    `Estimasi Total : ${formatRupiah(estimate.estimatedTotal)} (${estimate.totalDays} hari)`,
+    "Mohon info ketersediaan unit dan konfirmasi promo ya Admin. Terima kasih!",
   ].join("\n");
 }
 

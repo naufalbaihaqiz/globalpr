@@ -7,7 +7,7 @@ import { getPublicCatalogData } from "@/lib/supabase/public";
 export const metadata: Metadata = {
   title: "Booking",
   description:
-    "Lengkapi Form Sewa, pilih tanggal (maks. 6 hari) & jam 07.00–22.00 WIB, lalu tanya ketersediaan alat ke admin via WhatsApp.",
+    "Lengkapi Form Sewa, pilih tanggal & jam 07.00–22.00 WIB, lalu tanya ketersediaan alat ke admin via WhatsApp.",
 };
 
 async function BookingContent() {
@@ -45,9 +45,9 @@ export default function BookingPage() {
             Booking &amp; Form Sewa Alat
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Lengkapi daftar unit, tanggal sewa (maksimal 6 hari), jam
-            pengambilan/pengembalian (07.00–22.00 WIB), dan data penyewa, lalu
-            tanyakan ketersediaan alat ke admin via WhatsApp.
+            Lengkapi daftar unit, tanggal sewa, jam pengambilan/pengembalian
+            (07.00–22.00 WIB), dan data penyewa, lalu tanyakan ketersediaan alat
+            ke admin via WhatsApp.
           </p>
         </div>
 
