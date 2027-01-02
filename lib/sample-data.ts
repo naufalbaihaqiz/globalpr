@@ -22,7 +22,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-kamera",
     name: "Sony A7 Mark II Body",
     description:
-      "Kamera mirrorless full-frame Sony A7 Mark II (body only) siap pakai untuk foto dan liputan.",
+      "Kamera mirrorless full-frame Sony A7 Mark II (body only) siap pakai untuk foto dan liputan",
     price_per_day: 250_000,
     stock: 1,
     image_path: null,
@@ -35,7 +35,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-kamera",
     name: "Sony A6400 Body",
     description:
-      "Kamera mirrorless APS-C Sony A6400 (body only) ringkas dengan autofokus cepat.",
+      "Kamera mirrorless APS-C Sony A6400 (body only) ringkas dengan autofokus cepat",
     price_per_day: 180_000,
     stock: 1,
     image_path: null,
@@ -48,7 +48,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lensa",
     name: "Sony E PZ 16-50mm f/3.5-5.6 OSS (Kit Lens)",
     description:
-      "Lensa kit ringkas Sony E-mount APS-C dengan power zoom dan stabilisasi OSS.",
+      "Lensa kit ringkas Sony E-mount APS-C dengan power zoom dan stabilisasi OSS",
     price_per_day: 50_000,
     stock: 1,
     image_path: null,
@@ -61,7 +61,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lensa",
     name: "Sony FE 28-70mm f/3.5-5.6 OSS",
     description:
-      "Lensa zoom standar Sony Full-Frame dengan Optical SteadyShot untuk dokumentasi harian.",
+      "Lensa zoom standar Sony Full-Frame dengan Optical SteadyShot untuk dokumentasi harian",
     price_per_day: 60_000,
     stock: 1,
     image_path: null,
@@ -74,7 +74,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-kamera-lensa",
     name: "Sony A7 Mark II + Sony FE 28-70mm",
     description:
-      "Paket kamera mirrorless full-frame Sony A7 Mark II lengkap dengan lensa Sony FE 28-70mm.",
+      "Paket kamera mirrorless full-frame Sony A7 Mark II lengkap dengan lensa Sony FE 28-70mm",
     price_per_day: 280_000,
     stock: 1,
     image_path: null,
@@ -87,7 +87,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-kamera-lensa",
     name: "Sony A6400 + Sony E 16-50mm (Kit Lens)",
     description:
-      "Paket kamera mirrorless Sony A6400 dengan lensa kit 16-50mm untuk foto, vlog, dan liputan.",
+      "Paket kamera mirrorless Sony A6400 dengan lensa kit 16-50mm untuk foto, vlog, dan liputan",
     price_per_day: 200_000,
     stock: 1,
     image_path: null,
@@ -100,7 +100,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lensa",
     name: "Sony E PZ 18-105mm F4 G OSS",
     description:
-      "Lensa zoom serbaguna Sony G bukaan konstan f/4 dengan power zoom halus untuk video dan event.",
+      "Lensa zoom serbaguna Sony G bukaan konstan f/4 dengan power zoom halus untuk video dan event",
     price_per_day: 80_000,
     stock: 1,
     image_path: null,
@@ -113,7 +113,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lensa",
     name: "Sony E 50mm f/1.8 OSS",
     description:
-      "Lensa prime potret Sony APS-C bukaan f/1.8 dengan stabilisasi OSS.",
+      "Lensa prime potret Sony APS-C bukaan f/1.8 dengan stabilisasi OSS",
     price_per_day: 50_000,
     stock: 1,
     image_path: null,
@@ -126,7 +126,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lensa",
     name: "Sony FE 50mm F1.8",
     description:
-      "Lensa prime standar Sony Full-Frame 50mm f/1.8 ringan dengan bokeh lembut.",
+      "Lensa prime standar Sony Full-Frame 50mm f/1.8 ringan dengan bokeh lembut",
     price_per_day: 50_000,
     stock: 1,
     image_path: null,
@@ -139,7 +139,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lensa",
     name: "Sony E 35mm F1.8 OSS",
     description:
-      "Lensa prime 35mm f/1.8 Sony APS-C berstabilisasi OSS untuk foto street, potret, dan video.",
+      "Lensa prime 35mm f/1.8 Sony APS-C berstabilisasi OSS untuk foto street, potret, dan video",
     price_per_day: 60_000,
     stock: 1,
     image_path: null,
@@ -152,7 +152,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lensa",
     name: "Sony FE 28mm F2",
     description:
-      "Lensa wide prime Sony Full-Frame 28mm f/2 tajam untuk dokumentasi, arsitektur, dan low-light.",
+      "Lensa wide prime Sony Full-Frame 28mm f/2 tajam untuk dokumentasi, arsitektur, dan low-light",
     price_per_day: 70_000,
     stock: 1,
     image_path: null,
@@ -165,7 +165,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lensa",
     name: "Sigma 35mm F1.4",
     description:
-      "Lensa prime profesional Sigma 35mm f/1.4 dengan ketajaman tinggi dan performa low-light unggul.",
+      "Lensa prime profesional Sigma 35mm f/1.4 dengan ketajaman tinggi dan performa low-light unggul",
     price_per_day: 140_000,
     stock: 1,
     image_path: null,
@@ -178,7 +178,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-flash",
     name: "Godox TT600",
     description:
-      "Flash eksternal manual Godox TT600 dengan dukungan wireless 2.4GHz untuk liputan event.",
+      "Flash eksternal manual Godox TT600 dengan dukungan wireless 2.4GHz untuk liputan event",
     price_per_day: 50_000,
     stock: 1,
     image_path: null,
@@ -191,7 +191,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lighting",
     name: "Godox SL60W",
     description:
-      "Lampu continuous LED studio Godox SL60W daylight 5600K dengan Bowens mount untuk video dan foto produk.",
+      "Lampu continuous LED studio Godox SL60W daylight 5600K dengan Bowens mount untuk video dan foto produk",
     price_per_day: 180_000,
     stock: 1,
     image_path: null,
@@ -204,7 +204,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-kamera-lensa",
     name: "Nikon D90 + Kit 18-105mm",
     description:
-      "Paket kamera DSLR Nikon D90 lengkap dengan lensa zoom serbaguna 18-105mm.",
+      "Paket kamera DSLR Nikon D90 lengkap dengan lensa zoom serbaguna 18-105mm",
     price_per_day: 150_000,
     stock: 1,
     image_path: null,
@@ -217,7 +217,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-kamera-lensa",
     name: "Canon EOS 70D + Kit Lens 18-55mm",
     description:
-      "Paket kamera DSLR Canon EOS 70D Dual Pixel AF lengkap dengan lensa kit 18-55mm.",
+      "Paket kamera DSLR Canon EOS 70D Dual Pixel AF lengkap dengan lensa kit 18-55mm",
     price_per_day: 200_000,
     stock: 1,
     image_path: null,
@@ -230,7 +230,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-kamera-lensa",
     name: "Canon EOS M50 + Kit Lens",
     description:
-      "Paket kamera mirrorless ringkas Canon EOS M50 beserta lensa kit untuk konten dan dokumentasi.",
+      "Paket kamera mirrorless ringkas Canon EOS M50 beserta lensa kit untuk konten dan dokumentasi",
     price_per_day: 150_000,
     stock: 1,
     image_path: null,
@@ -243,7 +243,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-microphone",
     name: "Saramonic Wireless Blink B2",
     description:
-      "Mikrofon nirkabel dua kanal (2 TX + 1 RX) untuk wawancara, konten YouTube, dan liputan event.",
+      "Mikrofon nirkabel dua kanal (2 TX + 1 RX) untuk wawancara, konten YouTube, dan liputan event",
     price_per_day: 90_000,
     stock: 1,
     image_path: null,
@@ -256,7 +256,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-card",
     name: "Card Reader",
     description:
-      "Card reader untuk transfer file foto dan video cepat dari kartu memori ke laptop atau perangkat kerja.",
+      "Card reader untuk transfer file foto dan video cepat dari kartu memori ke laptop atau perangkat kerja",
     price_per_day: 20_000,
     stock: 1,
     image_path: null,
@@ -269,7 +269,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-kamera",
     name: "Canon EOS 70D",
     description:
-      "Kamera DSLR Canon EOS 70D (body) dengan layar putar dan Dual Pixel CMOS AF.",
+      "Kamera DSLR Canon EOS 70D (body) dengan layar putar dan Dual Pixel CMOS AF",
     price_per_day: 200_000,
     stock: 1,
     image_path: null,
@@ -282,7 +282,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-battery",
     name: "Dummy Battery",
     description:
-      "Dummy battery untuk suplai daya kontinu saat syuting panjang, live streaming, atau studio.",
+      "Dummy battery untuk suplai daya kontinu saat syuting panjang, live streaming, atau studio",
     price_per_day: 25_000,
     stock: 1,
     image_path: null,
@@ -295,7 +295,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-alat",
     name: "Tripod",
     description:
-      "Tripod stabil untuk foto studio, wawancara, timelapse, maupun perekaman video.",
+      "Tripod stabil untuk foto studio, wawancara, timelapse, maupun perekaman video",
     price_per_day: 30_000,
     stock: 1,
     image_path: null,
@@ -308,7 +308,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lensa",
     name: "Canon 50mm",
     description:
-      "Lensa prime Canon 50mm untuk potret tajam dengan latar belakang bokeh alami.",
+      "Lensa prime Canon 50mm untuk potret tajam dengan latar belakang bokeh alami",
     price_per_day: 50_000,
     stock: 1,
     image_path: null,
@@ -321,7 +321,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-kamera-lensa",
     name: "Sony ZV E-10 + Kit Lens 16-50mm",
     description:
-      "Paket kamera mirrorless Sony ZV-E10 + lensa kit 16-50mm favorit kreator konten, vlog, dan video produk.",
+      "Paket kamera mirrorless Sony ZV-E10 + lensa kit 16-50mm favorit kreator konten, vlog, dan video produk",
     price_per_day: 200_000,
     stock: 1,
     image_path: null,
@@ -334,7 +334,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lensa",
     name: "Sigma 30mm f1.4",
     description:
-      "Lensa prime Sigma 30mm f/1.4 bukaan lebar untuk foto potret, konten indoor, dan low-light.",
+      "Lensa prime Sigma 30mm f/1.4 bukaan lebar untuk foto potret, konten indoor, dan low-light",
     price_per_day: 70_000,
     stock: 1,
     image_path: null,
@@ -347,7 +347,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lensa",
     name: "Nikon 50mm",
     description:
-      "Lensa prime Nikon 50mm ringan untuk foto potret dan dokumentasi sehari-hari.",
+      "Lensa prime Nikon 50mm ringan untuk foto potret dan dokumentasi sehari-hari",
     price_per_day: 50_000,
     stock: 1,
     image_path: null,
@@ -360,7 +360,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-battery",
     name: "Battery Sony NP-FW50",
     description:
-      "Baterai cadangan Sony NP-FW50 kompatibel untuk Sony A7 Mark II, A6400, ZV-E10, dan seri terkait.",
+      "Baterai cadangan Sony NP-FW50 kompatibel untuk Sony A7 Mark II, A6400, ZV-E10, dan seri terkait",
     price_per_day: 30_000,
     stock: 1,
     image_path: null,
@@ -373,7 +373,7 @@ export const SAMPLE_ITEMS: ReadonlyArray<Item> = [
     category_id: "cat-lighting",
     name: "Trigger",
     description:
-      "Wireless flash trigger untuk memicu flash eksternal secara nirkabel di studio maupun lapangan.",
+      "Wireless flash trigger untuk memicu flash eksternal secara nirkabel di studio maupun lapangan",
     price_per_day: 30_000,
     stock: 1,
     image_path: null,

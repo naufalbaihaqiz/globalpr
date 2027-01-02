@@ -28,7 +28,7 @@ export function SiteFooter() {
               />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-slate-400">
-              {SITE_CONFIG.tagline}. {SITE_CONFIG.pickupPolicy}.
+              {SITE_CONFIG.tagline}. {SITE_CONFIG.pickupPolicy}
             </p>
           </div>
 
@@ -67,7 +67,7 @@ export function SiteFooter() {
             </p>
             <p className="text-sm leading-relaxed text-slate-400">
               Konfirmasi ketersediaan tanggal, syarat sewa, dan jam ambil
-              langsung bersama admin kami.
+              langsung bersama admin kami
             </p>
             <a
               href={contactWhatsAppUrl}

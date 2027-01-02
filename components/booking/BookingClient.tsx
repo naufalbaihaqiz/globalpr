@@ -131,7 +131,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
     if (!trimmedName) missing.push("Nama Lengkap");
     if (!trimmedPurpose) missing.push("Keperluan sewa");
     if (missing.length === 0) return null;
-    return `Lengkapi ${missing.join(" dan ")} untuk mengirim Form Sewa ke admin.`;
+    return `Lengkapi ${missing.join(" dan ")} untuk mengirim Form Sewa ke admin`;
   }, [trimmedName, trimmedPurpose]);
 
   const canSendWhatsApp =
@@ -180,7 +180,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
       {isPreviewData ? (
         <div className="rounded-xl border border-accent-border bg-accent-soft px-4 py-3 text-sm text-slate-950">
           <span className="font-semibold">Mode pratinjau:</span> Data barang
-          menggunakan contoh sementara karena variabel Supabase belum diatur.
+          menggunakan contoh sementara karena variabel Supabase belum diatur
         </div>
       ) : null}
 
@@ -207,7 +207,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
             Pilih kamera, lensa, atau perlengkapan lainnya di halaman katalog
-            untuk mengisi Form Sewa dan menanyakan ketersediaan ke admin.
+            untuk mengisi Form Sewa dan menanyakan ketersediaan ke admin
           </p>
           <div className="mt-6">
             <LinkButton href="/katalog" variant="primary" className="min-h-12">
@@ -323,7 +323,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
               </h2>
               <p className="mt-1 text-sm text-slate-600">
                 Durasi dihitung inklusif per hari. Jam pengambilan &amp;
-                pengembalian pukul <strong>07:00 – 22:00 WIB</strong>.
+                pengembalian pukul <strong>07:00 – 22:00 WIB</strong>
               </p>
             </div>
 
@@ -529,7 +529,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
                   <strong>Info Promo:</strong> Tersedia promo{" "}
                   <strong>Sewa 2 Hari, Gratis Tambahan 1 Hari</strong> —
                   penerapan promo dihitung &amp; dikonfirmasi langsung oleh
-                  admin saat chat WhatsApp.
+                  admin saat chat WhatsApp
                 </p>
               </div>
             </div>
@@ -574,7 +574,7 @@ export function BookingClient({ items, isPreviewData }: BookingClientProps) {
             <p className="text-xs leading-relaxed text-slate-600">
               Stok adalah jumlah unit yang dimiliki toko, bukan sisa per
               tanggal. Ketersediaan tanggal, syarat sewa, penerapan promo, dan
-              pembayaran akan dikonfirmasi admin di chat WhatsApp.
+              pembayaran akan dikonfirmasi admin di chat WhatsApp
             </p>
           </div>
         </div>

@@ -63,7 +63,7 @@ export function CatalogClient({
         <div className="rounded-xl border border-accent-border bg-accent-soft px-4 py-3 text-sm text-foreground">
           <span className="font-semibold text-accent">Mode pratinjau:</span>{" "}
           Variabel Supabase belum diatur, sehingga daftar di bawah menampilkan
-          data contoh sementara.
+          data contoh sementara
         </div>
       ) : null}
 
@@ -134,7 +134,7 @@ export function CatalogClient({
             Barang tidak ditemukan
           </p>
           <p className="mt-2 text-sm text-slate-600">
-            Coba ubah kata kunci pencarian atau pilih kategori lain.
+            Coba ubah kata kunci pencarian atau pilih kategori lain
           </p>
         </div>
       ) : (
@@ -164,7 +164,7 @@ export function CatalogClient({
               </p>
               <p className="text-sm text-slate-400">
                 Lanjutkan ke halaman booking untuk memilih tanggal dan melihat
-                estimasi total sewa.
+                estimasi total sewa
               </p>
             </div>
             <LinkButton

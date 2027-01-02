@@ -47,7 +47,7 @@ export default function BookingPage() {
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             Lengkapi daftar unit, tanggal sewa, jam pengambilan/pengembalian
             (07.00–22.00 WIB), dan data penyewa, lalu tanyakan ketersediaan alat
-            ke admin via WhatsApp.
+            ke admin via WhatsApp
           </p>
         </div>
 

@@ -64,7 +64,7 @@ async function HeroFloatingStatsCard() {
         </div>
         <p className="mt-0.5 text-xs leading-snug text-slate-600">
           {totalItems} perlengkapan lintas {totalCategories || 1} kategori siap
-          ambil di toko.
+          ambil di toko
         </p>
       </div>
     </Link>
@@ -89,7 +89,7 @@ function HeroFloatingStatsFallback() {
         </p>
         <p className="mt-0.5 text-xs leading-snug text-slate-600">
           Kamera, lensa, dan lighting terawat siap diambil di toko Jakarta
-          Selatan.
+          Selatan
         </p>
       </div>
     </div>
@@ -114,7 +114,7 @@ async function FeaturedItemsSection() {
     return (
       <div className="rounded-xl border border-border bg-surface p-8 text-center">
         <p className="text-sm text-muted">
-          Belum ada barang unggulan yang ditampilkan.
+          Belum ada barang unggulan yang ditampilkan
         </p>
       </div>
     );
@@ -125,7 +125,7 @@ async function FeaturedItemsSection() {
       {isPreviewData ? (
         <p className="rounded-xl border border-accent-border bg-accent-soft px-4 py-3 text-sm text-slate-950">
           <span className="font-semibold">Mode pratinjau:</span> Menampilkan
-          data contoh sementara karena koneksi database belum diatur.
+          data contoh sementara karena koneksi database belum diatur
         </p>
       ) : null}
 
@@ -173,7 +173,7 @@ export default function HomePage() {
     {
       title: "Pilih Kamera & Perlengkapan",
       description:
-        "Telusuri katalog kamera, lensa, lighting, dan audio lalu pilih jumlah unit sesuai stok toko.",
+        "Telusuri katalog kamera, lensa, lighting, dan audio lalu pilih jumlah unit sesuai stok toko",
       href: "/katalog",
       external: false,
       icon: Camera,
@@ -181,7 +181,7 @@ export default function HomePage() {
     {
       title: "Tentukan Tanggal & Jam Sewa",
       description:
-        "Pilih tanggal sewa inklusif serta jam pengambilan dan pengembalian pukul 07.00–22.00 WIB.",
+        "Pilih tanggal sewa inklusif serta jam pengambilan dan pengembalian pukul 07.00–22.00 WIB",
       href: "/booking",
       external: false,
       icon: Calendar,
@@ -189,7 +189,7 @@ export default function HomePage() {
     {
       title: "Lengkapi Form Sewa & Cek Estimasi",
       description:
-        "Isi nama lengkap dan keperluan sewa sambil melihat estimasi tarif harian normal secara transparan.",
+        "Isi nama lengkap dan keperluan sewa sambil melihat estimasi tarif harian normal secara transparan",
       href: "/booking",
       external: false,
       icon: Calculator,
@@ -197,7 +197,7 @@ export default function HomePage() {
     {
       title: "Tanya Ketersediaan & Ambil di Toko",
       description:
-        "Kirim Form Sewa ke admin via WhatsApp untuk cek stok dan konfirmasi promo, lalu ambil unit di toko.",
+        "Kirim Form Sewa ke admin via WhatsApp untuk cek stok dan konfirmasi promo, lalu ambil unit di toko",
       href: contactWhatsAppUrl,
       external: true,
       icon: MessageCircle,
@@ -240,13 +240,13 @@ export default function HomePage() {
                   id="hero-title"
                   className="mt-5 font-heading text-[clamp(2.25rem,5vw,3.9rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white"
                 >
-                  Perlengkapan Kamera Siap Produksi.
+                  Perlengkapan Kamera Siap Produksi
                 </h1>
 
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-200/90 sm:text-base">
                   Kamera mirrorless, lensa pro, dan lighting terawat untuk
                   fotografer dan penyelenggara event. Pilih alat, cek estimasi,
-                  lalu konfirmasi cepat via WhatsApp.
+                  lalu konfirmasi cepat via WhatsApp
                 </p>
 
                 {/* Signature Webflow White Capsule CTA with Dark Arrow Circle */}
@@ -306,7 +306,7 @@ export default function HomePage() {
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-200/90 sm:text-base">
                   Manfaatkan tambahan 1 hari sewa gratis untuk pemesanan minimal
                   2 hari. Perhitungan promo dikonfirmasi langsung oleh admin
-                  melalui WhatsApp saat cek ketersediaan alat.
+                  melalui WhatsApp saat cek ketersediaan alat
                 </p>
               </div>
 
@@ -370,7 +370,7 @@ export default function HomePage() {
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     Setiap kamera, lensa, dan lampu diperiksa sensor, tombol,
-                    dan kelengkapannya sebelum diserahkan.
+                    dan kelengkapannya sebelum diserahkan
                   </p>
                 </div>
                 <span
@@ -386,7 +386,7 @@ export default function HomePage() {
                   100%
                 </span>
                 <span className="text-xs leading-snug text-slate-600">
-                  Pengecekan fungsi langsung saat serah-terima di toko.
+                  Pengecekan fungsi langsung saat serah-terima di toko
                 </span>
               </div>
             </div>
@@ -411,7 +411,7 @@ export default function HomePage() {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-200/90">
                   Cek langsung kondisi alat bersama tim kami di lokasi Jakarta
-                  Selatan sebelum berangkat ke lokasi syuting.
+                  Selatan sebelum berangkat ke lokasi syuting
                 </p>
               </div>
 
@@ -431,7 +431,7 @@ export default function HomePage() {
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
                   Biaya tersembunyi. Tarif harian inklusif dihitung otomatis
-                  sebelum Anda menghubungi admin.
+                  sebelum Anda menghubungi admin
                 </p>
               </div>
 
@@ -586,7 +586,7 @@ export default function HomePage() {
               </h2>
               <p className="mt-2 text-sm text-slate-600 sm:text-base">
                 Unit favorit fotografer dan tim event, siap dipilih langsung ke
-                daftar booking.
+                daftar booking
               </p>
             </div>
             <LinkButton
@@ -648,7 +648,7 @@ export default function HomePage() {
                 </div>
               </div>
               <p className="mt-6 border-t border-border/80 pt-4 text-xs text-slate-600">
-                {SITE_CONFIG.pickupPolicy}. Tidak tersedia layanan pengantaran.
+                {SITE_CONFIG.pickupPolicy}. Tidak tersedia layanan pengantaran
               </p>
             </div>
 
@@ -663,7 +663,7 @@ export default function HomePage() {
                 <p className="mt-4 text-sm leading-relaxed text-slate-200">
                   Hubungi admin langsung melalui WhatsApp untuk konfirmasi
                   ketersediaan tanggal, syarat sewa, jam ambil di toko, dan
-                  pembayaran.
+                  pembayaran
                 </p>
               </div>
 

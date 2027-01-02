@@ -61,7 +61,7 @@ export default function CatalogPage() {
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             Pilih beberapa barang sekaligus sesuai stok yang dimiliki toko.
             Pilihan kamu tersimpan otomatis dan bisa langsung dilanjutkan ke
-            halaman booking.
+            halaman booking
           </p>
         </div>
 
