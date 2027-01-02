@@ -45,10 +45,9 @@ export function ItemCard({ item, categoryName, sample }: ItemCardProps) {
 
         {item.description ? (
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
-            {(sample
+            {sample
               ? item.description.replace(/^\[CONTOH\]\s*/, "")
-              : item.description
-            ).replace(/(?<!\.)\.\s*$/, "")}
+              : item.description}
           </p>
         ) : null}
 
