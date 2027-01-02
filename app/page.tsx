@@ -46,11 +46,11 @@ async function HeroFloatingStatsCard() {
     >
       <div className="studio-card-stage relative size-20 shrink-0 overflow-hidden rounded-xl border border-border/70">
         <Image
-          src="/editorial/camera-a.webp"
-          alt="Kamera siap sewa di Fokus Rental Jakarta"
+          src="/editorial/sony-a7ii-kit.png"
+          alt="Sony A7 Mark II siap sewa di Fokus Rental Jakarta"
           fill
           sizes="80px"
-          className="object-contain p-1.5"
+          className="object-contain p-1.5 drop-shadow-[0_6px_8px_rgba(6,20,27,0.16)]"
         />
       </div>
       <div className="min-w-0 flex-1">
@@ -76,11 +76,11 @@ function HeroFloatingStatsFallback() {
     <div className="flex items-center gap-3.5 rounded-2xl border border-white/70 bg-white/95 p-3 text-slate-950 shadow-xl backdrop-blur-md sm:max-w-[330px] sm:p-3.5">
       <div className="studio-card-stage relative size-20 shrink-0 overflow-hidden rounded-xl border border-border/70">
         <Image
-          src="/editorial/camera-a.webp"
-          alt="Kamera siap sewa"
+          src="/editorial/sony-a7ii-kit.png"
+          alt="Sony A7 Mark II siap sewa"
           fill
           sizes="80px"
-          className="object-contain p-1.5"
+          className="object-contain p-1.5 drop-shadow-[0_6px_8px_rgba(6,20,27,0.16)]"
         />
       </div>
       <div className="min-w-0 flex-1">
@@ -486,26 +486,42 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Twin Studio Product Previews */}
+              {/* Twin Studio Product Previews (Real Catalog Gear - Transparent PNG) */}
               <div className="mt-8 grid grid-cols-2 gap-3.5">
-                <div className="studio-card-stage relative aspect-[4/3] overflow-hidden rounded-2xl border border-border/80">
-                  <Image
-                    src="/editorial/lens.webp"
-                    alt="Lensa profesional tersedia untuk disewa"
-                    fill
-                    sizes="(min-width: 1024px) 240px, 46vw"
-                    className="object-contain p-3 drop-shadow-[0_10px_14px_rgba(6,20,27,0.12)]"
-                  />
-                </div>
-                <div className="studio-card-stage relative aspect-[4/3] overflow-hidden rounded-2xl border border-border/80">
-                  <Image
-                    src="/editorial/strobe.webp"
-                    alt="Lighting studio profesional tersedia untuk disewa"
-                    fill
-                    sizes="(min-width: 1024px) 240px, 46vw"
-                    className="object-contain p-3 drop-shadow-[0_10px_14px_rgba(6,20,27,0.12)]"
-                  />
-                </div>
+                <Link
+                  href="/katalog"
+                  className="group studio-card-stage flex aspect-[4/3] flex-col overflow-hidden rounded-2xl border border-border/80 p-3 transition-colors hover:border-slate-800/40 sm:p-3.5"
+                >
+                  <div className="relative flex-1">
+                    <Image
+                      src="/editorial/sony-a7ii-kit.png"
+                      alt="Sony A7 Mark II + Sony FE 28-70mm tersedia untuk disewa"
+                      fill
+                      sizes="(min-width: 1024px) 240px, 46vw"
+                      className="object-contain p-1 drop-shadow-[0_10px_14px_rgba(6,20,27,0.16)] transition-transform duration-200 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <p className="mt-1.5 truncate text-center text-[11px] font-semibold text-slate-700">
+                    Sony A7 Mark II + 28-70mm
+                  </p>
+                </Link>
+                <Link
+                  href="/katalog"
+                  className="group studio-card-stage flex aspect-[4/3] flex-col overflow-hidden rounded-2xl border border-border/80 p-3 transition-colors hover:border-slate-800/40 sm:p-3.5"
+                >
+                  <div className="relative flex-1">
+                    <Image
+                      src="/editorial/godox-sl60w.png"
+                      alt="Godox SL60W tersedia untuk disewa"
+                      fill
+                      sizes="(min-width: 1024px) 240px, 46vw"
+                      className="object-contain p-1 drop-shadow-[0_10px_14px_rgba(6,20,27,0.16)] transition-transform duration-200 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <p className="mt-1.5 truncate text-center text-[11px] font-semibold text-slate-700">
+                    Godox SL60W
+                  </p>
+                </Link>
               </div>
             </div>
 
